@@ -1,3 +1,4 @@
+import type { Exhibit } from '@/data/mocks/types'
 import { ethicsQuestions } from '@/data/questions/ethics'
 import { ethicsAdvancedQuestions } from '@/data/questions/ethics-advanced'
 import { quantQuestions } from '@/data/questions/quant'
@@ -23,6 +24,7 @@ export interface BankQuestion {
   correct_answer: string
   explanation: string
   difficulty: number
+  exhibits?: Exhibit[]
 }
 
 // Banque de questions par matière (ids = table `topics` / data/curriculum.ts)

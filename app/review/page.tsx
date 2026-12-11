@@ -5,6 +5,9 @@ import Link from 'next/link'
 import { createBrowserClient } from '@supabase/ssr'
 import { curriculum } from '@/data/curriculum'
 import { useRouter } from 'next/navigation'
+import RichText from '@/components/mock/RichText'
+import Exhibit from '@/components/mock/Exhibit'
+import type { Exhibit as ExhibitData } from '@/data/mocks/types'
 
 // Ligne de la table spaced_repetition_cards (voir supabase/schema/supabase-schema.sql)
 interface ReviewCard {
@@ -18,6 +21,10 @@ interface ReviewCard {
     option_c: string
     correct_answer: string
     explanation?: string
+    // Questions venant d'un mock : texte avec formules ($...$), graphiques et tableaux
+    source?: 'mock'
+    reading?: string
+    exhibits?: ExhibitData[]
   }
   review_count: number
   next_review_date: string
@@ -152,6 +159,9 @@ export default function ReviewPage() {
   const topic = curriculum.find((t) => t.id === card.topic_id)
   const progress = ((currentCardIndex + 1) / cards.length) * 100
   const count = card.review_count || 0
+  // Les textes de mocks contiennent du LaTeX ; ceux de la banque sont du texte brut
+  const isMock = q.source === 'mock'
+  const text = (t: string) => (isMock ? <RichText text={t} /> : t)
 
   const ratings: { key: 'again' | 'hard' | 'good'; label: string; days: number }[] = [
     { key: 'again', label: 'Raté', days: 1 },
@@ -173,11 +183,15 @@ export default function ReviewPage() {
       </div>
 
       <div style={{ background: 'var(--bg-1)', border: '1px solid var(--line)', borderRadius: '12px', padding: '24px' }}>
-        <p className="qstem" style={{ marginBottom: '24px' }}>{questionText}</p>
+        {isMock && q.reading && <div style={{ ...eyebrow, marginBottom: '8px' }}>Mock · {q.reading}</div>}
+        <div className="qstem" style={{ marginBottom: '24px' }}>
+          {text(questionText)}
+        </div>
+        {q.exhibits?.map((ex, i) => <Exhibit key={i} exhibit={ex} />)}
 
         <div className="choices">
           {['A', 'B', 'C'].map((letter) => {
-            const text = q[`option_${letter.toLowerCase()}` as 'option_a' | 'option_b' | 'option_c']
+            const optionText = q[`option_${letter.toLowerCase()}` as 'option_a' | 'option_b' | 'option_c']
             const isSelected = selectedAnswer === letter
             const isCorrect = letter === q.correct_answer
 
@@ -193,7 +207,7 @@ export default function ReviewPage() {
             return (
               <button key={letter} onClick={() => handleAnswerSelect(letter)} disabled={showAnswer} className={className}>
                 <div className="choice-letter">{letter}</div>
-                <div className="choice-text">{text}</div>
+                <div className="choice-text">{text(optionText)}</div>
               </button>
             )
           })}
@@ -204,7 +218,7 @@ export default function ReviewPage() {
             {q.explanation && (
               <div style={{ marginTop: '24px', padding: '16px 20px', background: 'var(--bg-0)', border: '1px solid var(--line)', borderLeft: '3px solid var(--acc)', borderRadius: '8px' }}>
                 <div style={{ ...eyebrow, marginBottom: '8px' }}>Explication</div>
-                <p style={{ color: 'var(--fg-1)', fontSize: '15px', lineHeight: 1.6 }}>{q.explanation}</p>
+                <div style={{ color: 'var(--fg-1)', fontSize: '15px', lineHeight: 1.6 }}>{text(q.explanation)}</div>
               </div>
             )}
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { curriculum } from '@/data/curriculum'
 import { questionBank } from '@/data/question-bank'
@@ -63,6 +63,9 @@ export default function ExamPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState<Answer[]>([])
   const [timeLeft, setTimeLeft] = useState(4.5 * 60 * 60) // 4.5 hours in seconds
+  const timeLeftRef = useRef(4.5 * 60 * 60)
+  const finishExamRef = useRef<() => void>(() => {})
+  const finishingRef = useRef(false)
   const [loading, setLoading] = useState(true)
   const [userId, setUserId] = useState<string | null>(null)
   const [examStarted, setExamStarted] = useState(false)
@@ -83,17 +86,23 @@ export default function ExamPage() {
   useEffect(() => {
     if (examStarted && !examFinished) {
       const timer = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            handleFinishExam()
-            return 0
-          }
-          return prev - 1
-        })
+        // Décision prise hors de l'updater, et via finishExamRef pour corriger avec les réponses
+        // à jour (et non celles capturées au démarrage de l'examen).
+        const next = Math.max(timeLeftRef.current - 1, 0)
+        timeLeftRef.current = next
+        setTimeLeft(next)
+        if (next === 0) {
+          clearInterval(timer)
+          finishExamRef.current()
+        }
       }, 1000)
       return () => clearInterval(timer)
     }
   }, [examStarted, examFinished])
+
+  useEffect(() => {
+    finishExamRef.current = handleFinishExam
+  })
 
   async function loadExam() {
     setLoading(true)
@@ -169,6 +178,9 @@ export default function ExamPage() {
   }
 
   async function handleFinishExam() {
+    // Évite une double correction (bouton + fin du chrono)
+    if (finishingRef.current) return
+    finishingRef.current = true
     setExamFinished(true)
 
     // Calculate score
@@ -492,8 +504,8 @@ export default function ExamPage() {
 
             {/* Actions */}
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-              <button onClick={() => router.push('/dashboard')} className="btn btn-ghost">
-                Retour au Dashboard
+              <button onClick={() => router.push('/practice')} className="btn btn-ghost">
+                Retour à l&apos;entraînement
               </button>
               <button onClick={() => window.location.reload()} className="btn btn-primary">
                 Nouvel Examen

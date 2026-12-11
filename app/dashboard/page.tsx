@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { curriculum } from '@/data/curriculum'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState<any>(null)
@@ -11,6 +12,7 @@ export default function DashboardPage() {
   const [totalHours, setTotalHours] = useState(0)
   const [loading, setLoading] = useState(true)
   const [copied, setCopied] = useState(false)
+  const [paymentSuccess, setPaymentSuccess] = useState(false)
   const router = useRouter()
 
   const supabase = createBrowserClient(
@@ -30,74 +32,56 @@ export default function DashboardPage() {
   }, [])
 
   async function loadData() {
-    console.log('=== Dashboard loadData START ===')
     setLoading(true)
 
     // Get current user
     const { data: { user } } = await supabase.auth.getUser()
-    console.log('User:', user?.id)
     if (!user) {
-      console.log('No user, redirecting to login')
       router.push('/login')
       return
     }
 
     // Get user profile
-    console.log('📊 Fetching profile...')
     const { data: profileData, error: profileError } = await supabase
       .from('profiles')
       .select('*')
       .eq('id', user.id)
       .maybeSingle()
 
-    if (profileError) {
-      console.error('❌ Error fetching profile:', profileError)
-    } else {
-      console.log('✅ Profile loaded:', profileData)
-    }
+    if (profileError) console.error('Error fetching profile:', profileError.message)
 
     setProfile(profileData)
 
     // Get topic progress
-    console.log('📈 Fetching topic progress...')
     const { data: progressData, error: progressError } = await supabase
       .from('user_topic_progress')
       .select('topic_id, questions_attempted, questions_correct')
       .eq('user_id', user.id)
 
-    if (progressError) {
-      console.error('❌ Error fetching progress:', progressError)
-    } else {
-      console.log('✅ Progress loaded:', progressData)
-    }
-
-    console.log('topicProgress:', JSON.stringify(progressData))
-
-    const totalAttempted = progressData?.reduce((sum, t) => sum + (t.questions_attempted || 0), 0) || 0
-    const totalCorrect = progressData?.reduce((sum, t) => sum + (t.questions_correct || 0), 0) || 0
-    console.log('totalAttempted:', totalAttempted)
-    console.log('totalCorrect:', totalCorrect)
-    console.log('precision:', totalCorrect / totalAttempted * 100)
+    if (progressError) console.error('Error fetching progress:', progressError.message)
 
     setTopicProgress(progressData || [])
 
     // Get total time from question_history
-    console.log('⏱️  Fetching time spent...')
     const { data: timeData, error: timeError } = await supabase
       .from('question_history')
       .select('time_spent')
       .eq('user_id', user.id)
 
     if (timeError) {
-      console.error('❌ Error fetching time:', timeError)
+      console.error('Error fetching time:', timeError.message)
     } else {
       const totalSeconds = (timeData || []).reduce((sum, record) => sum + (record.time_spent || 0), 0)
       setTotalHours(totalSeconds) // Store total seconds, not hours
-      console.log('✅ Total seconds:', totalSeconds)
+    }
+
+    // Retour de Stripe après paiement (success_url = /dashboard?success=true)
+    if (new URLSearchParams(window.location.search).get('success') === 'true') {
+      setPaymentSuccess(true)
+      window.history.replaceState(null, '', '/dashboard')
     }
 
     setLoading(false)
-    console.log('=== Dashboard loadData END ===')
   }
 
   if (loading) {
@@ -205,6 +189,15 @@ export default function DashboardPage() {
       {/* Hero Section */}
       <section className="hero" style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
         <div className="wrap" style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
+          {paymentSuccess && (
+            <div
+              role="status"
+              style={{ marginBottom: '24px', padding: '14px 18px', borderRadius: '10px', border: '1px solid var(--acc)', background: 'rgba(0, 224, 198, 0.08)', color: 'var(--fg-0)', fontSize: '14px', lineHeight: 1.6 }}
+            >
+              <strong style={{ color: 'var(--acc)' }}>Paiement confirmé, bienvenue dans CharterPath Pro.</strong>{' '}
+              Votre accès illimité s&apos;active dans quelques secondes ; si ce n&apos;est pas le cas, rechargez la page.
+            </div>
+          )}
           <div className="hero-grid">
             {/* Left: Main Content */}
             <div>
@@ -213,11 +206,11 @@ export default function DashboardPage() {
                 Reprenez là où vous vous êtes <span style={{ color: '#00e0c6' }}>arrêté</span>.
               </h1>
               <p className="hero-sub">
-                1 000 questions, 10 matières, une progression sauvegardée à chaque réponse. Votre rang dépend de votre régularité.
+                Plus de 650 questions, 10 matières, une progression sauvegardée à chaque réponse. Votre rang dépend de votre régularité.
               </p>
               <div className="hero-cta">
-                <a
-                  href="/quiz"
+                <Link
+                  href="/practice"
                   className="btn"
                   style={{
                     background: 'transparent',
@@ -234,8 +227,8 @@ export default function DashboardPage() {
                     e.currentTarget.style.color = '#00e0c6'
                   }}
                 >
-                  {totalQuestions > 0 ? 'Reprendre le quiz' : 'Commencer le quiz'} <span className="btn-arrow"></span>
-                </a>
+                  {totalQuestions > 0 ? "Reprendre l'entraînement" : "Commencer l'entraînement"} <span className="btn-arrow"></span>
+                </Link>
                 <a href="#subjects" className="btn btn-ghost">
                   Voir les matières
                 </a>
@@ -352,7 +345,7 @@ export default function DashboardPage() {
                 <div
                   key={topic.id}
                   className="subj"
-                  onClick={() => router.push(`/quiz?topic=${topic.id}`)}
+                  onClick={() => router.push(`/practice/${topic.id}`)}
                   style={{ '--subj-color': getTopicColor(topic.id) } as React.CSSProperties}
                 >
                   <div className="subj-row1">

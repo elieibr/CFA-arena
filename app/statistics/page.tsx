@@ -4,12 +4,16 @@ import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { curriculum } from '@/data/curriculum'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { MOCK_IDS } from '@/data/mocks/types-public'
+import { loadMockScores, scoreKey, type MockScores } from '@/lib/mock-scores'
 
 export default function StatisticsPage() {
   const [profile, setProfile] = useState<any>(null)
   const [topicProgress, setTopicProgress] = useState<any[]>([])
   const [questionHistory, setQuestionHistory] = useState<any[]>([])
   const [examHistory, setExamHistory] = useState<any[]>([])
+  const [mockScores, setMockScores] = useState<MockScores>({})
   const [loading, setLoading] = useState(true)
 
   const router = useRouter()
@@ -71,6 +75,9 @@ export default function StatisticsPage() {
       .limit(5)
 
     setExamHistory(examData || [])
+
+    // Scores des mocks par matière
+    setMockScores(await loadMockScores(supabase, user.id))
 
     setLoading(false)
   }
@@ -377,6 +384,66 @@ export default function StatisticsPage() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Mocks par matière */}
+      <section className="block" style={{ paddingTop: 0 }}>
+        <div className="wrap" style={{ maxWidth: '1120px' }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 500, letterSpacing: '-0.02em', marginBottom: '24px' }}>
+            Mocks par matière
+          </h2>
+          {(() => {
+            const rows = curriculum.filter((t) => MOCK_IDS.some((id) => mockScores[scoreKey(t.id, id)]))
+            if (rows.length === 0) {
+              return (
+                <p style={{ color: 'var(--fg-2)', fontSize: '14px' }}>
+                  Aucun mock terminé pour l&apos;instant.{' '}
+                  <Link href="/practice" style={{ color: 'var(--acc)' }}>
+                    Choisir une matière
+                  </Link>
+                </p>
+              )
+            }
+            return (
+              <div style={{ background: 'var(--bg-1)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', minWidth: '420px' }}>
+                  <thead>
+                    <tr>
+                      <th scope="col" style={{ textAlign: 'left', padding: '14px 20px', color: 'var(--fg-2)', fontWeight: 500 }}>
+                        Matière
+                      </th>
+                      {MOCK_IDS.map((id) => (
+                        <th key={id} scope="col" style={{ textAlign: 'right', padding: '14px 20px', color: 'var(--fg-2)', fontWeight: 500 }}>
+                          Mock {id}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((t) => (
+                      <tr key={t.id} style={{ borderTop: '1px solid var(--line)' }}>
+                        <td style={{ padding: '14px 20px' }}>
+                          <Link href={`/practice/${t.id}`} style={{ color: 'var(--fg-0)' }}>
+                            {t.titleFr}
+                          </Link>
+                        </td>
+                        {MOCK_IDS.map((id) => {
+                          const sc = mockScores[scoreKey(t.id, id)]
+                          const color = !sc ? 'var(--fg-3)' : sc.best >= 70 ? 'var(--acc)' : sc.best >= 50 ? '#e0a458' : '#ef6b6b'
+                          return (
+                            <td key={id} style={{ padding: '14px 20px', textAlign: 'right', fontFamily: 'var(--font-mono)', color }}>
+                              {sc ? `${sc.best}%` : '—'}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          })()}
         </div>
       </section>
 

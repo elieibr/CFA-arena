@@ -4,7 +4,10 @@ import { useState, useEffect, useRef, Suspense } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { curriculum } from '@/data/curriculum'
 import { questionBank } from '@/data/question-bank'
+import { FREE_ACCESS, FREE_QUESTION_LIMIT } from '@/lib/access'
 import { useRouter, useSearchParams } from 'next/navigation'
+import Exhibit from '@/components/mock/Exhibit'
+import type { Exhibit as ExhibitData } from '@/data/mocks/types'
 
 interface Question {
   id: string
@@ -16,6 +19,8 @@ interface Question {
   correct_answer: string
   explanation: string
   difficulty: number
+  // Graphiques / tableaux éventuels (même format que les mocks)
+  exhibits?: ExhibitData[]
 }
 
 interface ShuffledQuestion extends Question {
@@ -55,7 +60,6 @@ function shuffleQuestionOptions(question: Question): ShuffledQuestion {
 }
 
 // Nombre de réponses autorisées pour un compte gratuit (toutes matières confondues)
-const FREE_QUESTION_LIMIT = 100
 
 function QuizContent() {
   const [questions, setQuestions] = useState<ShuffledQuestion[]>([])
@@ -63,7 +67,12 @@ function QuizContent() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
   const [isAnswered, setIsAnswered] = useState(false)
   const [score, setScore] = useState(0)
-  const [timeLeft, setTimeLeft] = useState(90) // 90 seconds per question
+  const [timeLeft, setTimeLeftState] = useState(90) // 90 seconds per question
+  const timeLeftRef = useRef(90)
+  const setTimeLeft = (v: number) => {
+    timeLeftRef.current = v
+    setTimeLeftState(v)
+  }
   const [loading, setLoading] = useState(true)
   const [userId, setUserId] = useState<string | null>(null)
   const [sessionStats, setSessionStats] = useState({ correct: 0, incorrect: 0 })
@@ -76,7 +85,7 @@ function QuizContent() {
   const freeLimit = useRef<{ isPro: boolean | null; total: number }>({ isPro: null, total: 0 })
 
   function freeLimitReached() {
-    return freeLimit.current.isPro === false && freeLimit.current.total >= FREE_QUESTION_LIMIT
+    return !FREE_ACCESS && freeLimit.current.isPro === false && freeLimit.current.total >= FREE_QUESTION_LIMIT
   }
 
   const router = useRouter()
@@ -121,13 +130,15 @@ function QuizContent() {
   useEffect(() => {
     if (!isAnswered && questions.length > 0) {
       const timer = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            handleTimeUp()
-            return 0
-          }
-          return prev - 1
-        })
+        // Le temps restant vit dans une ref : on décide ici (hors updater) si le temps est écoulé,
+        // pour ne déclencher l'enregistrement qu'une seule fois.
+        const next = Math.max(timeLeftRef.current - 1, 0)
+        timeLeftRef.current = next
+        setTimeLeft(next)
+        if (next === 0) {
+          clearInterval(timer)
+          handleTimeUp()
+        }
       }, 1000)
       return () => clearInterval(timer)
     }
@@ -189,17 +200,21 @@ function QuizContent() {
         .eq('topic_id', topicId)
         .maybeSingle()
 
-      console.log('progressData:', progressData)
-      console.log('progressError:', progressError)
-      console.log('user.id:', user.id)
-      console.log('topicId:', topicId)
+      if (progressError) console.error('Progress load failed:', progressError.message)
 
       // Shuffle answer options for all questions
       const shuffledQuestions = allQuestions.map(q => shuffleQuestionOptions(q))
 
       // Set all questions and resume from saved index
       setQuestions(shuffledQuestions)
-      setCurrentQuestionIndex(progressData?.current_question_index || 0)
+      // Après la dernière question, l'index sauvegardé vaut questions.length : afficher l'écran de fin
+      const savedIndex = progressData?.current_question_index || 0
+      if (savedIndex >= shuffledQuestions.length) {
+        setCurrentQuestionIndex(shuffledQuestions.length - 1)
+        setTopicComplete(true)
+      } else {
+        setCurrentQuestionIndex(savedIndex)
+      }
 
       // Restore session stats from saved progress
       const questionsCorrect = progressData?.questions_correct || 0
@@ -232,7 +247,7 @@ function QuizContent() {
     setIsAnswered(true)
     setSelectedAnswer(null)
     setSessionStats(prev => ({ ...prev, incorrect: prev.incorrect + 1 }))
-    saveAnswer(false)
+    saveAnswer(false, null)
   }
 
   async function handleAnswerSelect(answer: string) {
@@ -267,10 +282,10 @@ function QuizContent() {
       [currentQuestionIndex]: isCorrect ? 'correct' : 'incorrect'
     }))
 
-    await saveAnswer(isCorrect)
+    await saveAnswer(isCorrect, answer)
   }
 
-  async function saveAnswer(isCorrect: boolean) {
+  async function saveAnswer(isCorrect: boolean, answer: string | null) {
     if (!userId) return
 
     const currentQuestion = questions[currentQuestionIndex]
@@ -284,7 +299,7 @@ function QuizContent() {
       user_id: userId,
       topic_id: currentQuestion.topic_id,
       question_text: currentQuestion.question_text,
-      user_answer: selectedAnswer || 'TIMEOUT',
+      user_answer: answer || 'TIMEOUT',
       correct_answer: currentQuestion.correct_answer,
       is_correct: isCorrect,
       time_taken: 90 - timeLeft,
@@ -366,7 +381,8 @@ function QuizContent() {
           option_c: currentQuestion.option_c,
           correct_answer: currentQuestion.correct_answer,
           explanation: currentQuestion.explanation,
-          difficulty: currentQuestion.difficulty
+          difficulty: currentQuestion.difficulty,
+          exhibits: currentQuestion.exhibits ?? [],
         },
         difficulty: currentQuestion.difficulty === 1 ? 'easy' : currentQuestion.difficulty === 2 ? 'medium' : 'hard',
         next_review_date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
@@ -483,11 +499,11 @@ function QuizContent() {
               Passer Pro
             </button>
             <button
-              onClick={() => router.push('/dashboard')}
+              onClick={() => router.push(topicId ? `/practice/${topicId}` : '/practice')}
               className="btn btn-ghost"
               style={{ width: '100%' }}
             >
-              Retour au Dashboard
+              Retour à la matière
             </button>
           </div>
         </div>
@@ -501,10 +517,10 @@ function QuizContent() {
         <div className="text-center">
           <p className="text-2xl mb-4" style={{ color: 'var(--fg-2)' }}>Aucune question disponible pour cette matière</p>
           <button
-            onClick={() => router.push('/dashboard')}
+            onClick={() => router.push(topicId ? `/practice/${topicId}` : '/practice')}
             className="btn btn-primary"
           >
-            Retour au Dashboard
+            Retour à la matière
           </button>
         </div>
       </div>
@@ -551,11 +567,11 @@ function QuizContent() {
               Recommencer depuis le début
             </button>
             <button
-              onClick={() => router.push('/dashboard')}
+              onClick={() => router.push(topicId ? `/practice/${topicId}` : '/practice')}
               className="btn btn-ghost"
               style={{ width: '100%' }}
             >
-              Retour aux matières
+              Retour à la matière
             </button>
           </div>
         </div>
@@ -716,6 +732,7 @@ function QuizContent() {
           <p className="qstem">
             {currentQuestion.question_text}
           </p>
+          {currentQuestion.exhibits?.map((ex, i) => <Exhibit key={i} exhibit={ex} />)}
 
           <div className="choices">
             {currentQuestion.shuffledOptions.map((option, idx) => {

@@ -181,35 +181,39 @@ body > * {
 }
 
 /* ============ TYPOGRAPHY ============ */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--fg-0);
-  margin: 0;
-}
+/* Dans @layer base : les classes Tailwind (mb-4, text-[32px], font-[500]...) doivent pouvoir
+   surcharger ces styles par défaut. Hors layer, ils l'emportaient toujours sur les utilitaires. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--fg-0);
+    margin: 0;
+  }
 
-h1 {
-  font-size: 2.5rem;
-  letter-spacing: -0.02em;
-}
+  h1 {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+  }
 
-h2 {
-  font-size: 2rem;
-  letter-spacing: -0.01em;
-}
+  h2 {
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+  }
 
-h3 {
-  font-size: 1.5rem;
-}
+  h3 {
+    font-size: 1.5rem;
+  }
 
-a {
-  color: var(--acc);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
+  a {
+    color: var(--acc);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
 
-a:hover {
-  color: var(--acc);
+  a:hover {
+    color: var(--acc);
+  }
 }
 
 /* ============ HEADER ============ */
@@ -280,6 +284,7 @@ nav.primary {
 
 nav.primary a {
   color: var(--fg-1);
+  white-space: nowrap;
   text-decoration: none;
   padding: 8px 14px;
   border-radius: 8px;
@@ -319,6 +324,23 @@ nav.primary a.active {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--acc-amber);
+}
+
+.header-auth-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button.avatar {
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+.header-dropdown a:hover,
+.header-dropdown button:hover {
+  color: var(--acc) !important;
+  background: var(--bg-2) !important;
 }
 
 .avatar {
@@ -1611,7 +1633,8 @@ section.block {
     line-height: 1.1 !important;
   }
 
-  h2 {
+  /* Sauf les titres qui fixent déjà leur taille (classe text-[..px]) */
+  h2:not([class*="text-["]) {
     font-size: 24px !important;
   }
 
@@ -1959,79 +1982,6 @@ section.block {
     box-sizing: border-box !important;
   }
 
-  /* Header */
-  nav.primary.desktop-only {
-    display: none;
-  }
-
-  .mobile-menu-button {
-    display: flex !important;
-    flex-direction: column;
-    gap: 5px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    margin-left: auto;
-    min-width: 44px;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .mobile-menu-button span {
-    width: 24px;
-    height: 2px;
-    background: var(--fg-0);
-    border-radius: 2px;
-    transition: all 0.2s ease;
-  }
-
-  .mobile-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--bg-1);
-    border-bottom: 1px solid var(--line);
-    padding: 16px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 1000;
-  }
-
-  .mobile-menu a {
-    padding: 12px 16px;
-    font-size: 15px;
-    color: var(--fg-1);
-    text-decoration: none;
-    border-radius: 6px;
-    transition: all 0.15s ease;
-  }
-
-  .mobile-menu a:hover {
-    background: var(--bg-2);
-    color: var(--fg-0);
-  }
-
-  .mobile-menu a.active {
-    background: var(--bg-2);
-    color: var(--acc);
-  }
-
-  header.site {
-    padding: 12px 0;
-    position: relative;
-  }
-
-  .nav {
-    gap: 16px;
-  }
-
-  .nav-end {
-    gap: 8px;
-  }
 
   .brand img {
     max-width: 140px;
@@ -2080,7 +2030,8 @@ section.block {
   }
 
   /* Block sections */
-  .block {
+  /* Sections uniquement : la classe utilitaire Tailwind `block` porte le même nom */
+  section.block {
     padding: 40px 0 !important;
   }
 
@@ -2253,4 +2204,101 @@ section.block {
 .blog-post-card:hover {
   background: var(--bg-2) !important;
   border-color: var(--line-strong) !important;
+}
+
+/* Mocks : boutons de navigation sur une seule ligne, même sur mobile */
+.mock-nav .btn {
+  white-space: nowrap;
+  min-height: 40px;
+}
+
+/* Header : menu burger jusqu'à 1023px (la navigation connectée compte 8 liens) */
+@media (max-width: 1023px) {
+  /* Header */
+  nav.primary.desktop-only {
+    display: none;
+  }
+
+  .header-auth-cta {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: auto;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-menu-button span {
+    width: 24px;
+    height: 2px;
+    background: var(--fg-0);
+    border-radius: 2px;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-1);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+  }
+
+  .mobile-menu a {
+    padding: 12px 16px;
+    font-size: 15px;
+    color: var(--fg-1);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .mobile-menu a:hover {
+    background: var(--bg-2);
+    color: var(--fg-0);
+  }
+
+  .mobile-menu a.active {
+    background: var(--bg-2);
+    color: var(--acc);
+  }
+
+  header.site {
+    padding: 12px 0;
+    position: relative;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .nav-end {
+    gap: 8px;
+  }
+}
+
+/* Header : liens plus compacts sur les petits écrans de bureau */
+@media (min-width: 1024px) and (max-width: 1240px) {
+  nav.primary {
+    gap: 2px;
+  }
+  nav.primary a {
+    padding: 8px 10px;
+  }
 }
