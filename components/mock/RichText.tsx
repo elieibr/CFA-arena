@@ -26,7 +26,17 @@ function renderInline(raw: string) {
       )
     }
     if (part.startsWith('$')) {
-      return <span key={i} dangerouslySetInnerHTML={{ __html: tex(asTex(part.slice(1, -1)), false) }} />
+      const src = asTex(part.slice(1, -1))
+      // Une longue formule en ligne ne peut pas passer à la ligne : on la rend défilable plutôt
+      // que de laisser déborder la page sur mobile.
+      const long = src.length > 40
+      return (
+        <span
+          key={i}
+          style={long ? { display: 'inline-block', maxWidth: '100%', overflowX: 'auto', overflowY: 'hidden', verticalAlign: 'bottom' } : undefined}
+          dangerouslySetInnerHTML={{ __html: tex(src, false) }}
+        />
+      )
     }
     part = part.replaceAll(DOLLAR, '$')
     if (part.startsWith('**')) {
