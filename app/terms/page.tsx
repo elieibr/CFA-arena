@@ -21,7 +21,11 @@ export default function TermsPage() {
 
       <h2>3. Offres</h2>
       <ul>
-        <li>Offre gratuite : accès limité à 100 questions.</li>
+        <li>
+          Phase de lancement : l&apos;ensemble du contenu est accessible gratuitement, sans limite. Avant l&apos;activation
+          d&apos;une offre payante, les utilisateurs en seront informés.
+        </li>
+        <li>Offre gratuite (après la phase de lancement) : accès limité à 100 questions.</li>
         <li>Offre Pro : abonnement mensuel donnant un accès sans cette limite. Le prix en vigueur est affiché sur la page d&apos;abonnement avant le paiement.</li>
       </ul>
 

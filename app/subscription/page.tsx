@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { FREE_ACCESS } from '@/lib/access'
 
 export default function SubscriptionPage() {
   const [profile, setProfile] = useState<any>(null)
@@ -11,6 +13,7 @@ export default function SubscriptionPage() {
   const [subInfo, setSubInfo] = useState<{ renewsAt: string | null; cancelAtPeriodEnd: boolean; amount: number | null; currency: string | null } | null>(null)
   const [portalLoading, setPortalLoading] = useState(false)
   const [portalError, setPortalError] = useState<string | null>(null)
+  const [checkoutError, setCheckoutError] = useState<string | null>(null)
   const router = useRouter()
 
   const supabase = createBrowserClient(
@@ -71,6 +74,7 @@ export default function SubscriptionPage() {
 
   async function handleSubscribe() {
     setCheckoutLoading(true)
+    setCheckoutError(null)
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
@@ -87,14 +91,18 @@ export default function SubscriptionPage() {
 
       if (data.url) {
         window.location.href = data.url
-      } else {
-        console.error('No checkout URL returned')
-        setCheckoutLoading(false)
+        return
       }
+      setCheckoutError(
+        data.error === 'Already subscribed'
+          ? 'Votre abonnement Pro est déjà actif. Rechargez la page.'
+          : 'Le paiement est momentanément indisponible. Réessayez dans quelques minutes ou contactez le support.'
+      )
     } catch (error) {
       console.error('Checkout error:', error)
-      setCheckoutLoading(false)
+      setCheckoutError('Le paiement est momentanément indisponible. Vérifiez votre connexion et réessayez.')
     }
+    setCheckoutLoading(false)
   }
 
   if (loading) {
@@ -107,6 +115,31 @@ export default function SubscriptionPage() {
 
   // Check if user has active subscription
   const hasActiveSubscription = profile?.is_pro === true
+
+  // Phase de test : pas d'abonnement à proposer (les abonnés existants gardent la gestion ci-dessous)
+  if (FREE_ACCESS && !hasActiveSubscription) {
+    return (
+      <div className="page">
+        <section className="block" style={{ paddingTop: '72px', paddingBottom: '96px' }}>
+          <div className="wrap" style={{ maxWidth: '560px', textAlign: 'center' }}>
+            <div className="eyebrow" style={{ justifyContent: 'center', marginBottom: '16px' }}>
+              Phase de test
+            </div>
+            <h1 style={{ fontSize: '36px', fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.2, marginBottom: '16px' }}>
+              Tout est gratuit pour l&apos;instant
+            </h1>
+            <p style={{ color: 'var(--fg-2)', fontSize: '16px', lineHeight: 1.6, marginBottom: '32px' }}>
+              Aucun abonnement n&apos;est nécessaire : vous avez accès à toutes les questions, aux mocks chronométrés, à
+              l&apos;examen blanc et aux fiches de cours. Si une offre payante est lancée, vous en serez prévenu à l&apos;avance.
+            </p>
+            <Link href="/practice" className="btn" style={{ background: 'var(--acc)', color: 'var(--bg-0)', fontWeight: 500 }}>
+              S&apos;entraîner
+            </Link>
+          </div>
+        </section>
+      </div>
+    )
+  }
 
   return (
     <div className="page">
@@ -342,6 +375,11 @@ export default function SubscriptionPage() {
                 >
                   {checkoutLoading ? 'Redirection vers Stripe...' : 'Passer Pro — 7,99€/mois'}
                 </button>
+                {checkoutError && (
+                  <div role="alert" style={{ marginTop: '-8px', marginBottom: '20px', fontSize: '13px', color: 'var(--danger)' }}>
+                    {checkoutError}
+                  </div>
+                )}
 
                 {/* Footer */}
                 <div

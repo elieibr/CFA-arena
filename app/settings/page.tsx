@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { FREE_ACCESS } from '@/lib/access'
 import { useRouter } from 'next/navigation'
 import { createBrowserClient } from '@supabase/ssr'
 
@@ -108,12 +109,16 @@ export default function SettingsPage() {
                 {account
                   ? account.isPro
                     ? 'Pro · accès illimité'
-                    : 'Gratuit · 100 questions offertes'
+                    : FREE_ACCESS
+                      ? 'Gratuit · accès complet pendant la phase de test'
+                      : 'Gratuit · 100 questions offertes'
                   : '…'}
               </div>
-              <Link href="/subscription" className="btn btn-ghost">
-                {account?.isPro ? 'Gérer mon abonnement' : 'Passer Pro'}
-              </Link>
+              {(account?.isPro || !FREE_ACCESS) && (
+                <Link href="/subscription" className="btn btn-ghost">
+                  {account?.isPro ? 'Gérer mon abonnement' : 'Passer Pro'}
+                </Link>
+              )}
             </div>
           </div>
 

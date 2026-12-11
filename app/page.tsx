@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { FREE_ACCESS } from '@/lib/access'
 import { useRouter } from 'next/navigation'
 
 export default function LandingPage() {
@@ -38,7 +39,7 @@ export default function LandingPage() {
             marginBottom: '24px',
             letterSpacing: '-2px'
           }}>
-            Préparez le CFA Level 1.<br />Sérieusement.
+            Préparez le CFA Level&nbsp;1.<br />Sérieusement.
           </h1>
 
           <p style={{
@@ -49,7 +50,7 @@ export default function LandingPage() {
             maxWidth: '700px',
             margin: '0 auto 48px'
           }}>
-            1 000 questions au format CFA. 10 matières. Classement en temps réel. La plateforme de préparation CFA qui ne prend pas les candidats pour des idiots.
+            Plus de 650 questions au format CFA. 10 matières. Classement en temps réel. La plateforme de préparation CFA qui ne prend pas les candidats pour des idiots.
           </p>
 
           <div className="landing-hero-buttons" style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '64px' }}>
@@ -66,8 +67,8 @@ export default function LandingPage() {
             }}>
               Commencer gratuitement
             </Link>
-            <Link href="/leaderboard" className="btn btn-ghost" style={{ padding: '14px 32px', fontSize: '16px' }}>
-              Voir le classement
+            <Link href="/courses" className="btn btn-ghost" style={{ padding: '14px 32px', fontSize: '16px', justifyContent: 'center' }}>
+              Voir les fiches de cours
             </Link>
           </div>
 
@@ -82,7 +83,7 @@ export default function LandingPage() {
             borderRadius: '12px'
           }}>
             {[
-              '1 000 QUESTIONS',
+              '650+ QUESTIONS',
               '10 MATIÈRES',
               'CLASSEMENT LIVE',
               'GRATUIT POUR COMMENCER'
@@ -120,7 +121,7 @@ export default function LandingPage() {
             {[
               {
                 title: 'Quiz adaptatif',
-                desc: '1 000 questions au style de l\'examen CFA. Chrono. Difficulté progressive.',
+                desc: 'Plus de 650 questions au style de l\'examen CFA. Chrono. Difficulté progressive.',
                 icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6h10M7 10h10M7 14h6"/></svg>
               },
               {
@@ -163,154 +164,193 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" style={{ padding: '80px 24px' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <h2 style={{
-            fontSize: '42px',
-            fontWeight: 600,
-            color: 'var(--fg-0)',
-            textAlign: 'center',
-            marginBottom: '64px',
-            letterSpacing: '-1px'
-          }}>
-            Tarifs transparents
-          </h2>
-
-          <div className="landing-pricing-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
-            {/* Free */}
-            <div style={{
-              padding: '40px',
-              background: '#0c1015',
-              border: '1px solid #1c232d',
-              borderRadius: '12px'
-            }}>
-              <div style={{
-                fontSize: '14px',
-                fontWeight: 600,
-                color: 'var(--fg-2)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                marginBottom: '12px'
-              }}>
-                FREE
-              </div>
-              <div style={{
-                fontSize: '48px',
-                fontWeight: 700,
-                color: 'var(--fg-0)',
-                marginBottom: '8px'
-              }}>
-                0€
-              </div>
-              <div style={{
-                fontSize: '14px',
-                color: 'var(--fg-3)',
-                marginBottom: '32px',
-                fontFamily: 'var(--font-mono)'
-              }}>
-                Gratuit pour toujours
-              </div>
-
-              <ul style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: '0 0 32px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px'
-              }}>
-                {[
-                  '100 questions offertes',
-                  'Toutes les matières',
-                  'Classement visible',
-                  'Profil public'
-                ].map((item, i) => (
-                  <li key={i} style={{
-                    fontSize: '15px',
-                    color: 'var(--fg-1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px'
-                  }}>
-                    <span style={{ color: 'var(--acc)' }}>✓</span> {item}
-                  </li>
-                ))}
-              </ul>
-
-              <Link href="/signup" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
-                Commencer gratuitement
-              </Link>
-            </div>
-
-            {/* Pro */}
-            <div style={{
-              padding: '40px',
+      {FREE_ACCESS ? (
+        <section id="pricing" style={{ padding: '80px 24px' }}>
+          <div
+            style={{
+              maxWidth: '760px',
+              margin: '0 auto',
+              padding: '48px 40px',
               background: '#0c1015',
               border: '1px solid #1c232d',
               borderRadius: '12px',
-              position: 'relative'
-            }}>
-              <div style={{
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
                 fontSize: '14px',
                 fontWeight: 600,
                 color: 'var(--acc)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.1em',
-                marginBottom: '12px'
-              }}>
-                PRO
-              </div>
+                marginBottom: '12px',
+              }}
+            >
+              Phase de test
+            </div>
+            <h2 style={{ fontSize: '36px', fontWeight: 600, color: 'var(--fg-0)', letterSpacing: '-1px', marginBottom: '16px' }}>
+              Tout est gratuit
+            </h2>
+            <p style={{ fontSize: '16px', color: 'var(--fg-2)', lineHeight: 1.6, marginBottom: '32px' }}>
+              Accès complet aux 10 matières : pratique libre, mocks chronométrés avec graphiques et tableaux, examen blanc,
+              fiches de cours et formules. Sans carte bancaire. Vos retours nous aident à améliorer la plateforme.
+            </p>
+            <Link href="/signup" className="btn" style={{ justifyContent: 'center', background: 'var(--acc)', color: '#07090c', fontWeight: 500 }}>
+              Commencer gratuitement
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <section id="pricing" style={{ padding: '80px 24px' }}>
+          <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+            <h2 style={{
+              fontSize: '42px',
+              fontWeight: 600,
+              color: 'var(--fg-0)',
+              textAlign: 'center',
+              marginBottom: '64px',
+              letterSpacing: '-1px'
+            }}>
+              Tarifs transparents
+            </h2>
+
+            <div className="landing-pricing-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
+              {/* Free */}
               <div style={{
-                fontSize: '48px',
-                fontWeight: 700,
-                color: 'var(--fg-0)',
-                marginBottom: '8px'
+                padding: '40px',
+                background: '#0c1015',
+                border: '1px solid #1c232d',
+                borderRadius: '12px'
               }}>
-                7,99€<span style={{ fontSize: '20px', color: 'var(--fg-3)' }}>/mois</span>
-              </div>
-              <div style={{
-                fontSize: '14px',
-                color: 'var(--fg-3)',
-                marginBottom: '32px',
-                fontFamily: 'var(--font-mono)'
-              }}>
-                Sans engagement
+                <div style={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: 'var(--fg-2)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.1em',
+                  marginBottom: '12px'
+                }}>
+                  FREE
+                </div>
+                <div style={{
+                  fontSize: '48px',
+                  fontWeight: 700,
+                  color: 'var(--fg-0)',
+                  marginBottom: '8px'
+                }}>
+                  0€
+                </div>
+                <div style={{
+                  fontSize: '14px',
+                  color: 'var(--fg-3)',
+                  marginBottom: '32px',
+                  fontFamily: 'var(--font-mono)'
+                }}>
+                  Gratuit pour toujours
+                </div>
+
+                <ul style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0 0 32px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px'
+                }}>
+                  {[
+                    '100 questions offertes',
+                    'Toutes les matières',
+                    'Classement visible',
+                    'Profil public'
+                  ].map((item, i) => (
+                    <li key={i} style={{
+                      fontSize: '15px',
+                      color: 'var(--fg-1)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px'
+                    }}>
+                      <span style={{ color: 'var(--acc)' }}>✓</span> {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link href="/signup" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
+                  Commencer gratuitement
+                </Link>
               </div>
 
-              <ul style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: '0 0 32px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px'
+              {/* Pro */}
+              <div style={{
+                padding: '40px',
+                background: '#0c1015',
+                border: '1px solid #1c232d',
+                borderRadius: '12px',
+                position: 'relative'
               }}>
-                {[
-                  'Questions illimitées',
-                  '10 matières complètes',
-                  'Fiches de cours + formules',
-                  'Historique complet',
-                  'Badge Pro'
-                ].map((item, i) => (
-                  <li key={i} style={{
-                    fontSize: '15px',
-                    color: 'var(--fg-1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px'
-                  }}>
-                    <span style={{ color: 'var(--acc)' }}>✓</span> {item}
-                  </li>
-                ))}
-              </ul>
+                <div style={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: 'var(--acc)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.1em',
+                  marginBottom: '12px'
+                }}>
+                  PRO
+                </div>
+                <div style={{
+                  fontSize: '48px',
+                  fontWeight: 700,
+                  color: 'var(--fg-0)',
+                  marginBottom: '8px'
+                }}>
+                  7,99€<span style={{ fontSize: '20px', color: 'var(--fg-3)' }}>/mois</span>
+                </div>
+                <div style={{
+                  fontSize: '14px',
+                  color: 'var(--fg-3)',
+                  marginBottom: '32px',
+                  fontFamily: 'var(--font-mono)'
+                }}>
+                  Sans engagement
+                </div>
 
-              <Link href="/subscription" className="btn" style={{ width: '100%', justifyContent: 'center', background: 'var(--acc)', color: '#07090c', fontWeight: 500 }}>
-                Passer Pro
-              </Link>
+                <ul style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0 0 32px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px'
+                }}>
+                  {[
+                    'Questions illimitées',
+                    '10 matières complètes',
+                    'Fiches de cours + formules',
+                    'Historique complet',
+                    'Badge Pro'
+                  ].map((item, i) => (
+                    <li key={i} style={{
+                      fontSize: '15px',
+                      color: 'var(--fg-1)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px'
+                    }}>
+                      <span style={{ color: 'var(--acc)' }}>✓</span> {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link href="/subscription" className="btn" style={{ width: '100%', justifyContent: 'center', background: 'var(--acc)', color: '#07090c', fontWeight: 500 }}>
+                  Passer Pro
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* FAQ */}
       <section style={{ padding: '80px 24px', background: 'var(--bg-1)' }}>
@@ -345,8 +385,15 @@ export default function LandingPage() {
                 a: "Le classement est mis à jour en temps réel en fonction de vos points (calculés selon la difficulté et le temps de réponse). Vous pouvez vous comparer à d'autres candidats et grimper dans les ligues (Bronze, Silver, Gold, Diamond, Master)."
               },
               {
-                q: "Puis-je annuler mon abonnement ?",
-                a: "Oui, l'abonnement Pro est sans engagement et résiliable à tout moment. Le plan Free reste gratuit pour toujours, dans la limite de 100 questions."
+                ...(FREE_ACCESS
+                  ? {
+                      q: 'Est-ce vraiment gratuit ?',
+                      a: "Oui. Pendant la phase de test, tout CharterPath est accessible gratuitement et sans carte bancaire. Si une offre payante est lancée plus tard, vous en serez prévenu à l'avance.",
+                    }
+                  : {
+                      q: 'Puis-je annuler mon abonnement ?',
+                      a: "Oui, l'abonnement Pro est sans engagement et résiliable à tout moment. Le plan Free reste gratuit pour toujours, dans la limite de 100 questions.",
+                    }),
               }
             ].map((faq, i) => (
               <div key={i} style={{
@@ -416,7 +463,9 @@ export default function LandingPage() {
             marginBottom: '40px',
             lineHeight: 1.6
           }}>
-            Rejoignez des centaines de candidats qui révisent sérieusement avec CharterPath.
+            {FREE_ACCESS
+              ? 'Accès complet et gratuit pendant la phase de test, sans carte bancaire.'
+              : '100 questions offertes, sans carte bancaire. Passez Pro quand vous voulez.'}
           </p>
           <Link href="/signup" style={{
             padding: '16px 48px',
@@ -462,7 +511,7 @@ export default function LandingPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: '24px', rowGap: '0' }}>
             <Link href="/blog" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Blog</Link>
-            <Link href="/leaderboard" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Classement</Link>
+            <Link href="/courses" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Cours</Link>
             <Link href="/login" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Se connecter</Link>
             <Link href="/signup" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>S&apos;inscrire</Link>
             <Link href="/terms" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>CGU</Link>
