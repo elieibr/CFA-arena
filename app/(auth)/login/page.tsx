@@ -10,7 +10,7 @@ function LoginForm() {
   const [password, setPassword] = useState('')
   const [formError, setError] = useState<string | null>(null)
   const searchParams = useSearchParams()
-  const error = formError ?? (searchParams.get('error') === 'auth' ? 'La connexion a échoué, réessaie.' : null)
+  const error = formError ?? (searchParams.get('error') === 'auth' ? 'La connexion a échoué, veuillez réessayer.' : null)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
 
@@ -56,7 +56,7 @@ function LoginForm() {
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+          <div role="alert" className="border px-4 py-3 rounded-lg text-[14px]" style={{ background: 'rgba(229, 72, 77, 0.08)', borderColor: 'rgba(229, 72, 77, 0.35)', color: '#ff8f92' }}>
             {error}
           </div>
         )}
@@ -71,26 +71,33 @@ function LoginForm() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="votre@email.com"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                Mot de passe
-              </label>
+              <div className="flex items-baseline justify-between mb-1">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                  Mot de passe
+                </label>
+                <Link href="/forgot-password" className="text-[13px]" style={{ color: 'var(--acc)' }}>
+                  Mot de passe oublié ?
+                </Link>
+              </div>
               <input
                 id="password"
                 name="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="••••••••"
               />
             </div>
@@ -106,7 +113,7 @@ function LoginForm() {
         </form>
 
         <p className="text-center text-sm text-gray-600">
-          Pas encore de compte?{' '}
+          Pas encore de compte ?{' '}
           <Link href="/signup" className="font-semibold" style={{ color: 'var(--acc)' }}>
             Inscrivez-vous
           </Link>

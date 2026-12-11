@@ -27,14 +27,14 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: "CharterPath — Préparation CFA Level 1",
-  description: "1 000 questions CFA Level 1, classement en temps réel, quiz adaptatif. La plateforme de préparation CFA la plus sérieuse.",
+  description: "Plus de 650 questions CFA Level 1, classement en temps réel, quiz adaptatif. La plateforme de préparation CFA la plus sérieuse.",
   metadataBase: new URL('https://charterpath.app'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: "CharterPath — Préparation CFA Level 1",
-    description: "1 000 questions CFA Level 1, classement en temps réel, quiz adaptatif. La plateforme de préparation CFA la plus sérieuse.",
+    description: "Plus de 650 questions CFA Level 1, classement en temps réel, quiz adaptatif. La plateforme de préparation CFA la plus sérieuse.",
     url: 'https://charterpath.app',
     siteName: 'CharterPath',
     locale: 'fr_FR',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "CharterPath — Préparation CFA Level 1",
-    description: "1 000 questions CFA Level 1, classement en temps réel, quiz adaptatif. La plateforme de préparation CFA la plus sérieuse.",
+    description: "Plus de 650 questions CFA Level 1, classement en temps réel, quiz adaptatif. La plateforme de préparation CFA la plus sérieuse.",
   },
   robots: {
     index: true,

@@ -63,7 +63,7 @@ export default function SignupPage() {
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+          <div role="alert" className="border px-4 py-3 rounded-lg text-[14px]" style={{ background: 'rgba(229, 72, 77, 0.08)', borderColor: 'rgba(229, 72, 77, 0.35)', color: '#ff8f92' }}>
             {error}
           </div>
         )}
@@ -81,7 +81,7 @@ export default function SignupPage() {
                 required
                 minLength={3}
                 maxLength={30}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="votreusername"
               />
             </div>
@@ -95,7 +95,7 @@ export default function SignupPage() {
                 name="fullName"
                 type="text"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="Jean Dupont"
               />
             </div>
@@ -109,7 +109,7 @@ export default function SignupPage() {
                 name="email"
                 type="email"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="votre@email.com"
               />
             </div>
@@ -124,7 +124,7 @@ export default function SignupPage() {
                 type="password"
                 required
                 minLength={6}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="••••••••"
               />
             </div>
@@ -139,7 +139,7 @@ export default function SignupPage() {
                 type="password"
                 required
                 minLength={6}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--acc)] focus:border-transparent"
                 placeholder="••••••••"
               />
             </div>
@@ -190,7 +190,7 @@ export default function SignupPage() {
         </button>
 
         <p className="text-center text-sm text-gray-600">
-          Déjà un compte?{' '}
+          Déjà un compte ?{' '}
           <Link href="/login" className="font-semibold" style={{ color: 'var(--acc)' }}>
             Connectez-vous
           </Link>

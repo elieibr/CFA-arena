@@ -116,12 +116,12 @@ export default function FormulaExplorer({ formulas }: { formulas: FormulaItem[] 
 
       {reviewMode && (
         <p style={{ color: 'var(--fg-3)', fontSize: '13px', marginBottom: '20px' }}>
-          Devine la formule à partir de son nom, puis clique sur la carte pour la vérifier.
+          Retrouvez la formule à partir de son nom, puis cliquez sur la carte pour vérifier.
         </p>
       )}
 
       {visible.length === 0 && (
-        <p style={{ color: 'var(--fg-3)', fontSize: '14px' }}>Aucune formule ne correspond à ta recherche.</p>
+        <p style={{ color: 'var(--fg-3)', fontSize: '14px' }}>Aucune formule ne correspond à votre recherche.</p>
       )}
 
       {byGroup.map(([g, items]) => (
@@ -139,13 +139,13 @@ export default function FormulaExplorer({ formulas }: { formulas: FormulaItem[] 
           >
             {g} · {items.length}
           </h3>
-          <div style={{ display: 'grid', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '12px' }}>
             {items.map((f) => {
               const hidden = reviewMode && !revealed.has(f.id)
               return (
                 <article
                   key={f.id}
-                  style={{ border: '1px solid var(--line)', borderRadius: '10px', background: 'var(--bg-1)', padding: '16px 18px' }}
+                  style={{ minWidth: 0, border: '1px solid var(--line)', borderRadius: '10px', background: 'var(--bg-1)', padding: '16px 18px' }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'flex-start' }}>
                     <h4 style={{ fontSize: '15px', fontWeight: 500, color: 'var(--fg-0)', margin: 0 }}>{f.name}</h4>

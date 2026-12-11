@@ -1,6 +1,6 @@
 ---
 title: "CFA Level 1 vs MBA: Which One Should You Choose?"
-description: "CFA or MBA? A honest comparison of cost, time, career impact, and ROI to help finance professionals make the right choice."
+description: "CFA or MBA? An honest comparison of cost, time, career impact, and ROI to help finance professionals make the right choice."
 date: "2026-06-03"
 slug: "cfa-vs-mba-which-one-should-you-choose"
 ---
