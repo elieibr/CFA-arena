@@ -1,12 +1,13 @@
+import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 
 export const metadata = { title: 'Politique de confidentialité — CharterPath' }
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Politique de confidentialité" updated="6 novembre 2026">
+    <LegalPage title="Politique de confidentialité" updated="12 décembre 2026">
       <h2>Responsable du traitement</h2>
-      <p>[NOM / RAISON SOCIALE ET ADRESSE : voir mentions légales]. Contact : <a href="mailto:support@charterpath.app">support@charterpath.app</a></p>
+      <p>L&apos;éditeur du site, dont l&apos;identité et l&apos;adresse figurent dans les <Link href="/legal">mentions légales</Link>. Contact : <a href="mailto:support@charterpath.app">support@charterpath.app</a></p>
 
       <h2>Données collectées</h2>
       <ul>
@@ -28,7 +29,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Supabase : base de données et authentification.</li>
         <li>Vercel : hébergement.</li>
-        <li>Stripe : paiements.</li>
+        <li>Stripe : paiements (quand les abonnements payants seront activés).</li>
         <li>Resend : envoi d&apos;emails.</li>
       </ul>
       <p>Certains de ces prestataires sont situés hors de l&apos;Union européenne ; les transferts s&apos;appuient sur les garanties prévues par le RGPD (clauses contractuelles types).</p>

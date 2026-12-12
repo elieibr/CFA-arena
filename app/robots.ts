@@ -5,8 +5,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow: ['/dashboard', '/quiz', '/settings', '/review', '/statistics', '/exam', '/subscription', '/onboarding'],
+        // Seules les pages publiques sont indexables ; le reste demande un compte (proxy.ts)
+        allow: ['/$', '/blog', '/login', '/signup', '/terms', '/privacy', '/legal'],
+        disallow: '/',
       },
     ],
     sitemap: 'https://charterpath.app/sitemap.xml',

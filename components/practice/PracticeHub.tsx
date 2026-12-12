@@ -7,7 +7,7 @@ import { scoreKey } from '@/lib/mock-scores'
 import { scoreColor, usePracticeState } from './usePracticeState'
 
 export default function PracticeHub({ topics }: { topics: TopicSummary[] }) {
-  const { loaded, userId, progress, scores } = usePracticeState()
+  const { userId, progress, scores } = usePracticeState()
   const totalQuestions = topics.reduce((n, t) => n + t.bankCount, 0)
   const totalMocks = topics.reduce((n, t) => n + t.mocks.length, 0)
 
@@ -24,18 +24,6 @@ export default function PracticeHub({ topics }: { topics: TopicSummary[] }) {
           Pour chaque matière : la pratique libre question par question ({totalQuestions} questions au total), des mocks
           chronométrés avec graphiques et tableaux ({totalMocks} disponibles), et votre progression au même endroit.
         </p>
-
-        {loaded && !userId && (
-          <p className="text-[13px] text-[var(--fg-2)] bg-[var(--bg-1)] border border-[var(--line)] rounded-[10px] px-4 py-3 mb-6">
-            {FREE_ACCESS
-              ? 'Tout est gratuit pendant la phase de test, et les mocks sont accessibles sans compte.'
-              : 'Le mock A de chaque matière est accessible sans compte.'}{' '}
-            <Link href="/signup" className="text-[var(--acc)]">
-              Créez un compte gratuit
-            </Link>{' '}
-            pour la pratique libre et le suivi de votre progression.
-          </p>
-        )}
 
         <Link
           href="/exam"

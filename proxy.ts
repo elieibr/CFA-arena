@@ -1,18 +1,25 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-// Pages réservées aux utilisateurs connectés (les pages gardent aussi leur propre vérification).
-const PROTECTED_PREFIXES = [
-  '/dashboard',
-  '/quiz',
-  '/exam',
-  '/review',
-  '/statistics',
-  '/settings',
-  '/subscription',
-  '/leaderboard',
-  '/onboarding',
+// Le site est accessible uniquement avec un compte. Seules ces pages restent publiques :
+// accueil, authentification, pages légales (obligatoires) et blog (référencement).
+const PUBLIC_EXACT = ['/']
+const PUBLIC_PREFIXES = [
+  '/login',
+  '/signup',
+  '/forgot-password',
+  '/reset-password',
+  '/auth', // callback Supabase (confirmation d'email, récupération de mot de passe)
+  '/terms',
+  '/privacy',
+  '/legal',
+  '/blog',
+  '/opengraph-image',
 ]
+
+function isPublic(pathname: string) {
+  return PUBLIC_EXACT.includes(pathname) || PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+}
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request })
@@ -39,15 +46,13 @@ export async function proxy(request: NextRequest) {
   // Valide le JWT auprès de Supabase et rafraîchit les cookies de session si besoin.
   const { data: { user } } = await supabase.auth.getUser()
 
-  const { pathname } = request.nextUrl
-  const isProtected = PROTECTED_PREFIXES.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`)
-  )
+  const { pathname, search } = request.nextUrl
 
-  if (isProtected && !user) {
+  if (!user && !isPublic(pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
-    url.search = ''
+    // Après connexion, retour à la page demandée
+    url.search = `?next=${encodeURIComponent(pathname + search)}`
     return NextResponse.redirect(url)
   }
 

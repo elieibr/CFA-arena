@@ -16,12 +16,10 @@ const isPractice = (p: string) => ['/practice', '/quiz', '/exam'].some((r) => p 
 // Pages accessibles sans compte
 const PUBLIC_NAV: NavItem[] = [
   { href: '/', label: 'Accueil', match: (p) => p === '/' },
-  { href: '/courses', label: 'Cours', match: (p) => p.startsWith('/courses') },
-  { href: '/practice', label: "S'entraîner", match: isPractice },
   { href: '/blog', label: 'Blog', match: (p) => p.startsWith('/blog') },
 ]
 
-// Pages réservées aux utilisateurs connectés (protégées par proxy.ts)
+// Navigation des utilisateurs connectés (tout le contenu demande un compte, voir proxy.ts)
 const PRIVATE_NAV: NavItem[] = [
   { href: '/dashboard', label: 'Accueil', match: (p) => p === '/dashboard' },
   { href: '/practice', label: "S'entraîner", match: isPractice },

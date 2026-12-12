@@ -67,8 +67,8 @@ export default function LandingPage() {
             }}>
               Commencer gratuitement
             </Link>
-            <Link href="/courses" className="btn btn-ghost" style={{ padding: '14px 32px', fontSize: '16px', justifyContent: 'center' }}>
-              Voir les fiches de cours
+            <Link href="/login" className="btn btn-ghost" style={{ padding: '14px 32px', fontSize: '16px', justifyContent: 'center' }}>
+              Se connecter
             </Link>
           </div>
 
@@ -511,7 +511,6 @@ export default function LandingPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: '24px', rowGap: '0' }}>
             <Link href="/blog" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Blog</Link>
-            <Link href="/courses" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Cours</Link>
             <Link href="/login" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>Se connecter</Link>
             <Link href="/signup" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>S&apos;inscrire</Link>
             <Link href="/terms" style={{ fontSize: '14px', color: 'var(--fg-2)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>CGU</Link>

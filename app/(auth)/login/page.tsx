@@ -5,6 +5,12 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { createBrowserClient } from '@supabase/ssr'
 import Link from 'next/link'
 
+// Page de retour après connexion : uniquement un chemin interne (évite les redirections externes)
+function safeNext(next: string | null): string {
+  if (next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')) return next
+  return '/dashboard'
+}
+
 function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -37,8 +43,8 @@ function LoginForm() {
       }
 
       if (data.user) {
-        // Success - redirect to dashboard
-        router.push('/dashboard')
+        // Retour à la page demandée avant la connexion (ou au tableau de bord)
+        router.push(safeNext(searchParams.get('next')))
         router.refresh()
       }
     } catch (err) {
