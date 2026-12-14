@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { CONTACT_EMAIL } from '@/components/legal/PrivacyContent'
 import { FREE_ACCESS } from '@/lib/access'
 
 export default function SubscriptionPage() {
@@ -135,6 +136,12 @@ export default function SubscriptionPage() {
             <Link href="/practice" className="btn" style={{ background: 'var(--acc)', color: 'var(--bg-0)', fontWeight: 500 }}>
               S&apos;entraîner
             </Link>
+            <p style={{ marginTop: '32px', fontSize: '13px', color: 'var(--fg-3)' }}>
+              Une question ?{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--acc)', textDecoration: 'underline' }}>
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
         </section>
       </div>
@@ -493,7 +500,7 @@ export default function SubscriptionPage() {
             }}
           >
             Annulation possible à tout moment · Remboursement intégral sous 14 jours ·
-            Questions ? <a href="mailto:support@charterpath.app" style={{ color: 'var(--acc)', textDecoration: 'underline', display: 'inline-block', padding: '12px 0' }}>support@charterpath.app</a>
+            Questions ? <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--acc)', textDecoration: 'underline', display: 'inline-block', padding: '12px 0' }}>{CONTACT_EMAIL}</a>
           </div>
         </div>
       </section>

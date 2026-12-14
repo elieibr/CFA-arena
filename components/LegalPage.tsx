@@ -13,6 +13,7 @@ export default function LegalPage({ title, updated, children }: { title: string;
         <div className="legal-content">{children}</div>
         <style>{`
           .legal-content h2 { font-size: 20px; font-weight: 500; color: var(--fg-0); margin: 32px 0 12px; }
+          .legal-content h3 { font-size: 16px; font-weight: 500; color: var(--fg-0); margin: 20px 0 8px; }
           .legal-content p, .legal-content ul { margin: 0 0 16px; }
           .legal-content ul { padding-left: 20px; }
           .legal-content a { color: var(--acc); }

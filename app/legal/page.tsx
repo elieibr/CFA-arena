@@ -1,20 +1,19 @@
-import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
+import PrivacyContent, { ContactLink } from '@/components/legal/PrivacyContent'
 
 export const metadata = { title: 'Mentions légales — CharterPath' }
 
 export default function LegalNoticePage() {
   return (
-    <LegalPage title="Mentions légales" updated="12 décembre 2026">
+    <LegalPage title="Mentions légales" updated="14 décembre 2026">
       <h2>Éditeur du site</h2>
       <p>
-        Nom du site : CharterPath<br />
-        Statut : [À COMPLÉTER]<br />
-        Nom ou raison sociale : [À COMPLÉTER]<br />
-        SIRET : [À COMPLÉTER]<br />
-        Adresse postale : [À COMPLÉTER]<br />
-        E-mail de contact : [À COMPLÉTER]<br />
-        Directeur de la publication : [À COMPLÉTER]
+        CharterPath est édité par une personne physique agissant à titre non professionnel, qui a choisi de préserver son
+        anonymat conformément à l&apos;article 6-III-2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans
+        l&apos;économie numérique (LCEN). Ses éléments d&apos;identification ont été communiqués à l&apos;hébergeur.
+      </p>
+      <p>
+        Contact : <ContactLink />
       </p>
 
       <h2>Hébergeur</h2>
@@ -22,23 +21,21 @@ export default function LegalNoticePage() {
         Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis,{' '}
         <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>.
       </p>
-      <p>
-        Les sous-traitants techniques (base de données, envoi d&apos;e-mails, paiements) sont indiqués dans la{' '}
-        <Link href="/privacy">politique de confidentialité</Link>.
-      </p>
+
+      <h2>Politique de confidentialité (RGPD)</h2>
+      <PrivacyContent headingLevel={3} />
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        Les contenus du site (questions, explications, cours, articles) sont des créations originales de l&apos;éditeur,
-        réalisées à visée pédagogique. Toute reproduction sans autorisation est interdite.
+        Les contenus du site (questions, explications, fiches, articles) sont des créations originales. Toute reproduction sans
+        autorisation est interdite.
       </p>
 
       <h2>Mention relative au CFA Institute</h2>
       <p>
-        CFA® et Chartered Financial Analyst® sont des marques déposées du CFA Institute. CharterPath n&apos;est ni affilié,
-        ni approuvé, ni sponsorisé par le CFA Institute, qui ne garantit pas l&apos;exactitude ni la qualité de son contenu.
-        Les questions proposées sur CharterPath sont des créations originales à visée pédagogique : elles ne reproduisent
-        aucune question d&apos;examen ni aucun contenu publié par le CFA Institute.
+        CFA® et Chartered Financial Analyst® sont des marques déposées du CFA Institute. CharterPath est un produit indépendant,
+        ni affilié, ni approuvé, ni sponsorisé par le CFA Institute. Les questions sont des créations originales à visée
+        pédagogique.
       </p>
     </LegalPage>
   )
