@@ -26,7 +26,6 @@ const PRIVATE_NAV: NavItem[] = [
   { href: '/courses', label: 'Cours', match: (p) => p.startsWith('/courses') },
   { href: '/review', label: 'Révision', match: (p) => p.startsWith('/review') },
   { href: '/statistics', label: 'Stats', match: (p) => p === '/statistics' },
-  { href: '/leaderboard', label: 'Classement', match: (p) => p === '/leaderboard' },
   { href: '/blog', label: 'Blog', match: (p) => p.startsWith('/blog') },
 ]
 
@@ -197,9 +196,6 @@ export default function Header() {
                       overflow: 'hidden',
                     }}
                   >
-                    <Link role="menuitem" href={username ? `/profile/${username}` : '/settings'} onClick={() => setProfileMenuOpen(false)} style={menuItemStyle}>
-                      Mon profil
-                    </Link>
                     {!FREE_ACCESS && (
                       <Link role="menuitem" href="/subscription" style={menuItemStyle} onClick={() => setProfileMenuOpen(false)}>
                         Abonnement

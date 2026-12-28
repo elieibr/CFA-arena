@@ -66,7 +66,8 @@ function QuizContent() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
   const [isAnswered, setIsAnswered] = useState(false)
-  const [score, setScore] = useState(0)
+  // Précision agrégée de la question affichée (null tant que moins de 20 candidats ont répondu)
+  const [questionAccuracy, setQuestionAccuracy] = useState<{ index: number; answers: number; accuracy: number } | null>(null)
   const [timeLeft, setTimeLeftState] = useState(90) // 90 seconds per question
   const timeLeftRef = useRef(90)
   const setTimeLeft = (v: number) => {
@@ -266,11 +267,6 @@ function QuizContent() {
     const isCorrect = answer === currentQuestion.shuffledCorrectAnswer
 
     if (isCorrect) {
-      const basePoints = 100 * currentQuestion.difficulty
-      const timeBonus = Math.floor(basePoints * 0.5 * (timeLeft / 90))
-      const totalPoints = basePoints + timeBonus
-
-      setScore(score + totalPoints)
       setSessionStats(prev => ({ ...prev, correct: prev.correct + 1 }))
     } else {
       setSessionStats(prev => ({ ...prev, incorrect: prev.incorrect + 1 }))
@@ -282,14 +278,26 @@ function QuizContent() {
       [currentQuestionIndex]: isCorrect ? 'correct' : 'incorrect'
     }))
 
+    loadQuestionAccuracy(currentQuestionIndex, currentQuestion)
     await saveAnswer(isCorrect, answer)
+  }
+
+  async function loadQuestionAccuracy(index: number, q: ShuffledQuestion) {
+    setQuestionAccuracy(null)
+    const { data, error } = await supabase.rpc('get_question_accuracy', {
+      p_topic_id: q.topic_id,
+      p_question_text: q.question_text,
+    })
+    const row = !error && Array.isArray(data) ? data[0] : null
+    if (row && row.accuracy !== null) {
+      setQuestionAccuracy({ index, answers: row.answers, accuracy: Number(row.accuracy) })
+    }
   }
 
   async function saveAnswer(isCorrect: boolean, answer: string | null) {
     if (!userId) return
 
     const currentQuestion = questions[currentQuestionIndex]
-    const pointsEarned = isCorrect ? (100 * currentQuestion.difficulty + Math.floor(100 * currentQuestion.difficulty * 0.5 * (timeLeft / 90))) : 0
 
     // Calculate actual time spent on this question (in seconds)
     const timeSpent = Math.round((Date.now() - questionStartTime) / 1000)
@@ -305,24 +313,7 @@ function QuizContent() {
       time_taken: 90 - timeLeft,
       time_spent: timeSpent,
       difficulty: currentQuestion.difficulty === 1 ? 'easy' : currentQuestion.difficulty === 2 ? 'medium' : 'hard',
-      points_earned: pointsEarned
     })
-
-    // Update user profile total_points
-    if (isCorrect) {
-      const { data: currentProfile } = await supabase
-        .from('profiles')
-        .select('total_points')
-        .eq('id', userId)
-        .maybeSingle()
-
-      const newTotal = (currentProfile?.total_points || 0) + pointsEarned
-
-      await supabase
-        .from('profiles')
-        .update({ total_points: newTotal })
-        .eq('id', userId)
-    }
 
     // Update user_topic_progress - save next question index and answers
     const { data: existingProgress } = await supabase
@@ -421,7 +412,6 @@ function QuizContent() {
     setTopicComplete(false)
     setCurrentQuestionIndex(0)
     setSessionStats({ correct: 0, incorrect: 0 })
-    setScore(0)
     setSelectedAnswer(null)
     setIsAnswered(false)
     setTimeLeft(90)
@@ -557,7 +547,13 @@ function QuizContent() {
               Bonnes réponses
             </div>
             <div style={{ marginTop: '24px', fontSize: '15px', color: 'var(--fg-2)' }}>
-              Score: <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-0)' }}>{score.toLocaleString()} pts</span>
+              Taux de réussite :{' '}
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-0)' }}>
+                {sessionStats.correct + sessionStats.incorrect > 0
+                  ? Math.round((sessionStats.correct / (sessionStats.correct + sessionStats.incorrect)) * 100)
+                  : 0}{' '}
+                %
+              </span>
             </div>
           </div>
 
@@ -581,6 +577,7 @@ function QuizContent() {
 
   const currentQuestion = questions[currentQuestionIndex]
   const topic = curriculum.find((t) => t.id === currentQuestion.topic_id)
+  const shownAccuracy = questionAccuracy?.index === currentQuestionIndex ? questionAccuracy : null
   const isTimerUrgent = timeLeft < 30
   const totalAttempted = sessionStats.correct + sessionStats.incorrect
   const successRate = totalAttempted > 0 ? Math.round((sessionStats.correct / totalAttempted) * 100) : 0
@@ -798,11 +795,6 @@ function QuizContent() {
               </span>
               <span className="tag mono">{90 - timeLeft}s</span>
             </div>
-            <div className="fb-xp">
-              {selectedAnswer === currentQuestion.shuffledCorrectAnswer
-                ? `+ ${100 * currentQuestion.difficulty + Math.floor(100 * currentQuestion.difficulty * 0.5 * (timeLeft / 90))} XP`
-                : '+ 0 XP'}
-            </div>
           </div>
           <div className="fb-body">
             <div className="fb-section">
@@ -812,11 +804,13 @@ function QuizContent() {
               </p>
             </div>
 
-            <div className="fb-stats">
-              <div>
-                <div className="v">{successRate}%</div>
-                <div className="l">PRÉCISION</div>
-              </div>
+            <div className={shownAccuracy ? 'fb-stats' : 'fb-stats cols-3'}>
+              {shownAccuracy && (
+                <div title={`Bonnes réponses au premier essai, sur ${shownAccuracy.answers} candidats`}>
+                  <div className="v">{shownAccuracy.accuracy}%</div>
+                  <div className="l">RÉUSSITE DES CANDIDATS</div>
+                </div>
+              )}
               <div>
                 <div className="v">{90 - timeLeft}s</div>
                 <div className="l">TEMPS ÉCOULÉ</div>

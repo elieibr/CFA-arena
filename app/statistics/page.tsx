@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { MOCK_IDS } from '@/data/mocks/types-public'
 import { loadMockScores, scoreKey, type MockScores } from '@/lib/mock-scores'
+import { loadTopicPercentiles, percentileText, type TopicPercentiles } from '@/lib/percentile'
 
 export default function StatisticsPage() {
   const [profile, setProfile] = useState<any>(null)
@@ -14,6 +15,7 @@ export default function StatisticsPage() {
   const [questionHistory, setQuestionHistory] = useState<any[]>([])
   const [examHistory, setExamHistory] = useState<any[]>([])
   const [mockScores, setMockScores] = useState<MockScores>({})
+  const [percentiles, setPercentiles] = useState<TopicPercentiles>({})
   const [loading, setLoading] = useState(true)
 
   const router = useRouter()
@@ -78,6 +80,9 @@ export default function StatisticsPage() {
 
     // Scores des mocks par matière
     setMockScores(await loadMockScores(supabase, user.id))
+
+    // Percentile par matière (première tentative, comparé aux autres utilisateurs)
+    setPercentiles(await loadTopicPercentiles(supabase))
 
     setLoading(false)
   }
@@ -319,6 +324,7 @@ export default function StatisticsPage() {
               const attempted = progress?.questions_attempted || 0
               const correct = progress?.questions_correct || 0
               const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0
+              const percentileLine = percentileText(percentiles[topic.id], topic.titleEn)
 
               return (
                 <div
@@ -352,6 +358,18 @@ export default function StatisticsPage() {
                       <div style={{ fontSize: '13px', color: 'var(--fg-2)' }}>
                         {topic.titleEn}
                       </div>
+                      {percentileLine && (
+                        <div
+                          style={{
+                            fontSize: '12px',
+                            marginTop: '4px',
+                            lineHeight: 1.4,
+                            color: percentiles[topic.id]?.status === 'ok' ? 'var(--acc)' : 'var(--fg-3)',
+                          }}
+                        >
+                          {percentileLine}
+                        </div>
+                      )}
                     </div>
                   </div>
 

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { FREE_ACCESS } from '@/lib/access'
 import { getBlogPostBySlug, getAllBlogSlugs } from '@/lib/blog'
 import { remark } from 'remark'
 import html from 'remark-html'
@@ -118,10 +119,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               fontSize: '16px',
               lineHeight: 1.7,
               color: 'var(--fg-1)',
-              paddingBottom: '80px',
             }}
             dangerouslySetInnerHTML={{ __html: contentHtml }}
           />
+
+          {/* Call to action */}
+          <aside
+            style={{
+              margin: '56px 0 80px',
+              padding: '28px',
+              background: 'var(--bg-1)',
+              border: '1px solid var(--line)',
+              borderRadius: '14px',
+            }}
+          >
+            <div style={{ fontSize: '20px', fontWeight: 500, color: 'var(--fg-0)', marginBottom: '10px' }}>
+              Practice CFA Level 1 the serious way
+            </div>
+            <p style={{ fontSize: '15px', color: 'var(--fg-2)', lineHeight: 1.6, margin: '0 0 20px' }}>
+              650+ exam-style questions with detailed explanations, 40 timed mocks with charts and tables, the formulas
+              you need to know, and precise statistics on your weak spots.{FREE_ACCESS ? ' Free during the test phase.' : ''}
+            </p>
+            <Link href="/signup" className="btn" style={{ background: 'var(--acc)', color: '#07090c', fontWeight: 500 }}>
+              Start practicing for free
+            </Link>
+          </aside>
         </article>
       </main>
   )

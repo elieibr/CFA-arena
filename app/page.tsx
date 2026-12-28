@@ -50,7 +50,7 @@ export default function LandingPage() {
             maxWidth: '700px',
             margin: '0 auto 48px'
           }}>
-            Plus de 650 questions au format CFA. 10 matières. Classement en temps réel. La plateforme de préparation CFA qui ne prend pas les candidats pour des idiots.
+            Plus de 650 questions au format CFA, 40 mocks chronométrés, les formules à connaître et des statistiques précises sur vos points faibles. Une préparation sérieuse, sans distraction.
           </p>
 
           <div className="landing-hero-buttons" style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '64px' }}>
@@ -84,8 +84,8 @@ export default function LandingPage() {
           }}>
             {[
               '650+ QUESTIONS',
+              '40 MOCKS CHRONOMÉTRÉS',
               '10 MATIÈRES',
-              'CLASSEMENT LIVE',
               'GRATUIT POUR COMMENCER'
             ].map((stat, i) => (
               <div key={i} style={{
@@ -117,21 +117,26 @@ export default function LandingPage() {
             Tout ce dont vous avez besoin
           </h2>
 
-          <div className="landing-features-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '32px' }}>
+          <div className="landing-features-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
             {[
               {
-                title: 'Quiz adaptatif',
-                desc: 'Plus de 650 questions au style de l\'examen CFA. Chrono. Difficulté progressive.',
+                title: 'Questions au format examen',
+                desc: "Plus de 650 questions à trois choix, rédigées dans le style de l'examen, avec une explication détaillée pour chaque réponse.",
                 icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6h10M7 10h10M7 14h6"/></svg>
               },
               {
-                title: 'Classement global',
-                desc: 'Comparez-vous aux autres candidats en temps réel.',
-                icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 15h16"/><path d="M10 18.5c0 2.5 2 4.5 4 4.5s4-2 4-4.5V15c0-2-2-3-4-3s-4 1-4 3v3.5Z"/></svg>
+                title: 'Mocks chronométrés',
+                desc: "4 mocks par matière, 90 secondes par question, avec graphiques et tableaux. Correction détaillée et bilan par reading.",
+                icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
               },
               {
-                title: 'Progression détaillée',
-                desc: 'Taux de réussite par matière. Sauvegarde automatique.',
+                title: 'Formules et fiches',
+                desc: 'Les formules à connaître et des fiches de cours par matière, pour réviser vite avant de vous tester.',
+                icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h3M9.5 7.5v3M13 9h3M8 15.5l3-3M8 12.5l3 3M13 14h3M13 16h3"/></svg>
+              },
+              {
+                title: 'Statistiques précises',
+                desc: 'Taux de réussite par matière, temps moyen, scores des mocks et percentile par matière calculé de façon anonyme. Vos erreurs alimentent la révision espacée.',
                 icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="M18 17l-4-4-4 4-4-8"/></svg>
               }
             ].map((feature, i) => (
@@ -261,8 +266,7 @@ export default function LandingPage() {
                   {[
                     '100 questions offertes',
                     'Toutes les matières',
-                    'Classement visible',
-                    'Profil public'
+                    'Statistiques par matière'
                   ].map((item, i) => (
                     <li key={i} style={{
                       fontSize: '15px',
@@ -328,8 +332,8 @@ export default function LandingPage() {
                     'Questions illimitées',
                     '10 matières complètes',
                     'Fiches de cours + formules',
-                    'Historique complet',
-                    'Badge Pro'
+                    'Mocks chronométrés',
+                    'Historique complet'
                   ].map((item, i) => (
                     <li key={i} style={{
                       fontSize: '15px',
@@ -374,15 +378,15 @@ export default function LandingPage() {
               },
               {
                 q: "CharterPath remplace-t-il Schweser ?",
-                a: "CharterPath est un complément idéal à Schweser ou Kaplan. Nos questions vous permettent de tester vos connaissances de manière interactive, avec un classement en temps réel pour rester motivé."
+                a: "CharterPath est un complément idéal à Schweser ou Kaplan. Nos questions et nos mocks chronométrés vous permettent de vérifier vos connaissances matière par matière, et vos statistiques montrent précisément où retravailler."
               },
               {
                 q: "Les questions sont-elles officielles ?",
                 a: "Non, ce ne sont pas des questions du CFA Institute. Elles sont rédigées dans le style de l'examen (vignettes narratives, chiffres précis, 3 choix de réponse) et suivent la pondération officielle de chaque matière."
               },
               {
-                q: "Comment fonctionne le classement ?",
-                a: "Le classement est mis à jour en temps réel en fonction de vos points (calculés selon la difficulté et le temps de réponse). Vous pouvez vous comparer à d'autres candidats et grimper dans les ligues (Bronze, Silver, Gold, Diamond, Master)."
+                q: 'Mes résultats sont-ils visibles par les autres ?',
+                a: "Non. Vos résultats restent privés et aucun profil n'est public. Le percentile par matière vous situe de façon anonyme, à partir de 30 questions répondues et seulement si au moins 30 autres utilisateurs ont atteint ce seuil."
               },
               {
                 ...(FREE_ACCESS

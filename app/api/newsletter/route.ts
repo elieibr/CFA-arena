@@ -144,7 +144,7 @@ export async function POST(request: Request) {
                 <h1 class="title">Welcome to CharterPath!</h1>
 
                 <p class="text">
-                  You're now on the list. We'll keep you updated on new features, CFA tips, and leaderboard updates.
+                  You're now on the list. We'll keep you updated on new features, CFA study tips, and new practice material.
                 </p>
 
                 <p class="text">

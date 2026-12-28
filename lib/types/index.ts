@@ -37,22 +37,3 @@ export interface TopicProgress {
   successRate: number
   rank?: number
 }
-
-export interface LeaderboardEntry {
-  id: string
-  username: string
-  fullName: string | null
-  avatarUrl: string | null
-  totalPoints: number
-  eloRating: number
-  league: 'bronze' | 'silver' | 'gold' | 'diamond' | 'master'
-  rank: number
-}
-
-export interface TopicLeaderboardEntry extends LeaderboardEntry {
-  topicId: string
-  pointsEarned: number
-  questionsCorrect: number
-  questionsAttempted: number
-  successRate: number
-}

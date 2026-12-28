@@ -10,11 +10,11 @@ Dans le SQL Editor, exécuter dans l'ordre :
 4. `supabase/schema/supabase-fix-rls.sql` et `supabase/schema/fix-schema.sql`
 5. Les migrations de `supabase/migrations/` :
    `add_question_index.sql`, `add_subscription_columns.sql`, `protect_billing_columns.sql`,
-   puis `public_profiles_view.sql`.
+   `mock_attempts.sql`, puis `topic_percentiles.sql` (percentile par matière et précision agrégée
+   des questions).
 
-> `public_profiles_view.sql` contient en commentaire un `DROP POLICY` à exécuter **après** le déploiement
-> du code qui lit la vue `public_profiles`. C'est ce qui empêche de lire `is_pro` / `stripe_customer_id`
-> des autres utilisateurs.
+> Les profils publics et le classement ont été retirés de l'application : `public_profiles_view.sql`
+> n'est plus nécessaire.
 
 Authentication → URL Configuration : Site URL = URL de production, Redirect URLs = `https://<domaine>/auth/callback`.
 Providers : Email (obligatoire), Google (optionnel).

@@ -335,7 +335,7 @@ export default function UsernameOnboardingPage() {
             lineHeight: 1.5
           }}
         >
-          Votre nom d&apos;utilisateur sera visible sur votre profil public
+          Votre nom d&apos;utilisateur reste privé : il n&apos;est affiché qu&apos;à vous
         </div>
       </div>
     </div>

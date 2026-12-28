@@ -66,25 +66,6 @@ export default function Footer() {
           </Link>
           {' · '}
           <Link
-            href="/leaderboard"
-            style={{
-              color: '#525a66',
-              textDecoration: 'none',
-              display: 'inline-block',
-              padding: '14px 6px',
-              transition: 'color 0.15s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#00e0c6'
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#525a66'
-            }}
-          >
-            Classement
-          </Link>
-          {' · '}
-          <Link
             href="/terms"
             style={{
               color: '#525a66',

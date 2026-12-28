@@ -3,7 +3,7 @@ import { getAllBlogPosts } from '@/lib/blog'
 
 export const metadata = {
   title: 'Blog — CharterPath',
-  description: 'CFA Level 1 study tips, formulas, and career advice',
+  description: 'CFA Level 1 study strategies, essential formulas and exam preparation advice from CharterPath.',
 }
 
 export default function BlogPage() {
