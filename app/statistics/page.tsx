@@ -7,13 +7,14 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { MOCK_IDS } from '@/data/mocks/types-public'
 import { loadMockScores, scoreKey, type MockScores } from '@/lib/mock-scores'
+import type { ProfileRow, TopicProgressRow, QuestionHistoryRow } from '@/lib/types'
 import { loadTopicPercentiles, percentileText, type TopicPercentiles } from '@/lib/percentile'
 
 export default function StatisticsPage() {
-  const [profile, setProfile] = useState<any>(null)
-  const [topicProgress, setTopicProgress] = useState<any[]>([])
-  const [questionHistory, setQuestionHistory] = useState<any[]>([])
-  const [examHistory, setExamHistory] = useState<any[]>([])
+  const [, setProfile] = useState<ProfileRow | null>(null)
+  const [topicProgress, setTopicProgress] = useState<TopicProgressRow[]>([])
+  const [questionHistory, setQuestionHistory] = useState<QuestionHistoryRow[]>([])
+  const [examHistory, setExamHistory] = useState<unknown[]>([])
   const [mockScores, setMockScores] = useState<MockScores>({})
   const [percentiles, setPercentiles] = useState<TopicPercentiles>({})
   const [loading, setLoading] = useState(true)
@@ -25,12 +26,8 @@ export default function StatisticsPage() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 
-  useEffect(() => {
-    loadStatistics()
-  }, [])
-
   async function loadStatistics() {
-    setLoading(true)
+    // loading vaut déjà true au montage
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
@@ -86,6 +83,12 @@ export default function StatisticsPage() {
 
     setLoading(false)
   }
+
+  useEffect(() => {
+    // Les setState de loadStatistics() ont lieu après un await (pas de rendu en cascade)
+    const run = async () => { await loadStatistics() }
+    run()
+  }, [])
 
   if (loading) {
     return (

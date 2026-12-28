@@ -6,9 +6,10 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { CONTACT_EMAIL } from '@/components/legal/PrivacyContent'
 import { FREE_ACCESS } from '@/lib/access'
+import type { ProfileRow } from '@/lib/types'
 
 export default function SubscriptionPage() {
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<ProfileRow | null>(null)
   const [loading, setLoading] = useState(true)
   const [checkoutLoading, setCheckoutLoading] = useState(false)
   const [subInfo, setSubInfo] = useState<{ renewsAt: string | null; cancelAtPeriodEnd: boolean; amount: number | null; currency: string | null } | null>(null)
@@ -22,12 +23,8 @@ export default function SubscriptionPage() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 
-  useEffect(() => {
-    loadProfile()
-  }, [])
-
   async function loadProfile() {
-    setLoading(true)
+    // loading vaut déjà true au montage
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
@@ -54,6 +51,12 @@ export default function SubscriptionPage() {
       }
     }
   }
+
+  useEffect(() => {
+    // Les setState de loadProfile() ont lieu après un await (pas de rendu en cascade)
+    const run = async () => { await loadProfile() }
+    run()
+  }, [])
 
   async function handleManageSubscription() {
     setPortalLoading(true)

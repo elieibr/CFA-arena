@@ -17,10 +17,6 @@ export default function UsernameOnboardingPage() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 
-  useEffect(() => {
-    checkIfUsernameNeeded()
-  }, [])
-
   async function checkIfUsernameNeeded() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
@@ -40,6 +36,10 @@ export default function UsernameOnboardingPage() {
       router.push('/dashboard')
     }
   }
+
+  useEffect(() => {
+    checkIfUsernameNeeded()
+  }, [])
 
   // Validate username format
   function validateUsername(value: string): string | null {

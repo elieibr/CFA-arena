@@ -61,6 +61,12 @@ function shuffleQuestionOptions(question: Question): ShuffledQuestion {
 
 // Nombre de réponses autorisées pour un compte gratuit (toutes matières confondues)
 
+// Horodatage courant. Appelé uniquement depuis les handlers et les effets ; le passer par une
+// fonction de module évite le faux positif react-hooks/purity sur les fonctions du composant.
+function now() {
+  return Date.now()
+}
+
 function QuizContent() {
   const [questions, setQuestions] = useState<ShuffledQuestion[]>([])
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
@@ -79,7 +85,8 @@ function QuizContent() {
   const [sessionStats, setSessionStats] = useState({ correct: 0, incorrect: 0 })
   const [topicComplete, setTopicComplete] = useState(false)
   const [answers, setAnswers] = useState<{[key: number]: 'correct' | 'incorrect'}>({})
-  const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now())
+  // Début de la question affichée (horodatage, jamais affiché : une ref suffit)
+  const questionStartTime = useRef(0)
   const [hitFreeLimit, setHitFreeLimit] = useState(false)
   // Limite gratuite : ref (et non state) pour que les handlers clavier/minuteur
   // ne lisent jamais une valeur périmée.
@@ -98,57 +105,10 @@ function QuizContent() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 
-  useEffect(() => {
-    loadQuiz()
-  }, [topicId])
-
-  // Keyboard shortcuts
-  useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if (isAnswered) {
-        if (e.key === 'Enter') {
-          handleNextQuestion()
-        }
-        return
-      }
-
-      if (e.key === '1') {
-        handleAnswerSelect('A')
-      } else if (e.key === '2') {
-        handleAnswerSelect('B')
-      } else if (e.key === '3') {
-        handleAnswerSelect('C')
-      } else if (e.key === 'Enter' && selectedAnswer) {
-        // Already selected, confirm
-        setIsAnswered(true)
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyPress)
-    return () => window.removeEventListener('keydown', handleKeyPress)
-  }, [isAnswered, selectedAnswer, currentQuestionIndex, questions])
-
-  useEffect(() => {
-    if (!isAnswered && questions.length > 0) {
-      const timer = setInterval(() => {
-        // Le temps restant vit dans une ref : on décide ici (hors updater) si le temps est écoulé,
-        // pour ne déclencher l'enregistrement qu'une seule fois.
-        const next = Math.max(timeLeftRef.current - 1, 0)
-        timeLeftRef.current = next
-        setTimeLeft(next)
-        if (next === 0) {
-          clearInterval(timer)
-          handleTimeUp()
-        }
-      }, 1000)
-      return () => clearInterval(timer)
-    }
-  }, [currentQuestionIndex, isAnswered, questions])
-
   async function loadQuiz() {
-    setLoading(true)
-
     const { data: { user } } = await supabase.auth.getUser()
+    // Après l'await : changement de matière (topicId) sans setState synchrone dans l'effet
+    setLoading(true)
 
     if (!user) {
       router.push('/login')
@@ -231,7 +191,7 @@ function QuizContent() {
       setAnswers(progressData?.answers || {})
 
       // Reset start time for first/current question
-      setQuestionStartTime(Date.now())
+      questionStartTime.current = now()
 
       setLoading(false)
       return
@@ -300,7 +260,7 @@ function QuizContent() {
     const currentQuestion = questions[currentQuestionIndex]
 
     // Calculate actual time spent on this question (in seconds)
-    const timeSpent = Math.round((Date.now() - questionStartTime) / 1000)
+    const timeSpent = Math.round((now() - questionStartTime.current) / 1000)
 
     // Save to question_history
     await supabase.from('question_history').insert({
@@ -376,7 +336,7 @@ function QuizContent() {
           exhibits: currentQuestion.exhibits ?? [],
         },
         difficulty: currentQuestion.difficulty === 1 ? 'easy' : currentQuestion.difficulty === 2 ? 'medium' : 'hard',
-        next_review_date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+        next_review_date: new Date(now() + 24 * 60 * 60 * 1000).toISOString()
       })
     }
   }
@@ -391,7 +351,7 @@ function QuizContent() {
       setSelectedAnswer(null)
       setIsAnswered(false)
       setTimeLeft(90)
-      setQuestionStartTime(Date.now()) // Reset start time for next question
+      questionStartTime.current = now() // Reset start time for next question
     } else {
       // Topic complete - last question reached
       setTopicComplete(true)
@@ -415,7 +375,7 @@ function QuizContent() {
     setSelectedAnswer(null)
     setIsAnswered(false)
     setTimeLeft(90)
-    setQuestionStartTime(Date.now()) // Reset start time for restarted quiz
+    questionStartTime.current = now() // Reset start time for restarted quiz
   }
 
   function handleQuestionNavigation(index: number) {
@@ -428,8 +388,57 @@ function QuizContent() {
     setSelectedAnswer(null)
     setIsAnswered(false)
     setTimeLeft(90)
-    setQuestionStartTime(Date.now()) // Reset start time for navigated question
+    questionStartTime.current = now() // Reset start time for navigated question
   }
+
+  useEffect(() => {
+    // Les setState de loadQuiz() ont lieu après un await (pas de rendu en cascade)
+    const run = async () => { await loadQuiz() }
+    run()
+  }, [topicId])
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (isAnswered) {
+        if (e.key === 'Enter') {
+          handleNextQuestion()
+        }
+        return
+      }
+
+      if (e.key === '1') {
+        handleAnswerSelect('A')
+      } else if (e.key === '2') {
+        handleAnswerSelect('B')
+      } else if (e.key === '3') {
+        handleAnswerSelect('C')
+      } else if (e.key === 'Enter' && selectedAnswer) {
+        // Already selected, confirm
+        setIsAnswered(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyPress)
+    return () => window.removeEventListener('keydown', handleKeyPress)
+  }, [isAnswered, selectedAnswer, currentQuestionIndex, questions])
+
+  useEffect(() => {
+    if (!isAnswered && questions.length > 0) {
+      const timer = setInterval(() => {
+        // Le temps restant vit dans une ref : on décide ici (hors updater) si le temps est écoulé,
+        // pour ne déclencher l'enregistrement qu'une seule fois.
+        const next = Math.max(timeLeftRef.current - 1, 0)
+        timeLeftRef.current = next
+        setTimeLeft(next)
+        if (next === 0) {
+          clearInterval(timer)
+          handleTimeUp()
+        }
+      }, 1000)
+      return () => clearInterval(timer)
+    }
+  }, [currentQuestionIndex, isAnswered, questions])
 
   if (loading) {
     return (

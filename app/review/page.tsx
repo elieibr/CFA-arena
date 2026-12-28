@@ -59,13 +59,8 @@ export default function ReviewPage() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 
-  useEffect(() => {
-    loadReviewCards()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
   async function loadReviewCards() {
-    setLoading(true)
+    // loading vaut déjà true au montage
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
@@ -85,6 +80,13 @@ export default function ReviewPage() {
     setCards((data as ReviewCard[]) || [])
     setLoading(false)
   }
+
+  useEffect(() => {
+    // Les setState de loadReviewCards() ont lieu après un await (pas de rendu en cascade)
+    const run = async () => { await loadReviewCards() }
+    run()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   function handleAnswerSelect(answer: string) {
     if (showAnswer) return

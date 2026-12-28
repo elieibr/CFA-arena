@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
-import { curriculum } from '@/data/curriculum'
+import { curriculum, type Topic } from '@/data/curriculum'
+import type { ProfileRow, TopicProgressRow } from '@/lib/types'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { loadTopicPercentiles, percentileText, type TopicPercentiles } from '@/lib/percentile'
 
 export default function DashboardPage() {
-  const [profile, setProfile] = useState<any>(null)
-  const [topicProgress, setTopicProgress] = useState<any[]>([])
+  const [profile, setProfile] = useState<ProfileRow | null>(null)
+  const [topicProgress, setTopicProgress] = useState<TopicProgressRow[]>([])
   const [totalHours, setTotalHours] = useState(0)
   const [loading, setLoading] = useState(true)
   const [percentiles, setPercentiles] = useState<TopicPercentiles>({})
@@ -21,19 +22,8 @@ export default function DashboardPage() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   )
 
-  useEffect(() => {
-    loadData()
-
-    // Reload data when window gets focus (after returning from quiz)
-    const handleFocus = () => {
-      loadData()
-    }
-    window.addEventListener('focus', handleFocus)
-    return () => window.removeEventListener('focus', handleFocus)
-  }, [])
-
   async function loadData() {
-    setLoading(true)
+    // loading vaut déjà true au montage
 
     // Get current user
     const { data: { user } } = await supabase.auth.getUser()
@@ -86,6 +76,19 @@ export default function DashboardPage() {
 
     setLoading(false)
   }
+
+  useEffect(() => {
+    // Les setState de loadData() ont lieu après un await (pas de rendu en cascade)
+    const run = async () => { await loadData() }
+    run()
+
+    // Reload data when window gets focus (after returning from quiz)
+    const handleFocus = () => {
+      loadData()
+    }
+    window.addEventListener('focus', handleFocus)
+    return () => window.removeEventListener('focus', handleFocus)
+  }, [])
 
   if (loading) {
     return (
@@ -157,7 +160,7 @@ export default function DashboardPage() {
   }
 
   // Get difficulty level
-  const getDifficultyLevel = (topic: any) => {
+  const getDifficultyLevel = (topic: Topic) => {
     if (topic.difficultyMultiplier >= 1.3) return { level: 'adv', label: 'Avancé' }
     if (topic.difficultyMultiplier >= 1.1) return { level: 'int', label: 'Intermédiaire' }
     return { level: 'beg', label: 'Débutant' }

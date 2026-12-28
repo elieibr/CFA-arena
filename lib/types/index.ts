@@ -1,5 +1,26 @@
 export * from './database'
 
+// Lignes Supabase réellement lues par les pages (database.ts date d'avant les migrations
+// d'abonnement et de série). Seules les colonnes utilisées sont typées.
+export interface ProfileRow {
+  id: string
+  username: string | null
+  is_pro?: boolean | null
+  subscription_status?: string | null
+  current_streak?: number | null
+}
+
+export interface TopicProgressRow {
+  topic_id: string
+  questions_attempted: number
+  questions_correct: number
+}
+
+export interface QuestionHistoryRow {
+  answered_at: string
+  time_taken: number | null
+}
+
 // Application types
 export interface CFAQuestion {
   question: string
