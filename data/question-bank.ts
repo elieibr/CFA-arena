@@ -13,6 +13,7 @@ import { fixedIncomeAdvancedQuestions } from '@/data/questions/fixed-income-adva
 import { derivativesAdvancedQuestions } from '@/data/questions/derivatives-advanced'
 import { alternativeInvestmentsAdvancedQuestions } from '@/data/questions/alternative-investments-advanced'
 import { portfolioManagementAdvancedQuestions } from '@/data/questions/portfolio-management-advanced'
+import { QUARANTINED_IDS } from '@/data/questions/quarantine'
 
 export interface BankQuestion {
   id: string
@@ -28,7 +29,7 @@ export interface BankQuestion {
 }
 
 // Banque de questions par matière (ids = table `topics` / data/curriculum.ts)
-export const questionBank: { [topicId: string]: BankQuestion[] } = {
+const fullBank: { [topicId: string]: BankQuestion[] } = {
   'ethical-standards': [...ethicsQuestions, ...ethicsAdvancedQuestions],
   'quantitative-methods': [...quantQuestions, ...quantAdvancedQuestions],
   'economics': [...economicsQuestions, ...economicsAdvancedQuestions],
@@ -40,3 +41,8 @@ export const questionBank: { [topicId: string]: BankQuestion[] } = {
   'alternative-investments': alternativeInvestmentsAdvancedQuestions,
   'portfolio-management': portfolioManagementAdvancedQuestions,
 }
+
+// Banque servie à l'application : sans les questions en quarantaine (voir data/questions/quarantine.ts)
+export const questionBank: { [topicId: string]: BankQuestion[] } = Object.fromEntries(
+  Object.entries(fullBank).map(([topicId, list]) => [topicId, list.filter((q) => !QUARANTINED_IDS.has(q.id))]),
+)

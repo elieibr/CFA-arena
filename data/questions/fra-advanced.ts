@@ -13,7 +13,7 @@ export interface Question {
 export const fraAdvancedQuestions: Question[] = [
   {
     id: 'fra-adv-1',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Meridian Corp reports under IFRS. In Year 1, it recognizes a deferred tax liability of $4.2 million related to accelerated depreciation for tax purposes. In Year 2, the asset is sold. Which of the following best describes the treatment of the deferred tax liability in Year 2?',
     option_a: 'The deferred tax liability reverses and is recognized as a tax benefit in Year 2 income.',
     option_b: 'The deferred tax liability becomes permanent and is reclassified to equity.',
@@ -24,7 +24,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-2',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Analyst Thomas Bergmann is comparing two companies. Alpha Corp uses FIFO inventory accounting while Beta Corp uses LIFO. In a period of rising prices, which of the following adjustments should Thomas make to compare the companies on an equal basis?',
     option_a: 'Increase Alpha\'s COGS and decrease its inventory to convert to LIFO-equivalent figures.',
     option_b: 'Increase Beta\'s inventory by the LIFO reserve and decrease its COGS by the change in LIFO reserve to convert to FIFO-equivalent figures.',
@@ -35,7 +35,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-3',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Castello Industries enters a 5-year finance lease for equipment. The present value of lease payments is $500,000. Annual lease payments are $120,000 payable at year end. The implicit rate is 6.9%. In Year 1, the impact on the income statement compared to an operating lease treatment is:',
     option_a: 'Finance lease shows higher total expense in Year 1 due to front-loading of interest expense.',
     option_b: 'Operating lease shows higher total expense in Year 1 as the full lease payment is expensed.',
@@ -46,7 +46,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-4',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Under IFRS 15, Nexgen Software licenses software for $800,000 and provides 2 years of mandatory post-sale support for $200,000, paid upfront as a bundled $1,000,000 contract. The standalone selling price of support is $120,000/year. How much revenue is recognized at contract inception?',
     option_a: '$1,000,000 — all revenue recognized when license is delivered.',
     option_b: '$666,667 — allocated to the license based on relative standalone selling prices.',
@@ -57,7 +57,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-5',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'GlobalTech acquires 100% of Startup Inc for $15 million. At acquisition, Startup\'s identifiable net assets have a fair value of $12 million (book value $9 million). GlobalTech also identifies a customer list not on Startup\'s books with fair value $1.5 million. Under IFRS 3, the goodwill recognized is:',
     option_a: '$6 million',
     option_b: '$1.5 million',
@@ -68,7 +68,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-6',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A company reports the following: Net Income $120M, Depreciation $35M, Increase in Accounts Receivable $25M, Decrease in Inventory $15M, Increase in Accounts Payable $10M, Capital Expenditures $50M, Proceeds from bond issuance $30M, Dividends paid $20M. Free Cash Flow to the Firm (FCFF) is closest to:',
     option_a: '$105M',
     option_b: '$85M',
@@ -79,7 +79,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-7',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Analyst Sarah Kim is reviewing Pemberton Corp\'s financial statements. She notices the company switched from straight-line to accelerated depreciation during the year. Under IFRS, this change is treated as:',
     option_a: 'A change in accounting policy, requiring retrospective restatement of all prior periods.',
     option_b: 'A change in accounting estimate, applied prospectively with no restatement of prior periods.',
@@ -90,7 +90,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-8',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Horizon Bank holds a portfolio of mortgage-backed securities classified as Available-for-Sale (AFS). Interest rates rise significantly, causing the fair value to decline by $50 million below amortized cost. Under IFRS 9, assuming no credit impairment, which of the following correctly describes the accounting treatment?',
     option_a: 'The $50 million loss is recognized in profit or loss, reducing net income.',
     option_b: 'The $50 million loss is recognized in Other Comprehensive Income (OCI), not affecting net income.',
@@ -101,7 +101,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-9',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Petrochem Ltd uses the successful efforts method for oil exploration. During the year: Exploration costs $80M (50% successful, 50% dry holes); Development costs for successful wells $120M; Production costs $40M. The amount capitalized to the balance sheet is:',
     option_a: '$160M',
     option_b: '$200M',
@@ -112,7 +112,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-10',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'NorthStar Corp reports: Total Assets $800M, Total Liabilities $480M, Net Income $96M, Interest Expense $24M, Tax Rate 25%, EBIT $150M. An analyst calculates the Altman Z-score components. The debt-to-equity ratio and times interest earned ratio are closest to:',
     option_a: 'D/E = 1.5x; TIE = 6.25x',
     option_b: 'D/E = 0.6x; TIE = 6.25x',
@@ -123,7 +123,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-11',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Vanguard Manufacturing defined benefit pension plan has: Plan assets $450M, PBO $520M, Service cost $30M, Interest cost $26M, Expected return on assets $27M, Actuarial loss $15M. Under US GAAP, pension expense recognized on the income statement is closest to:',
     option_a: '$44M',
     option_b: '$29M',
@@ -134,7 +134,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-12',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'An analyst is evaluating Crescent Corp\'s quality of earnings. She observes: CFO has declined from $200M to $120M over 3 years while net income increased from $80M to $130M. The accruals ratio (balance sheet method) based on NOA increased from 4% to 11%. This pattern most likely indicates:',
     option_a: 'Improving earnings quality as the company transitions from a cash-intensive to an accrual-based business model.',
     option_b: 'Deteriorating earnings quality — rising accruals relative to NOA and diverging CFO/NI suggest aggressive recognition.',
@@ -145,7 +145,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-13',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Bridgewater Corp issues $100M of 8% convertible bonds at par, convertible into 2M shares (current share price $42). Under IFRS (IAS 32), the equity component recognized at issuance is closest to:',
     option_a: '$0 — convertible bonds are classified entirely as debt under IFRS.',
     option_b: '$7.2M — the present value of the conversion option based on a market rate of 10% for equivalent non-convertible debt.',
@@ -156,7 +156,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-14',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Under IFRS, which of the following inventory write-downs is handled differently compared to US GAAP?',
     option_a: 'IFRS allows reversal of inventory write-downs if net realizable value subsequently increases; US GAAP prohibits reversal.',
     option_b: 'US GAAP uses net realizable value as the ceiling; IFRS uses replacement cost as the primary measure.',
@@ -167,18 +167,18 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-15',
-    topic_id: 'financial-reporting',
-    question_text: 'Analyst Mark Chen is calculating DuPont analysis for RetailCo. Net Income = $120M, Revenue = $1,500M, Total Assets = $800M, Total Equity = $300M. The five-factor DuPont decomposition of ROE shows which of the following as the correct values?',
+    topic_id: 'financial-statement-analysis',
+    question_text: 'Analyst Mark Chen is calculating DuPont analysis for RetailCo. Net Income = $120M, Revenue = $1,500M, Total Assets = $800M, Total Equity = $300M. The three-factor DuPont decomposition of ROE shows which of the following as the correct values?',
     option_a: 'Net Profit Margin = 8%, Asset Turnover = 1.875, Equity Multiplier = 2.67; ROE = 40%.',
-    option_b: 'Net Profit Margin = 8%, Asset Turnover = 1.875, Equity Multiplier = 2.67; ROE = 40%.',
-    option_c: 'Net Profit Margin = 8%, Asset Turnover = 1.875, Equity Multiplier = 2.67; ROE = 40%.',
+    option_b: 'Net Profit Margin = 8%, Asset Turnover = 0.533, Equity Multiplier = 2.67; ROE = 11.4%.',
+    option_c: 'Net Profit Margin = 8%, Asset Turnover = 1.875, Equity Multiplier = 0.375; ROE = 5.6%.',
     correct_answer: 'A',
     explanation: 'Three-factor DuPont: ROE = Net Profit Margin × Asset Turnover × Equity Multiplier. NPM = $120M/$1,500M = 8%. Asset Turnover = $1,500M/$800M = 1.875. Equity Multiplier = $800M/$300M = 2.667. ROE = 8% × 1.875 × 2.667 = 8% × 5.0 = 40%. Verification: ROE = Net Income/Equity = $120M/$300M = 40% ✓. The five-factor DuPont further splits NPM into tax burden (NI/EBT), interest burden (EBT/EBIT), and EBIT margin (EBIT/Revenue). High equity multiplier (2.67) shows significant financial leverage driving ROE above operating performance.',
     difficulty: 2
   },
   {
     id: 'fra-adv-16',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Omega Corp has 50M basic shares outstanding. It also has: 5M stock options with exercise price $20 (current stock price $30), 2M convertible preferred shares convertible into 4M common shares (preferred dividends $6M), and $50M convertible bonds at 6% convertible into 3M shares (tax rate 30%). Diluted EPS denominator is closest to:',
     option_a: '55.67M shares',
     option_b: '59.33M shares',
@@ -189,7 +189,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-17',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A company capitalizes $50M of development costs under IFRS (IAS 38). A competitor expenses all development costs under US GAAP as incurred. For comparability, an analyst should adjust the capitalizing firm by:',
     option_a: 'Reducing assets by $50M and reducing equity by $50M to match the expensing approach.',
     option_b: 'Reducing assets by the net capitalized amount, increasing expenses by current year capitalization, and reducing expenses by current year amortization.',
@@ -200,7 +200,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-18',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'The cash conversion cycle (CCC) for Denova Retail is: Days Sales Outstanding = 35, Days Inventory Outstanding = 60, Days Payable Outstanding = 45. Compared to the industry average CCC of 40 days, Denova\'s CCC of 50 days suggests:',
     option_a: 'Denova manages working capital more efficiently than peers, requiring less financing.',
     option_b: 'Denova takes longer to convert investments in inventory and receivables to cash, requiring more working capital financing.',
@@ -211,7 +211,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-19',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Under IFRS, an entity must test goodwill for impairment at least annually using the cash-generating unit (CGU) approach. Goodwill $200M is allocated to a CGU with carrying value $800M (including goodwill). The recoverable amount is $750M. The impairment loss and its allocation is:',
     option_a: 'Impairment of $50M allocated entirely to goodwill; goodwill written down to $150M.',
     option_b: 'Impairment of $50M allocated pro-rata across all assets in the CGU including goodwill.',
@@ -222,7 +222,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-20',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Helena Corporation has the following data: EBIT $200M, D&A $40M, Capex $60M, Change in Working Capital +$20M (increase), Tax Rate 30%. The company has $500M debt at 8% interest and 100M shares at $15/share. FCFF and FCFE are closest to:',
     option_a: 'FCFF = $120M; FCFE = $88M',
     option_b: 'FCFF = $140M; FCFE = $108M',
@@ -233,7 +233,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-21',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'An analyst notices that Arcturus Corp has significantly higher revenue growth than competitors but its accounts receivable is growing 3x faster than revenue. Days Sales Outstanding has increased from 35 to 62 days over 3 years. The most concerning interpretation is:',
     option_a: 'The company is extending credit to capture market share — a legitimate growth strategy.',
     option_b: 'The rapid AR growth relative to revenue may indicate channel stuffing, bill-and-hold arrangements, or premature revenue recognition.',
@@ -244,7 +244,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-22',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Analyst Rachel Torres is comparing two companies using price multiples. Company A trades at P/E of 22x and Company B at 18x. Company A has ROE of 18% and retention ratio of 60%. Company B has ROE of 12% and retention ratio of 70%. Which company offers better value using the justified P/E framework?',
     option_a: 'Company B — lower P/E makes it cheaper regardless of growth prospects.',
     option_b: 'Company A — its justified P/E is higher due to superior ROE and growth prospects.',
@@ -255,7 +255,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-23',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Under IFRS, investment property is initially measured at cost. Subsequently, a company may choose the fair value model or cost model. Which of the following correctly distinguishes the two approaches?',
     option_a: 'Fair value model: changes in FV recognized in OCI; Cost model: depreciation recognized in P&L.',
     option_b: 'Fair value model: changes in FV recognized in P&L; Cost model: depreciation and impairment recognized in P&L, no FV changes.',
@@ -266,7 +266,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-24',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A company issues $200M of 7% bonds at a premium when market rates are 6%. After 3 years, market rates fall to 5%. The carrying value of the bonds on the balance sheet is best described as:',
     option_a: 'Greater than $200M face value, declining toward $200M as the premium amortizes.',
     option_b: 'Equal to the present value of remaining cash flows discounted at 5% (current market rate).',
@@ -277,7 +277,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-25',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Portfolio manager James Liu is analyzing two companies with identical EBIT of $100M. Company Alpha has $400M debt at 6% (tax rate 30%). Company Beta is unlevered. Which of the following correctly compares their financial ratios?',
     option_a: 'Alpha has higher ROE than Beta due to financial leverage, but lower interest coverage.',
     option_b: 'Alpha has lower Net Income but the same EBIT; its ROE may be higher or lower than Beta depending on the equity base.',
@@ -288,7 +288,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-26',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Zenith Corp reports under US GAAP. It has a defined benefit pension plan with the following: PBO $600M, Plan Assets $520M, Prior Service Cost (unamortized) $30M, Net Actuarial Loss (unamortized) $45M. The funded status reported on the balance sheet and the amount in AOCI are:',
     option_a: 'Funded status: -$80M liability; AOCI: -$75M (reduces equity).',
     option_b: 'Funded status: -$80M liability; AOCI: +$75M (increases equity).',
@@ -299,7 +299,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-27',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Company XYZ has the following segment data: Segment A: Revenue $500M, Operating Profit $80M, Assets $400M. Segment B: Revenue $200M, Operating Profit $15M, Assets $150M. Segment C: Revenue $100M, Operating Loss -$10M, Assets $80M. Corporate unallocated: Assets $70M. Which segments must be separately disclosed under IFRS 8?',
     option_a: 'All three segments must be disclosed as each meets at least one quantitative threshold.',
     option_b: 'Only Segments A and B — Segment C fails all three thresholds.',
@@ -310,7 +310,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-28',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'An analyst is evaluating whether to capitalize or expense R&D costs for a biotech company developing a new drug. Under IFRS (IAS 38), which phase costs are eligible for capitalization?',
     option_a: 'Both research and development phase costs can be capitalized if future economic benefits are probable.',
     option_b: 'Only development phase costs can be capitalized, and only when six specific criteria are met; research phase costs are always expensed.',
@@ -321,7 +321,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-29',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Analyst Maria Santos observes that Frontier Corp\'s effective tax rate is 18% while the statutory rate is 25%. Which of the following is the most likely explanation?',
     option_a: 'The company has significant deferred tax liabilities that reduced current tax expense.',
     option_b: 'The company benefits from tax credits, tax-exempt income, or earnings in lower-tax jurisdictions.',
@@ -332,7 +332,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-30',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Summit Corp has net revenues of $2,000M and the following cost structure: COGS $1,200M, SG&A $300M, Depreciation $100M, Interest $80M, Tax rate 28%. An activist investor argues the company has significant operating leverage. If revenues increase 10%, the percentage increase in EBIT is closest to:',
     option_a: '25%',
     option_b: '37.5%',
@@ -343,7 +343,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-31',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Under IFRS 16, a lessee recognizes a right-of-use asset and lease liability for most leases. Which of the following statements about the impact on financial ratios compared to the old operating lease treatment is most accurate?',
     option_a: 'EBITDA decreases because depreciation replaces lease expense.',
     option_b: 'EBITDA increases because lease payments are replaced by depreciation (below EBITDA) and interest (below EBITDA), while the old lease expense was above EBITDA.',
@@ -354,7 +354,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-32',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Harrington Corp reports revenue of $500M under the percentage-of-completion method for a long-term contract. Total expected contract revenue is $800M and total expected costs are $600M. Costs incurred to date are $240M. The correct revenue recognition and gross profit for the period are:',
     option_a: 'Revenue = $320M; Gross Profit = $80M',
     option_b: 'Revenue = $500M; Gross Profit = $100M',
@@ -365,7 +365,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-33',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A financial analyst compares two companies with identical operations but different capital structures. Company Levered has $300M debt at 7% and $200M equity. Company Unlevered has $500M equity, no debt. Tax rate is 30%. EBIT for both is $80M. Which statement about return on equity (ROE) is most accurate?',
     option_a: 'Levered company has higher ROE because financial leverage amplifies returns to equity when ROIC > cost of debt.',
     option_b: 'Unlevered company has higher ROE because it avoids interest expense, leading to higher net income.',
@@ -376,7 +376,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-34',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'An analyst is performing vertical common-size analysis of Nexgen Corp\'s income statement. Revenue $1,000M, COGS $600M, Gross Profit $400M, SG&A $150M, EBIT $250M, Interest $50M, EBT $200M, Tax $60M, Net Income $140M. Which observation about the common-size analysis is most accurate?',
     option_a: 'Gross margin of 40% and net margin of 14% suggest high operating efficiency with significant interest burden.',
     option_b: 'The 25% EBIT margin dropping to 20% EBT margin indicates 5% of revenue consumed by interest — high financial leverage.',
@@ -387,7 +387,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-35',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Which of the following correctly describes the treatment of a loss contingency under US GAAP (ASC 450)?',
     option_a: 'A loss contingency is accrued when it is probable and the amount can be reasonably estimated; disclosed but not accrued when reasonably possible.',
     option_b: 'A loss contingency is always disclosed regardless of probability; accrued only when virtually certain.',
@@ -398,7 +398,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-36',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'An analyst discovers that Quantum Corp has been classifying certain cash payments as investing activities that competitors classify as operating activities. The effect of reclassifying these payments to operating activities would be:',
     option_a: 'CFO decreases, CFI increases, total cash flow unchanged.',
     option_b: 'CFO increases, CFI decreases, total cash flow unchanged.',
@@ -409,7 +409,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-37',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Consolidated Corp owns 75% of Subsidiary Inc. Subsidiary reports net income of $40M. Minority interest expense on the consolidated income statement and minority interest on the consolidated balance sheet are:',
     option_a: 'Minority interest expense: $10M (25% × $40M); Balance sheet NCI: proportional share of subsidiary net assets.',
     option_b: 'Minority interest expense: $30M (75% × $40M); Balance sheet NCI: $10M.',
@@ -420,7 +420,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-38',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A company has total equity of $500M and total assets of $1,200M. It repurchases $100M of its own shares. Immediately after the repurchase, the debt-to-equity ratio changes from:',
     option_a: '1.40x to 1.75x — leverage increases significantly.',
     option_b: '1.40x to 1.57x — leverage increases moderately.',
@@ -431,7 +431,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-39',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Which of the following is most likely to be classified as a financing activity in the statement of cash flows under IFRS but as an operating activity under US GAAP?',
     option_a: 'Interest paid on long-term debt.',
     option_b: 'Dividends received from equity investments.',
@@ -442,7 +442,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-40',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Analyst David Park calculates the following for Meridian Corp: Net Income $80M, Shares Outstanding 40M, Convertible bonds ($200M, 5%, convertible into 8M shares), Options (2M options, exercise price $25, current stock price $40), Tax rate 30%. Diluted EPS is closest to:',
     option_a: '$1.74',
     option_b: '$1.92',
@@ -453,7 +453,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-41',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A company using the equity method accounts for its 35% stake in an associate. The associate reports net income of $50M and pays dividends of $15M. The investor\'s share of associate earnings and the impact on the investment account are:',
     option_a: 'Equity income = $17.5M; Investment increases by $17.5M, then decreases by $5.25M for dividends received.',
     option_b: 'Equity income = $5.25M (35% of dividends only); Investment account unchanged.',
@@ -464,7 +464,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-42',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Prism Corp has the following data for Year 3: Revenue $900M, EBITDA $180M, Depreciation $60M, Amortization $20M, Interest $40M, Tax $24M, Net Income $36M. An analyst calculating FCFF using the EBIT-based approach gets:',
     option_a: 'FCFF = EBIT(1-t) + D&A - Capex - ΔWCN',
     option_b: 'FCFF = Net Income + D&A + Interest(1-t) - Capex - ΔWCN',
@@ -475,7 +475,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-43',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Which of the following analyst adjustments would most likely INCREASE a company\'s reported EBITDA without changing its cash flows?',
     option_a: 'Reclassifying an operating lease as a finance lease under the old accounting standards.',
     option_b: 'Capitalizing operating costs rather than expensing them.',
@@ -486,7 +486,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-44',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Westbridge Corp issues warrants along with bonds in a unit offering. Each warrant allows purchase of 1 share at $25. Current share price is $35. Under IFRS, the warrants are classified as:',
     option_a: 'A financial liability since they create an obligation to deliver shares.',
     option_b: 'An equity instrument since they are settled by delivering a fixed number of shares for a fixed amount of cash.',
@@ -497,7 +497,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-45',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'An analyst is using the residual income model to value Apex Corp. Book value per share = $20, Required return on equity = 12%, Forecasted ROE = 18%, Earnings growth rate = 8%. The justified price-to-book ratio is closest to:',
     option_a: '1.50x',
     option_b: '1.75x',
@@ -508,7 +508,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-46',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Company Omega has the following: Receivables $200M, Allowance for doubtful accounts $15M, Bad debt expense $8M for the year, Write-offs $5M during the year. The net realizable value of receivables and the beginning balance of the allowance account were:',
     option_a: 'NRV = $185M; Beginning allowance = $12M.',
     option_b: 'NRV = $185M; Beginning allowance = $15M.',
@@ -519,7 +519,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-47',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'The following financial data is available: Current ratio 2.5x, Quick ratio 1.8x, Cash ratio 0.9x, Current liabilities $400M. An analyst can determine which of the following from this data?',
     option_a: 'Inventory = $280M, Receivables = $360M, Cash = $360M.',
     option_b: 'Inventory = $280M, Cash + Receivables = $720M, Cash = $360M.',
@@ -530,7 +530,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-48',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Horizon Energy uses the units-of-production depreciation method for its oil extraction equipment. Equipment cost $5M, estimated production 2 million barrels, residual value $200,000. In Year 1, 320,000 barrels were extracted. Year 1 depreciation is closest to:',
     option_a: '$768,000',
     option_b: '$800,000',
@@ -541,7 +541,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-49',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'A CFA analyst reviewing Cascade Corp notices the company reports "core earnings" of $180M compared to GAAP earnings of $120M. The $60M difference consists of: Restructuring charges $25M, Stock compensation expense $15M, Amortization of acquired intangibles $20M. The analyst should treat these adjustments as:',
     option_a: 'All valid adjustments — all three are non-cash and non-recurring, appropriately excluded from core earnings.',
     option_b: 'Partially valid — restructuring may be non-recurring but stock comp and intangible amortization are recurring economic costs that should not be excluded.',
@@ -552,7 +552,7 @@ export const fraAdvancedQuestions: Question[] = [
   },
   {
     id: 'fra-adv-50',
-    topic_id: 'financial-reporting',
+    topic_id: 'financial-statement-analysis',
     question_text: 'Sterling Corp has $100M of 8% bonds outstanding, callable at 103 in 2 years, with 5 years remaining to maturity. The current market rate for equivalent non-callable bonds is 6%. An analyst wants to assess the economic cost of the call feature to bondholders. The option-adjusted spread (OAS) is best described as:',
     option_a: 'The spread over Treasuries that compensates bondholders for both credit risk and call risk combined.',
     option_b: 'The spread remaining after removing the value of the embedded call option — reflecting pure credit risk compensation.',

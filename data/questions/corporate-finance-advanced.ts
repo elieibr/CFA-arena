@@ -170,7 +170,7 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     topic_id: 'corporate-issuers',
     question_text: 'Midland Corp has the following: Total assets $2,000M, Operating income $300M, Interest expense $60M, Tax rate 28%, Total debt $600M, Total equity $800M. The interest coverage ratio and net debt-to-EBITDA (assuming D&A = $100M) are closest to:',
     option_a: 'ICR = 5.0x; Net Debt/EBITDA = 1.5x',
-    option_b: 'ICR = 5.0x; Net Debt/EBITDA = 1.5x',
+    option_b: 'ICR = 6.0x; Net Debt/EBITDA = 1.5x',
     option_c: 'ICR = 4.0x; Net Debt/EBITDA = 2.0x',
     correct_answer: 'A',
     explanation: 'Interest Coverage Ratio = EBIT/Interest = $300M/$60M = 5.0x. EBITDA = EBIT + D&A = $300M + $100M = $400M. Assuming cash = Total Assets - Debt - Equity = $2,000M - $600M - $800M = $600M in other assets (not all cash). Without specific cash balance, Net Debt = Gross Debt = $600M. Net Debt/EBITDA = $600M/$400M = 1.5x. ICR of 5.0x is strong (above 3x generally considered safe). Net Debt/EBITDA of 1.5x is conservative (below 3x generally acceptable for investment grade).',
@@ -348,7 +348,7 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     option_a: '$20.25/share',
     option_b: '$20.50/share',
     option_c: '$21.00/share',
-    correct_answer: 'A',
+    correct_answer: 'B',
     explanation: 'Pre-issue firm value = 100M × $20 + $500M debt = $2,000M + $500M = $2,500M. New equity raised = $200M at $20/share → 10M new shares. Project NPV = +$50M added to firm value. New total firm value = $2,500M + $200M (cash raised) + $50M (NPV) = $2,750M. New equity value = $2,750M - $500M (debt unchanged) = $2,250M. New shares = 110M. New price = $2,250M/110M = $20.45 ≈ $20.50/share. The positive NPV project increases the stock price from $20 to ~$20.45, rewarding existing shareholders. New shareholders pay fair value ($20) plus share in the NPV gain.',
     difficulty: 3
   },

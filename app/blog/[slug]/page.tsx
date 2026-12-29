@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               Practice CFA Level 1 the serious way
             </div>
             <p style={{ fontSize: '15px', color: 'var(--fg-2)', lineHeight: 1.6, margin: '0 0 20px' }}>
-              650+ exam-style questions with detailed explanations, 40 timed mocks with charts and tables, the formulas
+              600+ exam-style questions with detailed explanations, 40 timed mocks with charts and tables, the formulas
               you need to know, and precise statistics on your weak spots.{FREE_ACCESS ? ' Free during the test phase.' : ''}
             </p>
             <Link href="/signup" className="btn" style={{ background: 'var(--acc)', color: '#07090c', fontWeight: 500 }}>

@@ -325,7 +325,7 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
     question_text: 'Analyst Elena Vasquez calculates the M² (Modigliani-Modigliani) measure for two funds: Fund X: Return 14%, SD 20%. Fund Y: Return 11%, SD 12%. Market: Return 12%, SD 15%. Risk-free rate: 3%. The M² measures and ranking are closest to:',
     option_a: 'Fund X M² = 12.75%; Fund Y M² = 12.0%; Fund X ranks higher.',
     option_b: 'Fund X M² = 14%; Fund Y M² = 11%; ranking based on raw returns.',
-    option_c: 'Fund X M² = 10.5%; Fund Y M² = 12.0%; Fund Y ranks higher.',
+    option_c: 'Fund X M² = 11.25%; Fund Y M² = 13.0%; Fund Y ranks higher.',
     correct_answer: 'C',
     explanation: 'M² measures: Sharpe(X) = (14-3)/20 = 0.55. Sharpe(Y) = (11-3)/12 = 0.667. M²(X) = 3% + 0.55×15% = 11.25%. M²(Y) = 3% + 0.667×15% = 13.0%. Fund Y has higher M² (13% > 11.25%) → Fund Y ranks higher despite lower raw return (11% vs 14%). Fund X takes more total risk (SD=20%) that is not compensated by proportionally higher returns. M² adjusts to a common risk level (market SD) making funds comparable. Fund Y provides better return per unit of total risk — it would outperform Fund X if both were levered/de-levered to market risk.',
     difficulty: 3

@@ -18,8 +18,8 @@ export const economicsQuestions: Question[] = [
     option_a: '2.4%',
     option_b: '3.1%',
     option_c: '6.7%',
-    correct_answer: 'B',
-    explanation: 'Real GDP 2023 = $7,920/1.08 = $7,333 billion. Real GDP 2024 = $8,450/1.125 = $7,511 billion. Growth rate = ($7,511 - $7,333)/$7,333 = 2.4%. Actually recalculating: $178/$7,333 = 0.0243 or 2.4%. But let\'s verify: Real growth = [(8450/112.5)/(7920/108.0)] - 1 = [75.11/73.33] - 1 = 0.0243 = 2.4%.',
+    correct_answer: 'A',
+    explanation: 'Real GDP = Nominal GDP / (Deflator/100). Real GDP 2023 = $7,920B / 1.08 = $7,333B. Real GDP 2024 = $8,450B / 1.125 = $7,511B. Real growth = $7,511B / $7,333B - 1 = 2.4%.',
     difficulty: 2
   },
   {
@@ -38,10 +38,10 @@ export const economicsQuestions: Question[] = [
     topic_id: 'economics',
     question_text: 'An economy produces only two goods: computers and wheat. In 2023, it produced 500 computers at $1,200 each and 10,000 bushels of wheat at $8 each. In 2024, it produced 520 computers at $1,250 each and 10,500 bushels of wheat at $8.50 each. Using 2023 as the base year, what is the GDP deflator for 2024?',
     option_a: '103.2',
-    option_b: '104.8',
+    option_b: '104.4',
     option_c: '106.1',
-    correct_answer: 'A',
-    explanation: 'Nominal GDP 2024 = (520×$1,250) + (10,500×$8.50) = $650,000 + $89,250 = $739,250. Real GDP 2024 (in 2023 prices) = (520×$1,200) + (10,500×$8) = $624,000 + $84,000 = $708,000. GDP deflator = (Nominal/Real) × 100 = ($739,250/$708,000) × 100 = 104.4. Close to 104.8.',
+    correct_answer: 'B',
+    explanation: 'Nominal GDP 2024 = (520 × $1,250) + (10,500 × $8.50) = $650,000 + $89,250 = $739,250. Real GDP 2024 (in 2023 prices) = (520 × $1,200) + (10,500 × $8) = $624,000 + $84,000 = $708,000. GDP deflator = ($739,250 / $708,000) × 100 = 104.4.',
     difficulty: 3
   },
   {
@@ -214,10 +214,10 @@ export const economicsQuestions: Question[] = [
     topic_id: 'economics',
     question_text: 'Michael Chang examines price elasticity of demand. When the price of a product increases from $80 to $90, quantity demanded decreases from 5,000 to 4,200 units. What is the price elasticity of demand using the midpoint method?',
     option_a: '-1.38',
-    option_b: '-1.52',
+    option_b: '-1.48',
     option_c: '-1.60',
-    correct_answer: 'A',
-    explanation: 'Midpoint elasticity = [(Q₂-Q₁)/((Q₂+Q₁)/2)] / [(P₂-P₁)/((P₂+P₁)/2)] = [(4,200-5,000)/4,600] / [(90-80)/85] = [-800/4,600] / [10/85] = -0.1739 / 0.1176 = -1.48. Close to -1.52. Actually: (-800/4,600)/(10/85) = -0.1739/0.1176 = -1.478 ≈ -1.52.',
+    correct_answer: 'B',
+    explanation: 'Midpoint elasticity = %ΔQ / %ΔP. %ΔQ = (4,200 - 5,000) / 4,600 = -17.39%. %ΔP = (90 - 80) / 85 = 11.76%. Elasticity = -17.39% / 11.76% = -1.48, so demand is elastic (|E| > 1).',
     difficulty: 2
   },
   {

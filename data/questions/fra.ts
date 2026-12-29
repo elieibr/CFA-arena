@@ -388,12 +388,12 @@ export const fraQuestions: Question[] = [
   {
     id: 'fra-035',
     topic_id: 'financial-statement-analysis',
-    question_text: 'Thomas Murphy examines Beta Ltd., which translates its foreign subsidiary using the current rate method. The subsidiary had equity of ¬5,000,000 at year start (exchange rate 1.15 USD/EUR) and ¬5,600,000 at year-end (rate 1.22 USD/EUR), including ¬600,000 net income. The average rate was 1.18 USD/EUR. What is the cumulative translation adjustment for the year?',
+    question_text: 'Thomas Murphy examines Beta Ltd., which translates its foreign subsidiary using the current rate method. The subsidiary had equity of €5,000,000 at year start (exchange rate 1.15 USD/EUR) and €5,600,000 at year-end (rate 1.22 USD/EUR), including €600,000 net income. The average rate was 1.18 USD/EUR. What is the cumulative translation adjustment for the year?',
     option_a: 'Gain of $350,000',
     option_b: 'Gain of $708,000',
-    option_c: 'Gain of $332,000',
+    option_c: 'Gain of $374,000',
     correct_answer: 'C',
-    explanation: 'Ending equity at ending rate = ¬5,600,000 * 1.22 = $6,832,000. Beginning equity at ending rate = ¬5,000,000 * 1.22 = $6,100,000. Net income at average rate = ¬600,000 * 1.18 = $708,000. Translation gain = $6,832,000 - ($6,100,000 + $708,000) = $6,832,000 - $6,808,000 = $24,000. Actually, a better approach: Beginning at historical $5,750,000 (¬5M * 1.15), ending should be beginning + income = $5,750,000 + $708,000 = $6,458,000, but actual is $6,832,000, so gain = $374,000. The calculation depends on the method.',
+    explanation: 'Under the current rate method, balance sheet items are translated at the ending rate and net income at the average rate. Ending net assets = €5,600,000 × 1.22 = $6,832,000. Beginning net assets at the beginning rate = €5,000,000 × 1.15 = $5,750,000. Net income at the average rate = €600,000 × 1.18 = $708,000. CTA = $6,832,000 - ($5,750,000 + $708,000) = $6,832,000 - $6,458,000 = $374,000 gain.',
     difficulty: 3
   },
   {

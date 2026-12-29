@@ -94,7 +94,7 @@ export const equityAdvancedQuestions: Question[] = [
     question_text: 'A company repurchases 10% of its shares. Net income is unchanged. Which of the following statements about the impact on EPS and P/E ratio (assuming stock price unchanged) is most accurate?',
     option_a: 'EPS increases by approximately 11.1%; P/E ratio decreases by approximately 10%.',
     option_b: 'EPS increases by 10%; P/E ratio stays the same since price and earnings both adjust.',
-    option_c: 'EPS increases by approximately 11.1%; P/E ratio decreases by approximately 10%.',
+    option_c: 'EPS increases by 10%; P/E ratio decreases by approximately 10%.',
     correct_answer: 'A',
     explanation: 'If 10% of shares are repurchased, remaining shares = 90% of original. New EPS = Net Income / (0.90 × Original Shares) = Original EPS / 0.90 = Original EPS × 1.111. EPS increases by 11.1% (not 10% — because the base is smaller). P/E = Price/EPS. If price is unchanged but EPS rises 11.1%: P/E = Price / (EPS × 1.111) = Original P/E / 1.111 = Original P/E × 0.90. P/E decreases by approximately 10%. The asymmetry (11.1% EPS increase vs 10% P/E decrease) reflects the mathematical relationship between percentage changes in ratios.',
     difficulty: 2
@@ -168,10 +168,10 @@ export const equityAdvancedQuestions: Question[] = [
   {
     id: 'eq-adv-15',
     topic_id: 'equity-investments',
-    question_text: 'Portfolio manager Elena Vasquez shorts 500 shares at $80/share. She posts $20,000 in initial margin. The stock rises to $95/share. The return on her short position and the margin call situation are:',
-    option_a: 'Loss = -$7,500; margin call if maintenance margin requirement is 30%.',
+    question_text: 'Portfolio manager Elena Vasquez shorts 500 shares at $80/share. She posts $20,000 in initial margin. The stock rises to $95/share. The return on her short position and the margin call situation are: The maintenance margin requirement is 30% of the current market value of the shorted shares.',
+    option_a: 'Loss = -$15,000; margin call required because the stock rose by $15 per share.',
     option_b: 'Loss = -$7,500; no margin call since losses have not exceeded initial margin.',
-    option_c: 'Loss = -$7,500; margin call required as equity falls below maintenance requirement.',
+    option_c: 'Loss = -$7,500; margin call required because equity of $12,500 falls below the required $14,250.',
     correct_answer: 'C',
     explanation: 'Short sale: Proceeds = 500 × $80 = $40,000. Current liability = 500 × $95 = $47,500. Margin account equity = $40,000 + $20,000 (initial margin) - $47,500 = $12,500. Margin ratio = $12,500/$47,500 = 26.3%. If maintenance margin = 30%: required equity = 30% × $47,500 = $14,250 > $12,500 available → MARGIN CALL. Loss = 500 × ($95-$80) = $7,500. The margin call amount = $14,250 - $12,500 = $1,750. Short sellers face unlimited theoretical loss since prices can rise without bound — opposite of long positions where maximum loss is the investment.',
     difficulty: 3

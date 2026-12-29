@@ -160,7 +160,7 @@ export const economicsAdvancedQuestions: Question[] = [
     question_text: 'Country Silvana has the following balance of payments data ($billions): Merchandise exports: 450, Merchandise imports: 520, Services exports: 80, Services imports: 60, Income receipts: 30, Income payments: 45, Current transfers: -15. The current account balance is:',
     option_a: '-$80 billion deficit',
     option_b: '-$65 billion deficit',
-    option_c: '-$80 billion deficit',
+    option_c: '-$35 billion deficit',
     correct_answer: 'A',
     explanation: 'Current Account = Trade balance + Services balance + Income balance + Transfers. Trade balance = 450-520 = -70. Services = 80-60 = +20. Income = 30-45 = -15. Transfers = -15. CA = -70+20-15-15 = -$80 billion deficit. The country imports more goods and services than it exports, and makes net income and transfer payments abroad, resulting in a significant current account deficit requiring $80B in net capital inflows to finance.',
     difficulty: 2

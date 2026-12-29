@@ -36,12 +36,12 @@ export const quantAdvancedQuestions: Question[] = [
   {
     id: 'quant-adv-28',
     topic_id: 'quantitative-methods',
-    question_text: 'An analyst is reviewing a regression output where the dependent variable is annual returns and independent variables are: market beta, size factor, and value factor. The VIF (Variance Inflation Factor) for each variable is: beta=8.7, size=9.2, value=8.9. The most appropriate conclusion is:',
-    option_a: 'The model is well-specified — VIF values below 10 are acceptable by convention.',
+    question_text: 'An analyst is reviewing a regression output where the dependent variable is annual returns and independent variables are: market beta, size factor, and value factor. The VIF (Variance Inflation Factor) for each variable is: beta=11.4, size=12.1, value=10.9. The most appropriate conclusion is:',
+    option_a: 'The model is well-specified — high VIF values are normal in multi-factor models.',
     option_b: 'Severe multicollinearity exists — VIF values above 5-10 indicate high correlation among predictors, making individual coefficients unreliable.',
     option_c: 'The high VIF values indicate heteroskedasticity, requiring White\'s correction.',
     correct_answer: 'B',
-    explanation: 'VIF = 1/(1-R²j) where R²j is the R² from regressing predictor j on all other predictors. VIF > 5 indicates problematic multicollinearity; VIF > 10 is severe. All three VIFs here (8.7, 9.2, 8.9) approach the severe threshold. Consequences include inflated standard errors, unreliable t-statistics, and unstable coefficient estimates — even if the overall F-test is significant. VIF is not related to heteroskedasticity.',
+    explanation: 'VIF = 1/(1-R²j) where R²j is the R² from regressing predictor j on all other predictors. VIF > 5 indicates problematic multicollinearity; VIF > 10 is severe. All three VIFs here (11.4, 12.1, 10.9) exceed the severe threshold of 10. Consequences include inflated standard errors, unreliable t-statistics, and unstable coefficient estimates — even if the overall F-test is significant. VIF is not related to heteroskedasticity.',
     difficulty: 3
   },
   {
@@ -139,8 +139,8 @@ export const quantAdvancedQuestions: Question[] = [
     option_a: 'Duration gap = 2.7; rising rates increase the surplus as assets fall less than liabilities.',
     option_b: 'Duration gap = 12.5 - 9.8 = 2.7; rising rates reduce the surplus as liabilities fall more than assets.',
     option_c: 'Duration gap requires calculating asset duration relative to liability duration weighted by their ratio; rising rates reduce the surplus.',
-    correct_answer: 'C',
-    explanation: 'The correct surplus duration = Asset Duration - (Liabilities/Assets) × Liability Duration = 9.8 - (500/480) × 12.5 = 9.8 - 13.02 = -3.22. A negative surplus duration means the fund is liability-duration-short — rising rates will hurt liabilities less than assets relative to the surplus. Actually: rising rates hurt long-duration liabilities more, but since liabilities > assets and liability duration > asset duration, rising rates REDUCE the surplus (deficit widens). The simple gap of 2.7 ignores the leverage effect.',
+    correct_answer: 'A',
+    explanation: 'Dollar duration of assets = 9.8 × $480M = $4,704M; of liabilities = 12.5 × $500M = $6,250M (per 100% change in yield). For a 1% rise in rates, assets fall by about $47.0M while liabilities fall by about $62.5M, so the surplus (assets - liabilities) increases by about $15.5M. The simple duration gap is 12.5 - 9.8 = 2.7: because liability duration exceeds asset duration, rising rates increase the surplus and falling rates reduce it.',
     difficulty: 3
   },
   {
@@ -257,11 +257,11 @@ export const quantAdvancedQuestions: Question[] = [
     id: 'quant-adv-48',
     topic_id: 'quantitative-methods',
     question_text: 'A portfolio manager uses the following decision rule: "Reject the investment if there is more than a 5% chance the return falls below the risk-free rate of 3%." The portfolio has E(R)=10% and σ=12%. Using Roy\'s Safety-First criterion and assuming normality, is the investment acceptable?',
-    option_a: 'Yes — the SFRatio is 0.583 and P(R<3%) ≈ 28%, so the investment fails the criterion.',
-    option_b: 'Yes — the SFRatio is 0.583 and since P(R<3%) ≈ 28% > 5%, the investment fails the manager\'s rule.',
+    option_a: 'Yes — the SFRatio of 0.583 is positive, so the investment is acceptable.',
+    option_b: 'Yes — the expected return of 10% exceeds the 3% threshold, so the investment is acceptable.',
     option_c: 'No — the investment should be rejected because P(R<3%) = 28% which exceeds the 5% threshold.',
     correct_answer: 'C',
-    explanation: 'SFRatio = (E(R) - RL)/σ = (10%-3%)/12% = 7%/12% = 0.583. P(R < 3%) = P(Z < -0.583) ≈ 28%. Since 28% >> 5% threshold, the investment is rejected — there is far more than a 5% chance of falling below the minimum return threshold. Options A and B both incorrectly say "yes" while acknowledging the failure, creating a contradiction. The answer is clearly NO.',
+    explanation: 'SFRatio = (E(R) - RL)/σ = (10% - 3%)/12% = 0.583. P(R < 3%) = P(Z < -0.583) ≈ 28%. Since 28% far exceeds the 5% threshold, the investment is rejected. Options A and B wrongly conclude it is acceptable, based on a positive SFRatio or on expected return alone.',
     difficulty: 3
   },
   {
