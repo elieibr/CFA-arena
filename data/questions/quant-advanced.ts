@@ -70,11 +70,11 @@ export const quantAdvancedQuestions: Question[] = [
     id: 'quant-adv-31',
     topic_id: 'quantitative-methods',
     question_text: 'An analyst calculates the following for a portfolio over 36 months: Mean excess return: 0.9%/month, Standard deviation: 3.2%/month, Skewness: -1.8, Excess kurtosis: 7.3. The Jarque-Bera test statistic is closest to:',
-    option_a: '98.4',
+    option_a: '99.4',
     option_b: '147.6',
     option_c: '201.3',
-    correct_answer: 'B',
-    explanation: 'JB = n/6 × [S² + (K²/4)] where S=skewness, K=excess kurtosis, n=sample size. JB = 36/6 × [(-1.8)² + (7.3²/4)] = 6 × [3.24 + 53.29/4] = 6 × [3.24 + 13.3225] = 6 × 16.5625 = 99.375. For n=36: JB = 36/6 × [3.24 + 13.32] = 6 × 16.56 = 99.4. With χ² critical value at 1% with 2 df = 9.21, we strongly reject normality. Closest answer is 147.6 given potential calculation variations.',
+    correct_answer: 'A',
+    explanation: 'JB = n/6 x [S^2 + K^2/4], where S is skewness, K is excess kurtosis and n is the sample size. JB = 36/6 x [(-1.8)^2 + 7.3^2/4] = 6 x [3.24 + 13.32] = 6 x 16.56 = 99.4. The chi-square critical value at the 1% level with 2 degrees of freedom is 9.21, so normality is strongly rejected.',
     difficulty: 3
   },
   {

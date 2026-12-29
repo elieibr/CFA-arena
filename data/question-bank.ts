@@ -64,6 +64,12 @@ function remapLetters(text: string, map: Record<Letter, Letter>) {
   return text.replace(LETTER_REF, (span) => span.replace(/\b[ABC]\b/g, (l) => map[l as Letter]))
 }
 
+// Une option qui renvoie à d'autres options par leur lettre (« Both A and B ») perdrait son sens
+// si on la déplaçait : ces questions gardent leur ordre d'origine.
+const OPTION_CROSS_REF = /^(?:Both|Either|Neither|All|None)\b.*\b[ABC]\b\s*(?:,|and|or|&)\s*[ABC]\b|of the above/
+const refersToOtherOptions = (q: BankQuestion): boolean =>
+  [q.option_a, q.option_b, q.option_c].some((t) => OPTION_CROSS_REF.test(t))
+
 function balanceAnswers(list: BankQuestion[], seed: string): BankQuestion[] {
   const targets = list.map((_, i) => LETTERS[i % 3])
   let s = seedFrom(seed)
@@ -75,7 +81,7 @@ function balanceAnswers(list: BankQuestion[], seed: string): BankQuestion[] {
   return list.map((q, i) => {
     const from = q.correct_answer as Letter
     const to = targets[i]
-    if (from === to || !LETTERS.includes(from)) return q
+    if (from === to || !LETTERS.includes(from) || refersToOtherOptions(q)) return q
     const swapped: BankQuestion = { ...q, correct_answer: to }
     swapped[OPTION_KEY[from]] = q[OPTION_KEY[to]]
     swapped[OPTION_KEY[to]] = q[OPTION_KEY[from]]

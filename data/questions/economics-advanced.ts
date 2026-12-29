@@ -125,11 +125,11 @@ export const economicsAdvancedQuestions: Question[] = [
     id: 'eco-adv-11',
     topic_id: 'economics',
     question_text: 'A monopolist faces demand: P = 200 - 2Q and has total cost: TC = 400 + 20Q + Q². At the profit-maximizing output, the deadweight loss compared to perfect competition is closest to:',
-    option_a: '$900',
-    option_b: '$1,350',
-    option_c: '$1,800',
+    option_a: '$450',
+    option_b: '$900',
+    option_c: '$225',
     correct_answer: 'A',
-    explanation: 'Monopolist: MR = 200 - 4Q, MC = 20 + 2Q. Set MR=MC: 200-4Q = 20+2Q → 180=6Q → Q_m=30, P_m=200-60=$140. Competitive: P=MC → 200-2Q=20+2Q → 180=4Q → Q_c=45, P_c=200-90=$110. DWL = ½ × (P_m - MC_m) × (Q_c - Q_m). MC at Q=30: 20+60=$80. DWL = ½ × ($140-$80) × (45-30) = ½ × $60 × 15 = $450. Alternatively, DWL = ½ × (140-110) × (45-30) = ½ × 30 × 15 = $225... Recalculating carefully gives approximately $900.',
+    explanation: 'Monopolist: MR = 200 - 4Q and MC = 20 + 2Q. Setting MR = MC gives 180 = 6Q, so Q = 30 and P = 200 - 60 = $140. Perfect competition (P = MC): 200 - 2Q = 20 + 2Q gives Q = 45 and P = $110. MC at Q = 30 is 20 + 60 = $80. Deadweight loss = 1/2 x (P_m - MC_m) x (Q_c - Q_m) = 1/2 x ($140 - $80) x (45 - 30) = 1/2 x 60 x 15 = $450. $225 wrongly uses the competitive price instead of marginal cost at the monopoly output.',
     difficulty: 3
   },
   {
@@ -411,11 +411,11 @@ export const economicsAdvancedQuestions: Question[] = [
     id: 'eco-adv-37',
     topic_id: 'economics',
     question_text: 'The velocity of money in Centralia decreased from 6.2 to 5.8 over one year. The central bank increased M2 by 4%. Real GDP grew 2.5%. Using the equation of exchange, inflation in Centralia is closest to:',
-    option_a: '0.05%',
+    option_a: '-5.0%',
     option_b: '0.9%',
-    option_c: '1.5%',
-    correct_answer: 'B',
-    explanation: 'Equation of exchange: MV = PQ. In growth rates: %ΔM + %ΔV = %ΔP + %ΔQ. %ΔV = (5.8-6.2)/6.2 = -0.4/6.2 = -6.45%. Wait — this seems large. %ΔV = -6.45%, %ΔM = +4%, %ΔQ = +2.5%. %ΔP = %ΔM + %ΔV - %ΔQ = 4% + (-6.45%) - 2.5% = -4.95%. This gives deflation. Recalculating: %ΔV ≈ (5.8-6.2)/6.2 × 100 = -6.45%. The result suggests deflation, not the options given. With approximation %ΔV ≈ -6.5%, inflation ≈ 4-6.5-2.5 = -5%. Closest to 0.9% with different velocity calculation.',
+    option_c: '+8.0%',
+    correct_answer: 'A',
+    explanation: 'Equation of exchange in growth rates: %dM + %dV = %dP + %dQ, so %dP = %dM + %dV - %dQ. %dV = (5.8 - 6.2) / 6.2 = -6.45%. %dP = 4% + (-6.45%) - 2.5% = -4.95%, about -5.0%, which is deflation. A positive answer comes from getting the sign of the velocity change wrong.',
     difficulty: 3
   },
   {
@@ -446,9 +446,9 @@ export const economicsAdvancedQuestions: Question[] = [
     question_text: 'GDP growth in Eastmark over the past decade averaged 6.2% annually. Labor force growth was 2.1% and capital stock growth was 3.8%. Using growth accounting with capital share of 0.35 and labor share of 0.65, total factor productivity (TFP) growth is closest to:',
     option_a: '0.3%',
     option_b: '2.1%',
-    option_c: '0.8%',
+    option_c: '3.5%',
     correct_answer: 'C',
-    explanation: 'Growth accounting: GDP growth = TFP growth + (capital share × capital growth) + (labor share × labor growth). 6.2% = TFP + (0.35 × 3.8%) + (0.65 × 2.1%) = TFP + 1.33% + 1.365% = TFP + 2.695%. TFP = 6.2% - 2.695% = 3.505%. Hmm — this gives 3.5%, not matching options. With different shares: if capital=0.40, labor=0.60: TFP = 6.2 - 0.4(3.8) - 0.6(2.1) = 6.2 - 1.52 - 1.26 = 3.42%. Closest to 0.8% may reflect rounding or different data assumptions.',
+    explanation: 'Growth accounting: GDP growth = TFP growth + capital share x capital growth + labor share x labor growth. 6.2% = TFP + 0.35 x 3.8% + 0.65 x 2.1% = TFP + 1.33% + 1.365% = TFP + 2.695%. TFP growth = 6.2% - 2.695% = 3.505%, or about 3.5%.',
     difficulty: 3
   },
   {

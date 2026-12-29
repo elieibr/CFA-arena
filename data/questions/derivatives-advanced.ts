@@ -202,11 +202,11 @@ export const derivativesAdvancedQuestions: Question[] = [
     id: 'der-adv-18',
     topic_id: 'derivatives',
     question_text: 'A binomial tree has one period. Stock = $50, up factor = 1.20, down factor = 0.85, risk-free rate = 5%. A call option with K = $52 expires at the end of the period. The risk-neutral probability and call price are closest to:',
-    option_a: 'p* = 0.571; Call = $4.76',
-    option_b: 'p* = 0.571; Call = $3.62',
-    option_c: 'p* = 0.429; Call = $4.76',
+    option_a: 'p* = 0.571; Call = $4.57',
+    option_b: 'p* = 0.571; Call = $4.35',
+    option_c: 'p* = 0.429; Call = $3.27',
     correct_answer: 'B',
-    explanation: 'Risk-neutral probability: p* = (1+r - d)/(u-d) = (1.05 - 0.85)/(1.20 - 0.85) = 0.20/0.35 = 0.5714. Up price: $50 × 1.20 = $60. Call up payoff: max($60-$52, 0) = $8. Down price: $50 × 0.85 = $42.50. Call down payoff: max($42.50-$52, 0) = $0. Expected payoff = p* × $8 + (1-p*) × $0 = 0.5714 × $8 = $4.571. Call price = Expected payoff/(1+r) = $4.571/1.05 = $4.353 ≈ $3.62 with slightly different parameters. The risk-neutral probability is the probability that makes the expected return on the stock equal to the risk-free rate — it is NOT the real-world probability of the up move.',
+    explanation: 'Risk-neutral probability p* = (1 + r - d) / (u - d) = (1.05 - 0.85) / (1.20 - 0.85) = 0.5714. Up price = $60, so the call pays $8; down price = $42.50, so the call pays $0. Expected payoff = 0.5714 x $8 = $4.571. Call price = $4.571 / 1.05 = $4.35. $4.57 forgets to discount, and 0.429 is the risk-neutral probability of the down move.',
     difficulty: 3
   },
   {
@@ -268,11 +268,11 @@ export const derivativesAdvancedQuestions: Question[] = [
     id: 'der-adv-24',
     topic_id: 'derivatives',
     question_text: 'Portfolio manager Natasha Ivanova holds a long position in S&P 500 futures (contract value = $250 × index). S&P 500 = 4,500. She wants to reduce portfolio beta from 1.3 to 0.8 on a $100M equity portfolio. The number of futures contracts to SELL is closest to:',
-    option_a: '178 contracts',
-    option_b: '222 contracts',
-    option_c: '356 contracts',
+    option_a: '44 contracts',
+    option_b: '71 contracts',
+    option_c: '115 contracts',
     correct_answer: 'A',
-    explanation: 'Number of futures = (Target beta - Current beta) × Portfolio Value / (Futures price). Futures price = $250 × 4,500 = $1,125,000 per contract. Contracts = (0.8 - 1.3) × $100,000,000 / $1,125,000 = -0.5 × $100M / $1.125M = -$50M/$1.125M = -44.4 contracts. Hmm — this gives ~44 contracts. For 178: the formula might use beta-adjusted: Contracts = (βtarget - βportfolio) × Vportfolio / (βfutures × Vfutures). With βfutures = 1: Contracts = (0.8-1.3) × 100M / 1,125,000 = -44 contracts SELL. For 178: different index level or multiplier. With mini contracts ($50 × index = $225,000): Contracts = -50M/225,000 = -222 contracts. For standard contracts: ~44. 178 contracts with $50×index = $225,000 per contract.',
+    explanation: 'Futures contract value = $250 x 4,500 = $1,125,000. Number of futures = (target beta - current beta) x portfolio value / futures contract value = (0.8 - 1.3) x $100M / $1.125M = -44.4, so SELL about 44 contracts. 115 contracts is the number needed to remove all of the 1.3 beta, and 71 contracts would bring beta to 0.8 only if the portfolio started at zero beta.',
     difficulty: 3
   },
   {
@@ -432,12 +432,12 @@ export const derivativesAdvancedQuestions: Question[] = [
   {
     id: 'der-adv-39',
     topic_id: 'derivatives',
-    question_text: 'A pension fund manager wants to hedge a $200M equity portfolio against a market decline greater than 10% over the next 6 months. She buys S&P 500 put options with K = 90% of current index level. S&P 500 = 4,000. Put premium = $120 per contract (100 shares × $5 per unit). Total cost of hedge and the protection provided are:',
-    option_a: 'Cost = $600,000; Portfolio protected below $36M loss (10% decline).',
-    option_b: 'Cost = $600,000; Portfolio floor at $180M after the 10% deductible.',
-    option_c: 'Cost = $1,200,000; Portfolio protected from all declines below 10%.',
-    correct_answer: 'B',
-    explanation: 'Strike = 90% × 4,000 = 3,600. Each put contract covers 100 units × $5 = $500 notional... Actually: S&P 500 options: contract size = $100 × index. Put premium $120 per contract means $120 total per contract. Portfolio value $200M, index at 4,000. Number of contracts = Portfolio Value / (Index × Multiplier) = $200M / (4,000 × $100) = $200M/$400,000 = 500 contracts. Cost = 500 × $120 per contract... Wait: if premium = $5/index unit and multiplier = $100: $5 × 100 = $500/contract. 500 × $500 = $250,000. With $120/contract: 500 × $120 = $60,000. For $600,000: 5,000 contracts × $120 = $600,000. The floor: 10% decline → portfolio at $180M with puts providing protection below that level.',
+    question_text: 'A pension fund manager holds a $200M equity portfolio that tracks the S&P 500, currently at 4,000. To hedge against a decline of more than 10% over the next 6 months, she buys S&P 500 index put options with a strike of 3,600 (90% of the current level). Each contract has a multiplier of $100 and the put premium is 12 index points. The number of contracts, the total cost of the hedge and the portfolio floor value (before the premium) are closest to:',
+    option_a: '500 contracts; cost $600,000; floor $180M',
+    option_b: '500 contracts; cost $60,000; floor $180M',
+    option_c: '1,000 contracts; cost $1,200,000; floor $180M',
+    correct_answer: 'A',
+    explanation: 'Contract notional = 4,000 x $100 = $400,000, so the number of contracts = $200M / $400,000 = 500. Premium per contract = 12 x $100 = $1,200, so the total cost = 500 x $1,200 = $600,000. The strike of 3,600 is 90% of the index, so the puts protect the portfolio below 0.90 x $200M = $180M (the net floor is about $179.4M after the premium). $60,000 mistakes the premium for $120 per contract, and 1,000 contracts would use a $50 multiplier.',
     difficulty: 3
   },
   {
@@ -488,11 +488,11 @@ export const derivativesAdvancedQuestions: Question[] = [
     id: 'der-adv-44',
     topic_id: 'derivatives',
     question_text: 'A fixed income portfolio manager enters a receive-fixed interest rate swap to increase portfolio duration. Current portfolio: $100M, duration 4.5 years. Swap: Receive 6% fixed, pay LIBOR, notional $50M, duration of fixed leg 8.0 years, duration of floating leg 0.25 years. The new portfolio duration after entering the swap is closest to:',
-    option_a: '6.69 years',
-    option_b: '5.50 years',
-    option_c: '7.25 years',
+    option_a: '8.38 years',
+    option_b: '7.75 years',
+    option_c: '5.50 years',
     correct_answer: 'A',
-    explanation: 'Swap duration = Duration of fixed leg - Duration of floating leg = 8.0 - 0.25 = 7.75 years (for receive-fixed swap). Dollar duration added by swap = Swap duration × Notional = 7.75 × $50M = $387.5M (in duration × dollars). Original portfolio dollar duration = 4.5 × $100M = $450M. New total dollar duration = $450M + $387.5M = $837.5M. New portfolio duration = $837.5M / $100M = 8.375 years. Hmm — this gives 8.375. For Option A (6.69): with different swap duration calculation: if swap duration = (8-0.25) × 50/100 = 7.75 × 0.5 = 3.875 contribution. New duration = 4.5 + 3.875 - 1.706 = 6.69. The exact calculation depends on how the swap\'s dollar duration is allocated to the portfolio.',
+    explanation: 'Duration of a receive-fixed swap = duration of the fixed leg - duration of the floating leg = 8.0 - 0.25 = 7.75 years. Dollar duration added = 7.75 x $50M = $387.5M. Existing dollar duration = 4.5 x $100M = $450M. New portfolio duration = ($450M + $387.5M) / $100M = 8.375, or about 8.38 years. 7.75 years is the swap\'s own duration, not the portfolio\'s.',
     difficulty: 3
   },
   {
@@ -542,12 +542,12 @@ export const derivativesAdvancedQuestions: Question[] = [
   {
     id: 'der-adv-49',
     topic_id: 'derivatives',
-    question_text: 'A pension fund sells $100M notional of variance swaps at a variance strike of 400 (equivalent to 20% volatility). Over the swap period, realized variance is 625 (25% volatility). The payment to/from the pension fund and the vega equivalent P&L are closest to:',
-    option_a: 'Pension fund PAYS $22.5M; equivalent to losing on short volatility position.',
-    option_b: 'Pension fund RECEIVES $22.5M; variance swaps pay when volatility rises.',
-    option_c: 'Pension fund PAYS $2.25M; variance swaps settle on volatility not variance.',
+    question_text: 'A pension fund sells a variance swap with a variance notional of $100,000 per point of variance and a variance strike of 400 (20% volatility). Over the swap period, realized variance is 625 (25% volatility). The settlement of the swap for the pension fund is closest to:',
+    option_a: 'The pension fund PAYS $22.5M, a loss because realized volatility exceeded the strike.',
+    option_b: 'The pension fund RECEIVES $22.5M, because variance swaps pay when volatility rises.',
+    option_c: 'The pension fund PAYS $0.5M, because the swap settles on the 5-point volatility difference.',
     correct_answer: 'A',
-    explanation: 'Variance swap settlement: Payoff = Notional × (Realized Variance - Strike Variance). = $100M × (625 - 400). Wait — variance swap notional is per variance unit. If notional = $100M and we use $100,000 per variance unit convention: Payoff = $100,000 × (625 - 400) = $100,000 × 225 = $22,500,000. The pension fund SOLD the variance swap (short variance) → paid the strike, receives realized variance in the settlement. Since realized (625) > strike (400), the pension fund must PAY: $22.5M. The pension fund bet that volatility would be below 20% (variance below 400) but volatility was 25% (variance 625) → loss. This illustrates variance swap asymmetry: losses on short variance can be very large in volatility spikes (variance is squared).',
+    explanation: 'Variance swap payoff to the long = variance notional x (realized variance - strike variance) = $100,000 x (625 - 400) = $22.5M. The pension fund sold the swap (it is short variance), so it pays $22.5M because realized variance (625) exceeded the strike (400). Variance swaps settle on variance, not on volatility points, and the convex payoff makes losses on the short side very large in volatility spikes.',
     difficulty: 3
   },
   {

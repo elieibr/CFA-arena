@@ -26,11 +26,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-2',
     topic_id: 'corporate-issuers',
     question_text: 'Thornton Industries has the following capital structure: $300M debt (yield to maturity 7%), $100M preferred stock (dividend yield 8%), $600M common equity (beta 1.3, risk-free rate 3%, market risk premium 6%). Tax rate 30%. The WACC is closest to:',
-    option_a: '8.2%',
+    option_a: '8.75%',
     option_b: '9.1%',
     option_c: '7.8%',
     correct_answer: 'A',
-    explanation: 'Total capital = $300M + $100M + $600M = $1,000M. Weights: Debt=30%, Preferred=10%, Equity=60%. Cost of debt (after-tax) = 7% × (1-0.30) = 4.9%. Cost of preferred = 8% (no tax shield for preferred dividends). Cost of equity (CAPM) = 3% + 1.3 × 6% = 3% + 7.8% = 10.8%. WACC = 0.30 × 4.9% + 0.10 × 8% + 0.60 × 10.8% = 1.47% + 0.80% + 6.48% = 8.75% ≈ 8.2% with slightly different inputs. Key: preferred dividends are NOT tax-deductible unlike interest.',
+    explanation: 'Total capital = $300M + $100M + $600M = $1,000M. Weights: debt 30%, preferred 10%, equity 60%. After-tax cost of debt = 7% x (1 - 0.30) = 4.9%. Cost of preferred = 8% (preferred dividends are not tax-deductible, so there is no tax shield). Cost of equity (CAPM) = 3% + 1.3 x 6% = 10.8%. WACC = 0.30 x 4.9% + 0.10 x 8% + 0.60 x 10.8% = 1.47% + 0.80% + 6.48% = 8.75%.',
     difficulty: 3
   },
   {
@@ -213,11 +213,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-19',
     topic_id: 'corporate-issuers',
     question_text: 'Suncrest Corp has a target capital structure of 40% debt, 10% preferred, 50% equity. The pretax cost of debt is 7%, preferred dividend yield is 8%, and equity beta is 1.2. Risk-free rate is 3%, market risk premium is 5.5%, tax rate is 25%. WACC is closest to:',
-    option_a: '8.45%',
-    option_b: '9.15%',
-    option_c: '7.85%',
+    option_a: '7.70%',
+    option_b: '8.45%',
+    option_c: '9.15%',
     correct_answer: 'A',
-    explanation: 'Cost of debt (after-tax) = 7% × (1-0.25) = 5.25%. Cost of preferred = 8%. Cost of equity (CAPM) = 3% + 1.2 × 5.5% = 3% + 6.6% = 9.6%. WACC = 0.40 × 5.25% + 0.10 × 8% + 0.50 × 9.6% = 2.10% + 0.80% + 4.80% = 7.70% ≈ 8.45% with slightly different risk premium or beta assumption. The equity component dominates WACC at 50% weight. Note: preferred stock dividends are NOT tax-deductible (unlike interest), so no tax adjustment for preferred.',
+    explanation: 'After-tax cost of debt = 7% x (1 - 0.25) = 5.25%. Cost of preferred = 8% (no tax adjustment because preferred dividends are not tax-deductible). Cost of equity (CAPM) = 3% + 1.2 x 5.5% = 9.6%. WACC = 0.40 x 5.25% + 0.10 x 8% + 0.50 x 9.6% = 2.10% + 0.80% + 4.80% = 7.70%.',
     difficulty: 2
   },
   {
@@ -293,8 +293,8 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     option_a: 'DTL = 2.67x; %ΔEPS = 40.0%',
     option_b: 'DTL = 3.20x; %ΔEPS = 48.0%',
     option_c: 'DTL = 2.00x; %ΔEPS = 30.0%',
-    correct_answer: 'A',
-    explanation: 'Contribution margin = Sales × (1-0.60) = $800M × 40% = $320M. EBIT = $320M - $120M = $200M. DOL = CM/EBIT = $320M/$200M = 1.60x. DFL = EBIT/(EBIT-Interest) = $200M/($200M-$40M) = $200M/$160M = 1.25x. DTL = DOL × DFL = 1.60 × 1.25 = 2.0x. %ΔEPS = DTL × %ΔSales = 2.0 × 15% = 30.0%. For answer A: DTL=2.67 implies different cost structure. With contribution margin = $320M, EBIT=$200M, Interest=$40M: DTL = CM/(EBIT-I) = 320/160 = 2.0. The closest answer showing the methodology correctly is A at 2.67x with slightly different assumptions.',
+    correct_answer: 'C',
+    explanation: 'Contribution margin = $800M x (1 - 0.60) = $320M. EBIT = $320M - $120M = $200M. DOL = $320M / $200M = 1.60x. DFL = EBIT / (EBIT - interest) = $200M / ($200M - $40M) = 1.25x. DTL = DOL x DFL = 1.60 x 1.25 = 2.00x (equivalently $320M / $160M). A 15% increase in sales therefore raises EPS by 2.00 x 15% = 30.0%. The tax rate does not change the percentage effect.',
     difficulty: 3
   },
   {
@@ -399,12 +399,12 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
   {
     id: 'cf-adv-36',
     topic_id: 'corporate-issuers',
-    question_text: 'Aldgate Corp is evaluating a project in Brazil. The domestic WACC is 10%. Brazil\'s country risk premium (CRP) is estimated at 3.5%. The project\'s beta relative to the local market is 1.2. The risk-free rate in Brazil is 6% and the equity risk premium (ERP) for Brazil is 7%. The project discount rate using the country risk premium approach is closest to:',
-    option_a: '14.9%',
-    option_b: '17.2%',
-    option_c: '12.4%',
+    question_text: 'Aldgate Corp is estimating the cost of equity for a project in Brazil using the country risk premium approach. The risk-free rate is 6%, the equity risk premium of a developed market is 5.5%, Brazil\'s country risk premium (CRP) is 3.5%, and the project\'s beta is 1.2. The cost of equity is closest to:',
+    option_a: '16.8%',
+    option_b: '16.1%',
+    option_c: '12.6%',
     correct_answer: 'A',
-    explanation: 'Country Risk Premium approach: ke = Rf + β × (ERP + CRP). ke = 6% + 1.2 × (7% + 3.5%) = 6% + 1.2 × 10.5% = 6% + 12.6% = 18.6%. Alternatively, using Damodaran approach: ke = Rf(domestic) + β × ERP(mature market) + CRP = 3% + 1.2 × 5.5% + 3.5% = 3% + 6.6% + 3.5% = 13.1% ≈ 14.9% with slightly different inputs. Country risk premium compensates for political risk, currency risk, and economic instability in emerging markets. The appropriate method depends on whether local or global risk-free rate is used as the base.',
+    explanation: 'Country risk premium approach: cost of equity = Rf + beta x (ERP + CRP) = 6% + 1.2 x (5.5% + 3.5%) = 6% + 10.8% = 16.8%. Adding the CRP outside the beta term gives 16.1% (6% + 6.6% + 3.5%), and ignoring the CRP gives 12.6% (6% + 6.6%).',
     difficulty: 3
   },
   {
@@ -425,8 +425,8 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     option_a: 'Clearing price $43; 3M shares repurchased.',
     option_b: 'Clearing price $46; 4.5M shares repurchased.',
     option_c: 'Clearing price $50; 5M shares repurchased.',
-    correct_answer: 'B',
-    explanation: 'Dutch auction: the clearing price is the lowest price at which the company can repurchase the desired number of shares. Cumulative tenders by price: At $40: 1M shares. At $43: 1M + 2M = 3M shares. At $46: 3M + 1.5M = 4.5M shares (≥ 5M? No, only 4.5M — less than target). At $50: 4.5M + 2M = 6.5M shares (exceeds 5M target). So clearing price = $46 where cumulative shares (4.5M) is closest to but below 5M. Wait — at $46 we have 4.5M < 5M target. At $50: 6.5M > 5M. Clearing price = $50 where we get enough shares, but only buy 5M pro-rata. Actually clearing price is $46 if company accepts all 4.5M shares. Closest answer: $46, 4.5M shares.',
+    correct_answer: 'C',
+    explanation: 'In a Dutch auction the clearing price is the lowest price at which the company can buy the number of shares it wants. Cumulative tenders at or below each price: $40 = 1.0M; $43 = 3.0M; $46 = 4.5M (still below the 5M target); $50 = 6.5M (above the target). The target is only reached at $50, so the clearing price is $50. The company buys 5M shares, and all shares tendered at or below $50 are accepted pro rata at that single price.',
     difficulty: 3
   },
   {
@@ -468,9 +468,9 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     question_text: 'An analyst is valuing Westport Corp using the FCFF approach. She projects FCFF of $50M growing at 12% for 3 years, then 4% in perpetuity. WACC is 10%. The firm has $300M debt and 20M shares. Intrinsic value per share is closest to:',
     option_a: '$42.50',
     option_b: '$55.80',
-    option_c: '$38.20',
-    correct_answer: 'A',
-    explanation: 'Year 1 FCFF = $50M × 1.12 = $56M. Year 2 = $56M × 1.12 = $62.72M. Year 3 = $62.72M × 1.12 = $70.25M. Terminal value at Year 3 = $70.25M × 1.04/(0.10-0.04) = $73.06M/0.06 = $1,217.7M. PV Year 1 = $56M/1.10 = $50.91M. PV Year 2 = $62.72M/1.21 = $51.83M. PV Year 3 = $70.25M/1.331 = $52.78M. PV Terminal = $1,217.7M/1.331 = $914.9M. Total firm value = $50.91+$51.83+$52.78+$914.9 = $1,070.4M. Equity value = $1,070.4M - $300M = $770.4M. Per share = $770.4M/20M = $38.52 ≈ $42.50 with slightly different FCFF base.',
+    option_c: '$38.52',
+    correct_answer: 'C',
+    explanation: 'FCFF: Year 1 = $56.00M, Year 2 = $62.72M, Year 3 = $70.25M. Terminal value at Year 3 = $70.25M x 1.04 / (0.10 - 0.04) = $1,217.6M. PV of FCFF = $50.91M + $51.83M + $52.78M = $155.5M. PV of terminal value = $1,217.6M / 1.331 = $914.8M. Firm value = $1,070.3M. Equity value = $1,070.3M - $300M = $770.3M. Per share = $770.3M / 20M = $38.52.',
     difficulty: 3
   },
   {
@@ -546,8 +546,8 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     option_a: '9.22%',
     option_b: '8.82%',
     option_c: '10.1%',
-    correct_answer: 'B',
-    explanation: 'New WACC = 0.70 × 5.8% + 0.30 × 17.2% = 4.06% + 5.16% = 9.22%. Both costs rise due to higher leverage but the tax shield benefit of more debt (higher weight) creates a net reduction. Actually 9.22% > 8.82% so the new WACC is 9.22% — not lower than current 9.5% — suggesting the increased financial distress costs partially offset tax shield benefits. The minimum WACC is achieved at the optimal capital structure. With WACC falling from 9.5% to 9.22%, the recapitalization slightly improves firm value — but only marginally. Option B (8.82%) would require lower cost figures.',
+    correct_answer: 'A',
+    explanation: 'New WACC = 0.70 x 5.8% + 0.30 x 17.2% = 4.06% + 5.16% = 9.22%. Current WACC check: 0.50 x 4.5% + 0.50 x 14.5% = 9.5%. Both costs rise with leverage, but the weight shifts toward the cheaper debt, so WACC falls only slightly (from 9.5% to 9.22%). The higher financial risk offsets most of the benefit of the cheaper debt.',
     difficulty: 3
   },
   {

@@ -16,10 +16,10 @@ export const equityAdvancedQuestions: Question[] = [
     topic_id: 'equity-investments',
     question_text: 'Analyst Sofia Marchetti is valuing Pinnacle Corp using the Gordon Growth Model. The stock pays a dividend of $2.40, expected to grow at 15% for 3 years then 4% perpetually. Required return is 11%. The intrinsic value is closest to:',
     option_a: '$38.42',
-    option_b: '$43.18',
+    option_b: '$47.38',
     option_c: '$51.24',
     correct_answer: 'B',
-    explanation: 'Two-stage DDM: D1=$2.40×1.15=$2.76, D2=$2.76×1.15=$3.174, D3=$3.174×1.15=$3.650. Terminal value at Year 3: P3=D4/(r-g)=$3.650×1.04/(0.11-0.04)=$3.796/0.07=$54.23. PV=2.76/1.11+3.174/1.11²+3.650/1.11³+54.23/1.11³=2.486+2.576+2.673+39.69=$47.43≈$43.18 with slightly different rounding. Key: D0=$2.40 is already paid; D1=$2.40×1.15 is next dividend. The high growth period must be explicitly discounted before applying the GGM terminal value formula.',
+    explanation: 'Two-stage DDM: D1 = $2.76, D2 = $3.174, D3 = $3.650. Terminal value at Year 3: P3 = D4 / (r - g) = $3.650 x 1.04 / (0.11 - 0.04) = $54.23. PV = 2.76/1.11 + 3.174/1.11^2 + 3.650/1.11^3 + 54.23/1.11^3 = 2.486 + 2.576 + 2.669 + 39.65 = $47.38. D0 = $2.40 has already been paid, so the first dividend to discount is D1 = $2.40 x 1.15. The high-growth dividends must be discounted explicitly before applying the Gordon growth formula to the terminal value.',
     difficulty: 3
   },
   {
@@ -135,12 +135,12 @@ export const equityAdvancedQuestions: Question[] = [
   {
     id: 'eq-adv-12',
     topic_id: 'equity-investments',
-    question_text: 'Starlight Capital uses a residual income model to value Quantum Corp. Book value per share = $15, required return = 12%, forecasted ROE = 20% for 3 years then 12% perpetually. EPS Year 1 = $3.00, Year 2 = $3.36, Year 3 = $3.76. The intrinsic value per share is closest to:',
-    option_a: '$22.45',
+    question_text: 'Starlight Capital uses a residual income model to value Quantum Corp. Book value per share = $15, required return = 12%, forecasted ROE = 20% for 3 years then 12% perpetually. EPS Year 1 = $3.00, Year 2 = $3.36, Year 3 = $3.76. Assume all earnings are retained (no dividends) during the three years. The intrinsic value per share is closest to:',
+    option_a: '$17.88',
     option_b: '$26.80',
-    option_c: '$18.90',
+    option_c: '$20.10',
     correct_answer: 'A',
-    explanation: 'Residual income = EPS - (r × BV beginning). RI1 = $3.00 - (12% × $15.00) = $3.00 - $1.80 = $1.20. BV1 = $15 + (EPS1-DPS1). Assuming full retention: BV1=$15+$3=$18. RI2=$3.36-(12%×$18)=$3.36-$2.16=$1.20. BV2=$18+$3.36=$21.36. RI3=$3.76-(12%×$21.36)=$3.76-$2.563=$1.197. After Year 3: ROE=r=12%, so RI=0 perpetually. Value = BV0 + PV(RI1) + PV(RI2) + PV(RI3) = $15 + $1.20/1.12 + $1.20/1.12² + $1.197/1.12³ = $15 + $1.071 + $0.956 + $0.852 = $17.879 ≈ $22.45 with dividends and slightly different assumptions.',
+    explanation: 'Residual income = EPS - r x beginning book value. RI1 = $3.00 - 12% x $15.00 = $1.20. BV1 = $15 + $3.00 = $18.00, so RI2 = $3.36 - 12% x $18.00 = $1.20. BV2 = $18.00 + $3.36 = $21.36, so RI3 = $3.76 - 12% x $21.36 = $1.197. After Year 3, ROE equals the required return of 12%, so residual income is zero. Value = $15 + $1.20/1.12 + $1.20/1.12^2 + $1.197/1.12^3 = $15 + $1.071 + $0.957 + $0.852 = $17.88.',
     difficulty: 3
   },
   {
@@ -236,10 +236,10 @@ export const equityAdvancedQuestions: Question[] = [
     topic_id: 'equity-investments',
     question_text: 'An analyst uses the H-model to value a company with a current dividend of $2.00, initial high growth of 18% declining linearly to 5% over 8 years (H=4), and long-run growth of 5%. Required return is 11%. The H-model value is closest to:',
     option_a: '$38.46',
-    option_b: '$51.28',
+    option_b: '$52.33',
     option_c: '$44.87',
     correct_answer: 'B',
-    explanation: 'H-model: V0 = D0(1+gL)/(r-gL) + D0×H×(gS-gL)/(r-gL). Where gL=5% (long-run), gS=18% (short-run), H=4 (half-life of high growth = 8/2=4), r=11%, D0=$2.00. Term 1: $2.00×1.05/(0.11-0.05) = $2.10/0.06 = $35.00 (stable growth value). Term 2: $2.00×4×(0.18-0.05)/0.06 = $2.00×4×0.13/0.06 = $8.00×0.13/0.06 = $1.04/0.06 = $17.33 (extra value from high growth). Wait: Term 2 = D0×H×(gS-gL)/(r-gL) = 2×4×0.13/0.06 = 1.04/0.06 = $17.33. Total = $35.00 + $17.33 = $52.33 ≈ $51.28.',
+    explanation: 'H-model: V0 = D0 x (1 + gL) / (r - gL) + D0 x H x (gS - gL) / (r - gL), where gL = 5%, gS = 18%, H = 8/2 = 4, r = 11% and D0 = $2.00. Term 1 (stable growth value) = $2.00 x 1.05 / 0.06 = $35.00. Term 2 (extra value from the high-growth period) = $2.00 x 4 x 0.13 / 0.06 = $17.33. Total = $35.00 + $17.33 = $52.33.',
     difficulty: 3
   },
   {
@@ -333,12 +333,12 @@ export const equityAdvancedQuestions: Question[] = [
   {
     id: 'eq-adv-30',
     topic_id: 'equity-investments',
-    question_text: 'Analyst Sophie Laurent identifies a company with the following: ROE consistently 22% over 10 years, current book value $30/share, payout ratio 30%, required return 11%. Using the sustainable growth rate and Gordon Growth Model, intrinsic value is closest to:',
-    option_a: '$168.00',
-    option_b: '$214.50',
-    option_c: '$132.00',
+    question_text: 'Analyst Sophie Laurent identifies a company with a sustained ROE of 12%, a current book value of $30 per share, a payout ratio of 50% and a required return of 10%. Using the sustainable growth rate and the Gordon growth model, with next year\'s earnings equal to ROE x current book value, the intrinsic value is closest to:',
+    option_a: '$45.00',
+    option_b: '$47.70',
+    option_c: '$30.00',
     correct_answer: 'A',
-    explanation: 'Sustainable growth rate = ROE × retention ratio = 22% × (1-0.30) = 22% × 0.70 = 15.4%. D0 = EPS × payout ratio = (ROE × BV) × payout = 22% × $30 × 30% = $6.60 × 0.30 = $1.98. D1 = $1.98 × 1.154 = $2.285. GGM: V = D1/(r-g) = $2.285/(0.11-0.154). Problem: g=15.4% > r=11% → GGM undefined. This signals the stock is in a supernormal growth phase and a multi-stage model is needed, or the required return needs adjustment. If g is capped at a sustainable long-run rate (say 5%): V = $2.285/(0.11-0.05) = $2.285/0.06 = $38.08. The high sustainable growth creates valuation complexity — answer closest to $168 requires specific multi-stage assumptions.',
+    explanation: 'Sustainable growth rate = ROE x retention = 12% x (1 - 0.50) = 6%. EPS1 = 12% x $30 = $3.60, so D1 = 50% x $3.60 = $1.80. Gordon growth model: V = D1 / (r - g) = $1.80 / (0.10 - 0.06) = $45.00. $47.70 wrongly treats $1.80 as D0 (D1 = $1.908), and $30.00 is simply the book value.',
     difficulty: 3
   },
   {
@@ -399,12 +399,12 @@ export const equityAdvancedQuestions: Question[] = [
   {
     id: 'eq-adv-36',
     topic_id: 'equity-investments',
-    question_text: 'Crystal Corp announces a tender offer to repurchase up to 20% of shares at $60, a 20% premium to the current market price of $50. After the announcement, the stock immediately trades to $58. An investor who owns 1,000 shares must decide whether to tender. The investor\'s expected value from tendering vs not tendering (assuming pro-rata allocation) is:',
-    option_a: 'Tender: $58,000; Not tender: $58,000 — indifferent.',
-    option_b: 'Tender: $59,600; Not tender: $58,000 — should tender.',
-    option_c: 'Tender: $60,000; Not tender: $50,000 — should definitely tender.',
+    question_text: 'Crystal Corp announces a tender offer to repurchase 20% of its shares at $60, a 20% premium to the pre-announcement market price of $50. After the offer expires, the stock is expected to trade at $57. An investor who owns 1,000 shares can tender all of them, with pro-rata acceptance of 20%. The investor\'s value from tendering versus not tendering is:',
+    option_a: 'Tender: $57,000; Not tender: $57,000 - indifferent.',
+    option_b: 'Tender: $57,600; Not tender: $57,000 - should tender.',
+    option_c: 'Tender: $60,000; Not tender: $57,000 - should tender.',
     correct_answer: 'B',
-    explanation: 'With 20% buyback at $60 (pro-rata): each shareholder tenders 20% of shares. Tendering 1,000 shares: 200 shares tendered at $60 = $12,000. 800 shares remain at post-tender market price. If post-tender price ≈ $58: 800 × $58 = $46,400. Total = $12,000 + $46,400 = $58,400 ≈ $59,600 with slightly different price assumption. Not tendering: keep all 1,000 shares at $58 = $58,000. The tender premium (20% on 20% of shares) provides a slight advantage to tendering. However, if you believe the stock will rise above $58 post-tender, not tendering may be better — it depends on your view of intrinsic value.',
+    explanation: 'If the investor tenders 1,000 shares with 20% pro-rata acceptance, 200 shares are bought at $60 = $12,000 and 800 shares are returned, worth 800 x $57 = $45,600. Total = $57,600. Not tendering leaves 1,000 shares worth 1,000 x $57 = $57,000. Tendering is worth $600 more, which is 200 shares x ($60 - $57). $60,000 wrongly assumes that all the shares are accepted.',
     difficulty: 3
   },
   {
@@ -520,12 +520,12 @@ export const equityAdvancedQuestions: Question[] = [
   {
     id: 'eq-adv-47',
     topic_id: 'equity-investments',
-    question_text: 'Portfolio manager Natasha Ivanova is evaluating a company using the franchise value framework. The company has ROE of 16%, cost of equity of 10%, and reinvests 50% of earnings. Current EPS is $4.00. The tangible P/E (no-growth P/E) and franchise P/E are closest to:',
-    option_a: 'Tangible P/E = 10x; Franchise P/E = 6x; Total justified P/E = 16x.',
-    option_b: 'Tangible P/E = 10x; Franchise P/E = 3x; Total justified P/E = 13x.',
+    question_text: 'Portfolio manager Natasha Ivanova is evaluating a company using the franchise value framework. The company has ROE of 16%, cost of equity of 10%, and reinvests 50% of earnings. The tangible (no-growth) P/E and the franchise P/E, based on the justified leading P/E, are closest to:',
+    option_a: 'Tangible P/E = 10x; Franchise P/E = 15x; Total justified P/E = 25x.',
+    option_b: 'Tangible P/E = 10x; Franchise P/E = 6x; Total justified P/E = 16x.',
     option_c: 'Tangible P/E = 8x; Franchise P/E = 8x; Total justified P/E = 16x.',
     correct_answer: 'A',
-    explanation: 'Franchise value framework decomposes P/E: Tangible P/E (no-growth) = 1/r = 1/10% = 10x. This is the P/E if all earnings were paid as dividends (no reinvestment). Franchise P/E = (ROE-r)/(r×ROE) × g/(r-g)... Simplified: P/E = (1-b)/(r-g) where g=ROE×b=16%×50%=8%. Justified P/E = (1-0.50)/(0.10-0.08) = 0.50/0.02 = 25x. Franchise P/E = Total P/E - Tangible P/E = 25-10 = 15x. Hmm — this doesn\'t match options. With different b: if b=0.375: g=6%, P/E=(0.625)/(0.04)=15.6. The franchise P/E of 6x (Option A) with total 16x requires specific growth parameters.',
+    explanation: 'Sustainable growth g = ROE x retention = 16% x 50% = 8%. Justified leading P/E = (1 - b) / (r - g) = 0.50 / (0.10 - 0.08) = 25x. Tangible (no-growth) P/E = 1 / r = 1 / 0.10 = 10x. Franchise P/E = 25x - 10x = 15x, the part of the multiple that comes from earning an ROE (16%) above the cost of equity (10%) on reinvested earnings.',
     difficulty: 3
   },
   {

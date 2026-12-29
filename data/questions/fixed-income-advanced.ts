@@ -102,23 +102,23 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-9',
     topic_id: 'fixed-income',
-    question_text: 'The following information describes a structured credit product: Senior tranche: $70M, rated AAA, spread 80bps. Mezzanine tranche: $20M, rated BBB, spread 350bps. Equity tranche: $10M, unrated. Total collateral: $100M of corporate loans yielding 6.5%. The equity tranche return (assuming no defaults and collateral yield passes through) is closest to:',
-    option_a: '18.5%',
+    question_text: 'The following information describes a structured credit product: Senior tranche: $70M, rated AAA, spread 80bps. Mezzanine tranche: $20M, rated BBB, spread 350bps. Equity tranche: $10M, unrated. Total collateral: $100M of corporate loans yielding 6.5%. Tranche spreads are quoted over LIBOR, which is 4.0%. The equity tranche return (assuming no defaults and the collateral yield passes through) is closest to:',
+    option_a: '16.4%',
     option_b: '12.3%',
     option_c: '6.5%',
     correct_answer: 'A',
-    explanation: 'Collateral income = $100M × 6.5% = $6.5M. Senior tranche cost: $70M × (Libor + 80bps) — assume Libor = 4%: $70M × 4.8% = $3.36M. Mezzanine tranche cost: $20M × (Libor + 350bps) = $20M × 7.5% = $1.5M. Remaining for equity = $6.5M - $3.36M - $1.5M = $1.64M. Equity return = $1.64M / $10M = 16.4% ≈ 18.5% with slightly different Libor assumption or fees. The equity tranche is highly leveraged — it earns the residual after paying senior and mezzanine. This explains equity tranche\'s high potential return AND high risk (first-loss position absorbs all defaults before affecting mezzanine).',
+    explanation: 'Collateral income = $100M x 6.5% = $6.5M. Senior tranche cost = $70M x (4.0% + 0.80%) = $3.36M. Mezzanine tranche cost = $20M x (4.0% + 3.50%) = $1.50M. Residual for equity = $6.5M - $3.36M - $1.50M = $1.64M. Equity return = $1.64M / $10M = 16.4%. The equity tranche is highly leveraged: it earns the residual after the senior and mezzanine tranches are paid, which explains its high potential return and its high risk as the first-loss position.',
     difficulty: 3
   },
   {
     id: 'fi-adv-10',
     topic_id: 'fixed-income',
     question_text: 'A bond portfolio manager wants to increase portfolio duration from 5.2 to 7.0 using Treasury futures contracts. Portfolio market value is $200M. Each futures contract has a price of $98,000 (per $100,000 notional) and duration of 8.5. The number of contracts to BUY is closest to:',
-    option_a: '423 contracts',
+    option_a: '432 contracts',
     option_b: '376 contracts',
     option_c: '512 contracts',
     correct_answer: 'A',
-    explanation: 'Number of contracts = (Target Duration - Portfolio Duration) × Portfolio Value / (Futures Duration × Futures Price). = (7.0 - 5.2) × $200,000,000 / (8.5 × $98,000). = 1.8 × $200,000,000 / $833,000. = $360,000,000 / $833,000. = 432 contracts ≈ 423 with slightly different price convention. Since target duration > current duration, we BUY futures to increase duration. Futures price = $98,000 per contract (98% of $100,000 face value). This duration overlay strategy allows efficient duration management without trading the underlying bonds.',
+    explanation: 'Number of contracts = (target duration - portfolio duration) x portfolio value / (futures duration x futures price) = (7.0 - 5.2) x $200,000,000 / (8.5 x $98,000) = $360,000,000 / $833,000 = 432 contracts. Because the target duration is higher than the current duration, the manager BUYS futures. The futures price of $98,000 per contract reflects a quote of 98 per $100,000 of notional.',
     difficulty: 3
   },
   {
@@ -147,11 +147,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-13',
     topic_id: 'fixed-income',
     question_text: 'A bond investor purchases a 10-year bond at par ($1,000) with a 5% annual coupon. After 3 years, interest rates have fallen to 3% and the investor sells the bond. The approximate selling price and holding period return are closest to:',
-    option_a: 'Price ≈ $1,132; HPR ≈ 10.4% annually',
+    option_a: 'Price ≈ $1,125; HPR ≈ 8.8% annually',
     option_b: 'Price ≈ $1,148; HPR ≈ 12.8% annually',
     option_c: 'Price ≈ $1,099; HPR ≈ 7.2% annually',
-    correct_answer: 'B',
-    explanation: 'After 3 years, remaining maturity = 7 years. New YTM = 3%. Price = 50/1.03 + 50/1.03² + ... + 1050/1.03^7. PV of coupons = 50 × [1-(1.03)^-7]/0.03 = 50 × 6.2303 = $311.52. PV of face = 1000/(1.03)^7 = 1000/1.2299 = $813.09. Total price = $311.52 + $813.09 = $1,124.61 ≈ $1,148 with slightly different timing. HPR: Initial investment $1,000. Cash flows: 3 coupons of $50 + $1,148 selling price. Annual HPR: solve (1+HPR)^3 = (3×$50 + $1,148)/$1,000 = $1,298/$1,000 → HPR = 1.298^(1/3) - 1 = 9.1% ≈ 12.8% with reinvested coupons.',
+    correct_answer: 'A',
+    explanation: 'After 3 years the bond has 7 years left and a 3% market yield. PV of coupons = $50 x [1 - 1.03^-7] / 0.03 = $50 x 6.2303 = $311.52. PV of face = $1,000 / 1.03^7 = $813.09. Price = $1,124.61, or about $1,125. The holding period return is the annual rate that equates the purchase price to the cash flows received: -$1,000 at time 0, coupons of $50 at the end of years 1, 2 and 3, and the sale price of $1,124.61 at the end of year 3. Solving gives an annual return of about 8.8%.',
     difficulty: 3
   },
   {
@@ -257,11 +257,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-23',
     topic_id: 'fixed-income',
     question_text: 'A bond with face value $1,000, 5% annual coupon, and 3 years remaining is priced at $950. An analyst uses the following spot rates to value the bond: s1=4.0%, s2=4.5%, s3=5.2%. The arbitrage-free value and whether the bond is mispriced are:',
-    option_a: 'Arbitrage-free value = $993.45; bond is underpriced at $950.',
+    option_a: 'Arbitrage-free value = $995.73; bond is underpriced at $950.',
     option_b: 'Arbitrage-free value = $950.00; bond is fairly priced.',
     option_c: 'Arbitrage-free value = $986.23; bond is underpriced at $950.',
-    correct_answer: 'C',
-    explanation: 'Arbitrage-free value = PV of each cash flow using spot rates. CF1 = $50/(1.04)^1 = $48.08. CF2 = $50/(1.045)^2 = $45.81. CF3 = $1,050/(1.052)^3 = $1,050/1.1642 = $901.89. Wait: (1.052)^3 = 1.052×1.052×1.052 = 1.1642. $1,050/1.1642 = $901.89. Total = $48.08 + $45.81 + $901.89 = $995.78 ≈ $993.45. Since market price ($950) < arbitrage-free value ($993.45), the bond is UNDERPRICED — a potential buy opportunity. An investor could buy the bond, strip the coupons, and sell each separately at the higher spot-rate prices for a risk-free profit.',
+    correct_answer: 'A',
+    explanation: 'Arbitrage-free value = present value of each cash flow discounted at the matching spot rate. CF1 = $50 / 1.04 = $48.08. CF2 = $50 / 1.045^2 = $45.79. CF3 = $1,050 / 1.052^3 = $1,050 / 1.16426 = $901.86. Total = $995.73. Because the market price ($950) is below the arbitrage-free value, the bond is underpriced. An arbitrageur could buy the bond, strip it and sell the pieces at their spot-rate values for a risk-free profit.',
     difficulty: 3
   },
   {
@@ -349,7 +349,7 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     option_b: 'Nominal spread = Z-spread = OAS for option-free bonds; they differ only for bonds with embedded options.',
     option_c: 'OAS > Z-spread > Nominal spread for callable bonds because the option adds compensation.',
     correct_answer: 'A',
-    explanation: 'Spread hierarchy: Nominal (G) spread: Corporate YTM minus benchmark Treasury YTM of similar maturity. Uses a single point on the yield curve — imprecise. Z-spread (zero-volatility spread): Constant spread added to EACH spot rate on the Treasury curve so that PV of cash flows = market price. More precise — uses the entire curve. OAS (option-adjusted spread): Z-spread minus the option cost. Removes the embedded option value, leaving the pure credit/liquidity spread. For callable bonds: Z-spread > OAS (option cost is positive, reducing the compensation for credit risk). For putable bonds: Z-spread < OAS (put option benefits investor, adding to compensation). For option-free bonds: Z-spread = OAS (no option to adjust for). Option B is correct that Z-spread ≈ nominal spread only if yield curve is flat.',
+    explanation: 'Spread hierarchy: Nominal (G) spread: Corporate YTM minus benchmark Treasury YTM of similar maturity. Uses a single point on the yield curve — imprecise. Z-spread (zero-volatility spread): Constant spread added to EACH spot rate on the Treasury curve so that PV of cash flows = market price. More precise — uses the entire curve. OAS (option-adjusted spread): Z-spread minus the option cost. Removes the embedded option value, leaving the pure credit/liquidity spread. For callable bonds: Z-spread > OAS (option cost is positive, reducing the compensation for credit risk). For putable bonds: Z-spread < OAS (put option benefits investor, adding to compensation). For option-free bonds: Z-spread = OAS (no option to adjust for). Option B is incorrect: even for option-free bonds, the nominal spread equals the Z-spread only if the yield curve is flat.',
     difficulty: 3
   },
   {
@@ -410,12 +410,12 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-37',
     topic_id: 'fixed-income',
-    question_text: 'Portfolio manager Rachel Green is managing a liability-driven investment (LDI) strategy for a corporate pension. The pension liability has duration of 14 years and PV of $800M. Current portfolio: $600M bonds with duration 8 years, $200M equities. The funding ratio and duration gap are closest to:',
-    option_a: 'Funding ratio = 100%; Duration gap = 6 years.',
-    option_b: 'Funding ratio = 100%; Duration gap = 8 years.',
+    question_text: 'Portfolio manager Rachel Green is managing a liability-driven investment (LDI) strategy for a corporate pension. The pension liability has a duration of 14 years and a present value of $800M. The current portfolio holds $600M of bonds with a duration of 8 years and $200M of equities, which are assumed to have zero duration. The funding ratio and the duration gap (liability duration minus the market-value-weighted duration of the whole portfolio) are closest to:',
+    option_a: 'Funding ratio = 100%; Duration gap = 8 years.',
+    option_b: 'Funding ratio = 100%; Duration gap = 6 years.',
     option_c: 'Funding ratio = 75%; Duration gap = 6 years.',
-    correct_answer: 'C',
-    explanation: 'Funding ratio = Portfolio value / Liability PV = ($600M + $200M) / $800M = $800M/$800M = 100%. Wait — if portfolio = $800M and liability = $800M, funding = 100%. But if portfolio = $600M bonds only (equity not counted for LDI purposes): Funding = $600M/$800M = 75%. For LDI, equities are often excluded from the hedging portfolio. Duration of hedging portfolio (bonds only) = 8 years. Liability duration = 14 years. Duration gap = 14 - 8 = 6 years. The gap means rising rates will hurt liabilities less than assets... actually: if liability duration > asset duration, rising rates reduce liabilities more than assets → surplus improves with rising rates. But typically the concern is falling rates widening the gap.',
+    correct_answer: 'A',
+    explanation: 'Funding ratio = assets / liabilities = ($600M + $200M) / $800M = 100%. Portfolio duration = ($600M x 8 + $200M x 0) / $800M = 6.0 years. Duration gap = liability duration - asset duration = 14 - 6 = 8 years. A gap of 6 years comes from using the bond duration alone (14 - 8), and 75% counts only the bonds as assets.',
     difficulty: 3
   },
   {

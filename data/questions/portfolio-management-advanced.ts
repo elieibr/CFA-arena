@@ -58,12 +58,12 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
   {
     id: 'pm-adv-5',
     topic_id: 'portfolio-management',
-    question_text: 'An endowment uses a spending policy of 5% of the 3-year trailing average portfolio value. Current portfolio value: $200M. 3-year average: $180M. Inflation is 3% and real return target is 4%. The spending amount and whether it is sustainable are closest to:',
-    option_a: 'Spending = $9M; Sustainable if portfolio earns ≥ 8% (5% spending + 3% inflation) in nominal terms.',
-    option_b: 'Spending = $10M; Not sustainable since 5% exceeds the real return target.',
-    option_c: 'Spending = $9M; Not sustainable since spending exceeds the real return target of 4%.',
+    question_text: 'An endowment uses a spending policy of 5% of the 3-year trailing average portfolio value. Current portfolio value: $200M. 3-year average: $180M. Inflation is 3% and the real return target is 4%. The spending amount and whether the policy preserves the portfolio\'s real value are closest to:',
+    option_a: 'Spending = $9M; not sustainable, because spending is 4.5% of the current portfolio, above the 4% real return target.',
+    option_b: 'Spending = $10M; not sustainable, because 5% exceeds the real return target.',
+    option_c: 'Spending = $9M; sustainable, because the 5% policy rate is covered by the 4% real return plus 3% inflation.',
     correct_answer: 'A',
-    explanation: 'Spending calculation: 5% × 3-year average ($180M) = $9M. Spending rate on current portfolio: $9M/$200M = 4.5%. Sustainability analysis: For the endowment to maintain real purchasing power: Nominal return needed = Real return + Inflation + Spending = 4% + 3% + ... Wait: Sustainability requires: Portfolio return ≥ Spending rate + Inflation rate. Required nominal return = 5% (spending on average) + 3% (inflation) = 8%. If the endowment can earn 8% nominally (4% real + 3% inflation + some cushion), spending is sustainable. The real return target of 4% is the return AFTER spending — so total return needed = 4% (real) + 3% (inflation) + 5% (spending) = 12% nominal. That is very high. More precisely: Endowment must earn 5% spending + inflation on the remaining portfolio to maintain real value.',
+    explanation: 'Spending = 5% x $180M = $9M, which is $9M / $200M = 4.5% of the current portfolio. To preserve real value, the real return must at least cover real spending: required real return = 4.5%, but the target is only 4%. In nominal terms the expected return is about 1.04 x 1.03 - 1 = 7.1%, versus roughly 4.5% + 3% = 7.5% needed. The policy therefore slowly erodes real value. $10M wrongly applies 5% to the current value, and the \'covered by real return plus inflation\' argument double counts inflation.',
     difficulty: 3
   },
   {

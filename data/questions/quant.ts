@@ -377,12 +377,12 @@ export const quantQuestions: Question[] = [
   {
     id: 'qm-034',
     topic_id: 'quantitative-methods',
-    question_text: 'Sarah Collins examines data where the mean return is 15%, the median is 14%, and the distribution has negative skewness. Which statement is most accurate about this distribution?',
-    option_a: 'The mode is greater than the median',
-    option_b: 'The mode is less than the mean',
-    option_c: 'Extreme negative values pull the mean below the median',
+    question_text: 'Sarah Collins examines data where the mean return is 12%, the median is 14%, and the distribution has negative skewness. Which statement is most accurate about this distribution?',
+    option_a: 'The mean is greater than the median',
+    option_b: 'The mode is greater than the median',
+    option_c: 'The distribution has a long right tail',
     correct_answer: 'B',
-    explanation: 'For negatively skewed distributions, mode > median > mean. The mean (15%) > median (14%) suggests the data might not be strongly negatively skewed, or there is measurement error. However, if negatively skewed, the mode would be highest, making statement B correct: mode > median (14%) > mean would mean mode > 15% > mean, which is contradictory. Actually given mean > median, the mode must be greater than median, making A correct. But typically in negative skew: mode > median > mean, so mean should be less than median.',
+    explanation: 'For a negatively skewed distribution, mean < median < mode. This matches the data: the mean (12%) is below the median (14%) because extreme negative values in the long left tail pull the mean down. The mode is therefore greater than the median. The statements that the mean exceeds the median or that the long tail is on the right describe a positively skewed distribution.',
     difficulty: 3
   },
   {

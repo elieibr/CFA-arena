@@ -146,12 +146,12 @@ export const fraAdvancedQuestions: Question[] = [
   {
     id: 'fra-adv-13',
     topic_id: 'financial-statement-analysis',
-    question_text: 'Bridgewater Corp issues $100M of 8% convertible bonds at par, convertible into 2M shares (current share price $42). Under IFRS (IAS 32), the equity component recognized at issuance is closest to:',
-    option_a: '$0 — convertible bonds are classified entirely as debt under IFRS.',
-    option_b: '$7.2M — the present value of the conversion option based on a market rate of 10% for equivalent non-convertible debt.',
-    option_c: '$16M — the intrinsic value of the conversion option (2M shares × ($42 - $34)).',
+    question_text: 'Bridgewater Corp issues $100M of 5-year, 8% annual-coupon convertible bonds at par, convertible into 2M shares (current share price $42). The market rate for equivalent non-convertible debt is 10%. Under IFRS (IAS 32), the equity component recognized at issuance is closest to:',
+    option_a: '$0 - convertible bonds are classified entirely as debt under IFRS.',
+    option_b: '$7.6M - proceeds minus the present value of the bond\'s cash flows at the 10% market rate for equivalent non-convertible debt.',
+    option_c: '$84M - the market value of the 2M conversion shares (2M x $42).',
     correct_answer: 'B',
-    explanation: 'Under IAS 32, convertible bonds are split instruments: Liability component = PV of cash flows discounted at market rate for equivalent non-convertible debt. Equity component = Total proceeds - Liability component. Liability PV at 10% (5-year bond): PV = 8M × [1-(1.10)^-5]/0.10 + 100M/(1.10)^5 = 8M × 3.791 + 62.09M = 30.33M + 62.09M = $92.42M. Wait — using 5-year: Equity = $100M - $92.42M = $7.58M ≈ $7.2M with slightly different assumptions. Under US GAAP, convertibles are typically classified entirely as debt (though ASU 2020-06 changed this for some instruments).',
+    explanation: 'Under IAS 32, a convertible bond is a split instrument. Liability component = PV of the cash flows at the 10% market rate for equivalent non-convertible debt = $8M x 3.7908 + $100M / 1.10^5 = $30.33M + $62.09M = $92.42M. Equity component = proceeds - liability component = $100M - $92.42M = $7.58M, about $7.6M. Under US GAAP, convertibles are typically classified entirely as debt (ASU 2020-06 removed most separation models).',
     difficulty: 3
   },
   {
