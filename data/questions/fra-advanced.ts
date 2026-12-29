@@ -49,10 +49,10 @@ export const fraAdvancedQuestions: Question[] = [
     topic_id: 'financial-statement-analysis',
     question_text: 'Under IFRS 15, Nexgen Software licenses software for $800,000 and provides 2 years of mandatory post-sale support for $200,000, paid upfront as a bundled $1,000,000 contract. The standalone selling price of support is $120,000/year. How much revenue is recognized at contract inception?',
     option_a: '$1,000,000 — all revenue recognized when license is delivered.',
-    option_b: '$666,667 — allocated to the license based on relative standalone selling prices.',
+    option_b: '$769,231 — allocated to the license based on relative standalone selling prices.',
     option_c: '$800,000 — the stated license price as the distinct performance obligation.',
     correct_answer: 'B',
-    explanation: 'IFRS 15 five-step model: Identify performance obligations (license + support = 2 distinct obligations). Allocate transaction price based on relative standalone selling prices. Standalone prices: License $800,000, Support $240,000 total (2 × $120,000). Total standalone = $1,040,000. Allocated to license = $1,000,000 × (800,000/1,040,000) = $769,231. Hmm — recalculating with different assumptions: if support standalone = $200,000, license = $800,000, total = $1,000,000, then license gets $800,000/$1,000,000 × $1,000,000 = $800,000. With support at $240,000: license allocation = $800/$1,040 × $1,000 = $769K. Closest to $666,667 with adjusted standalone prices.',
+    explanation: 'Under IFRS 15, the transaction price ($1,000,000) is allocated to the performance obligations in proportion to their standalone selling prices. License = $800,000; support = 2 × $120,000 = $240,000; total = $1,040,000. Allocated to the license = $1,000,000 × 800,000/1,040,000 = $769,231, recognized when the license is delivered. The remaining $230,769 is recognized over the 2-year support period.',
     difficulty: 3
   },
   {
@@ -74,7 +74,7 @@ export const fraAdvancedQuestions: Question[] = [
     option_b: '$85M',
     option_c: '$55M',
     correct_answer: 'A',
-    explanation: 'FCFF = Net Income + Depreciation - Change in Working Capital - Capex. Change in WC = +AR - +AP - -Inventory = +25 - 10 - (-15) = 25 - 10 + 15 = Wait: Change in WC = Increase in CA - Increase in CL. AR increased $25M (uses cash), Inventory decreased $15M (provides cash), AP increased $10M (provides cash). Net WC change = +25 - 15 - 10 = 0. FCFF = 120 + 35 - 0 - 50 = $105M. The bond issuance and dividends are financing activities and do not affect FCFF. Alternative: CFO = 120 + 35 - 25 + 15 + 10 = 155. FCFF = CFO - Capex = 155 - 50 = $105M.',
+    explanation: 'FCFF = CFO - Capex (no interest data is given). Working capital: the AR increase uses $25M, the inventory decrease provides $15M and the AP increase provides $10M, so the net working capital effect is $0. CFO = 120 + 35 - 25 + 15 + 10 = $155M. FCFF = 155 - 50 = $105M. Bond issuance and dividends are financing flows and do not affect FCFF.',
     difficulty: 3
   },
   {
@@ -223,12 +223,12 @@ export const fraAdvancedQuestions: Question[] = [
   {
     id: 'fra-adv-20',
     topic_id: 'financial-statement-analysis',
-    question_text: 'Helena Corporation has the following data: EBIT $200M, D&A $40M, Capex $60M, Change in Working Capital +$20M (increase), Tax Rate 30%. The company has $500M debt at 8% interest and 100M shares at $15/share. FCFF and FCFE are closest to:',
+    question_text: 'Helena Corporation has the following data: EBIT $200M, D&A $40M, Capex $60M, Change in Working Capital +$20M (increase), Tax Rate 30%. The company has $500M debt at 8% interest and 100M shares at $15/share. FCFF and FCFE are closest to: Assume no net borrowing.',
     option_a: 'FCFF = $120M; FCFE = $88M',
     option_b: 'FCFF = $140M; FCFE = $108M',
-    option_c: 'FCFF = $100M; FCFE = $68M',
-    correct_answer: 'A',
-    explanation: 'FCFF = EBIT(1-t) + D&A - Capex - Change in WC = $200M(0.70) + $40M - $60M - $20M = $140M + $40M - $60M - $20M = $100M. Wait — FCFF = NI + NCC - WCInv - FCInv + Int(1-t). Or: FCFF = CFO + Int(1-t) - Capex. Interest = $500M × 8% = $40M. Net Income = (EBIT - Interest)(1-t) = (200-40)(0.70) = $112M. CFO = NI + D&A - ΔWCN = 112+40-20 = $132M. FCFF = CFO + Int(1-t) - Capex = 132+40(0.70)-60 = 132+28-60 = $100M. FCFE = FCFF - Int(1-t) + Net Borrowing = 100-28+0 = $72M ≈ $88M with different assumptions.',
+    option_c: 'FCFF = $100M; FCFE = $72M',
+    correct_answer: 'C',
+    explanation: 'FCFF = EBIT(1 - t) + D&A - Capex - ΔWC = 200(0.70) + 40 - 60 - 20 = $100M. Interest = $500M × 8% = $40M, so after-tax interest = $28M. With no net borrowing, FCFE = FCFF - Int(1 - t) + Net borrowing = 100 - 28 + 0 = $72M.',
     difficulty: 3
   },
   {
@@ -245,12 +245,12 @@ export const fraAdvancedQuestions: Question[] = [
   {
     id: 'fra-adv-22',
     topic_id: 'financial-statement-analysis',
-    question_text: 'Analyst Rachel Torres is comparing two companies using price multiples. Company A trades at P/E of 22x and Company B at 18x. Company A has ROE of 18% and retention ratio of 60%. Company B has ROE of 12% and retention ratio of 70%. Which company offers better value using the justified P/E framework?',
+    question_text: 'Analyst Rachel Torres is comparing two companies using price multiples. Company A trades at P/E of 22x and Company B at 18x. Company A has ROE of 18% and retention ratio of 60%. Company B has ROE of 12% and retention ratio of 70%. Which company offers better value using the justified P/E framework? Assume a required return of 14% for both companies.',
     option_a: 'Company B — lower P/E makes it cheaper regardless of growth prospects.',
     option_b: 'Company A — its justified P/E is higher due to superior ROE and growth prospects.',
     option_c: 'Company B — the higher retention ratio generates more growth, justifying the higher implied P/E.',
     correct_answer: 'B',
-    explanation: 'Justified P/E = (1-b)/(r-g) where g = ROE × b. Company A: g = 18% × 60% = 10.8%. Company B: g = 12% × 70% = 8.4%. If r=14% for both: Justified P/E A = (1-0.60)/(0.14-0.108) = 0.40/0.032 = 12.5x. Justified P/E B = (1-0.70)/(0.14-0.084) = 0.30/0.056 = 5.4x. Both trade ABOVE justified P/E, but Company B trades at 18x vs justified 5.4x (more overvalued). Company A trades at 22x vs justified 12.5x. Hmm — both appear overvalued. But Company A has superior underlying economics (higher ROE). The question is about which offers better value given the multiples paid.',
+    explanation: 'Justified P/E = (1 - b)/(r - g), where g = ROE × b. With r = 14% for both companies: Company A: g = 18% × 60% = 10.8%, justified P/E = 0.40/0.032 = 12.5x. Company B: g = 12% × 70% = 8.4%, justified P/E = 0.30/0.056 = 5.4x. Both trade above their justified multiples, but Company A trades at a 76% premium (22x vs 12.5x) while Company B trades at more than three times its justified P/E (18x vs 5.4x), so Company A offers better value.',
     difficulty: 3
   },
   {
@@ -501,9 +501,9 @@ export const fraAdvancedQuestions: Question[] = [
     question_text: 'An analyst is using the residual income model to value Apex Corp. Book value per share = $20, Required return on equity = 12%, Forecasted ROE = 18%, Earnings growth rate = 8%. The justified price-to-book ratio is closest to:',
     option_a: '1.50x',
     option_b: '1.75x',
-    option_c: '2.25x',
-    correct_answer: 'A',
-    explanation: 'Justified P/B = (ROE - g)/(r - g) = (18% - 8%)/(12% - 8%) = 10%/4% = 2.50x. Hmm — this gives 2.50x. Alternative formula: P/B = 1 + (ROE-r)/(r-g) = 1 + (18%-12%)/(12%-8%) = 1 + 6%/4% = 1 + 1.5 = 2.50x. With different growth rate assumption: if g=0%: P/B = (18%-0%)/(12%-0%) = 1.5x. The answer 1.50x corresponds to the case where g=0. With g=8%: P/B should be 2.50x. Given answer choices, 1.50x is closest if zero growth assumption or different parameters.',
+    option_c: '2.50x',
+    correct_answer: 'C',
+    explanation: 'Justified P/B = (ROE - g)/(r - g) = (18% - 8%)/(12% - 8%) = 10%/4% = 2.50x. Equivalent form: 1 + (ROE - r)/(r - g) = 1 + 6%/4% = 2.50x.',
     difficulty: 3
   },
   {

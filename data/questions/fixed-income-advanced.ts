@@ -290,11 +290,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-26',
     topic_id: 'fixed-income',
     question_text: 'A bond investor purchases a floating rate note (FRN) with the following terms: Face value $1,000,000, coupon = LIBOR + 120bps, reset quarterly, current LIBOR = 4.5%. The investor is concerned about LIBOR falling. To hedge this risk, the investor enters an interest rate swap as the fixed-rate receiver. The swap has a fixed rate of 5.2% and floating leg of LIBOR. Net annual income after the hedge is closest to:',
-    option_a: '$6,200',
-    option_b: '$5,700',
-    option_c: '$7,400',
+    option_a: '$64,000',
+    option_b: '$57,000',
+    option_c: '$52,000',
     correct_answer: 'A',
-    explanation: 'FRN income = (LIBOR + 120bps) × $1M = (4.5% + 1.2%) × $1M = 5.7% × $1M = $57,000/year. Swap: Receive fixed 5.2%, Pay floating LIBOR. Swap net = +5.2% - LIBOR. Combined: FRN + Swap = (LIBOR + 1.2%) + (5.2% - LIBOR) = 1.2% + 5.2% = 6.4% × $1M = $64,000. Wait — this gives $64,000. If notional is $1M: net income = $64,000 ÷ 1M... Actually net = 6.4% × $1M = $64,000 annual. This converts the floating FRN into a fixed-rate asset of 6.4%. But option A shows $6,200 — this may be quarterly income: $64,000/4 = $16,000/quarter ≠ $6,200. With different assumptions, annual net ≈ $6,200 on a smaller notional.',
+    explanation: 'FRN income = (LIBOR + 1.2%) × $1M. The swap receives fixed 5.2% and pays LIBOR, so the combined position earns (LIBOR + 1.2%) + (5.2% - LIBOR) = 6.4% × $1M = $64,000 per year, a fixed return whatever LIBOR does. $57,000 is the unhedged income at today\'s LIBOR (5.7%), and $52,000 is the swap fixed leg alone.',
     difficulty: 3
   },
   {
@@ -315,8 +315,8 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     option_a: 'Country A — lower spread but proportionally lower default risk creates better Sharpe-like ratio.',
     option_b: 'Country B — higher spread more than compensates for higher credit risk.',
     option_c: 'Insufficient information — country risk cannot be compared using bond yields alone.',
-    correct_answer: 'B',
-    explanation: 'Spread over Treasuries: Country A = 7.5% - 4.0% = 350bps. Country B = 9.2% - 4.0% = 520bps. CDS spread (credit risk proxy): Country A = 280bps. Country B = 520bps. Spread per unit of CDS risk: Country A = 350/280 = 1.25. Country B = 520/520 = 1.00. Actually Country A offers MORE spread per unit of CDS risk (1.25x vs 1.00x). However, bond spread vs CDS basis: Country A basis = 350-280 = 70bps excess. Country B basis = 520-520 = 0bps excess. Country A appears to offer better risk-adjusted compensation (more spread above CDS cost). The analysis depends on the metric used — Country A wins on spread/CDS ratio but both offer positive carry over CDS protection cost.',
+    correct_answer: 'A',
+    explanation: 'Spread over Treasuries: Country A = 7.5% - 4.0% = 350bps; Country B = 9.2% - 4.0% = 520bps. Spread per unit of CDS risk: Country A = 350/280 = 1.25; Country B = 520/520 = 1.00. Country A offers more spread per unit of credit risk, so it provides better risk-adjusted compensation.',
     difficulty: 3
   },
   {
@@ -444,11 +444,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-40',
     topic_id: 'fixed-income',
     question_text: 'The following annual coupon bond is being analyzed using an interest rate tree. The tree shows possible 1-year rates: Year 1: 5.0% (certain). Year 2: Up = 7.5%, Down = 4.5% (equal probability). Face value $1,000, coupon rate 6%, maturity 2 years. The bond value today using the tree is closest to:',
-    option_a: '$1,009.52',
+    option_a: '$1,009.71',
     option_b: '$1,018.37',
     option_c: '$1,001.23',
     correct_answer: 'A',
-    explanation: 'Binomial tree valuation (backward induction): Year 2 values (at maturity): Both up and down = $1,000 + $60 = $1,060. Year 1 values: Up node (7.5%): PV = ($1,060 + $60)/(1.075) = $1,120/1.075 = $1,041.86. Wait — at Year 1, the bond has 1 year remaining. Value at up node = ($1,060)/(1.075) = $986.05. Down node = ($1,060)/(1.045) = $1,014.35. Expected value at Year 1 = 0.5 × $986.05 + 0.5 × $1,014.35 = $1,000.20. Add Year 1 coupon: $1,000.20 + $60 = $1,060.20. Discount to Year 0: $1,060.20/1.05 = $1,009.71 ≈ $1,009.52.',
+    explanation: 'Backward induction. The Year 2 cash flow at both nodes is $1,060. Value at Year 1: up node (7.5%) = $1,060/1.075 = $986.05; down node (4.5%) = $1,060/1.045 = $1,014.35. Expected value = 0.5 × $986.05 + 0.5 × $1,014.35 = $1,000.20. Add the Year 1 coupon: $1,060.20. Discount one year at 5.0%: $1,060.20/1.05 = $1,009.71.',
     difficulty: 3
   },
   {

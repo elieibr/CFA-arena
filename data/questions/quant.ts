@@ -513,8 +513,8 @@ export const quantQuestions: Question[] = [
     option_a: '[76.4, 94.6]',
     option_b: '[79.2, 91.8]',
     option_c: '[80.4, 90.6]',
-    correct_answer: 'B',
-    explanation: 'CI = mean ± (t-value × SE) = 85.5 ± (2.845 × 3.2) = 85.5 ± 9.1 = [76.4, 94.8]. Actually, 85.5 ± 9.104 = [76.396, 94.604]. Let me recalculate: 2.845 × 3.2 = 9.104, so 85.5 ± 9.1 gives approximately [76.4, 94.6]. However, checking answer B: half-width = (91.8-79.2)/2 = 6.3, so 85.5 ± 6.3 = [79.2, 91.8] implies t×SE = 6.3, so t = 6.3/3.2 = 1.97, not 2.845.',
+    correct_answer: 'A',
+    explanation: 'CI = mean ± t × SE = 85.5 ± 2.845 × 3.2 = 85.5 ± 9.10 = [76.4, 94.6].',
     difficulty: 3
   },
   {
@@ -543,11 +543,11 @@ export const quantQuestions: Question[] = [
     id: 'qm-049',
     topic_id: 'quantitative-methods',
     question_text: 'Richard Palmer wants to test whether two population means are equal. He collects independent samples: Sample 1 (n=40, mean=95, s=12) and Sample 2 (n=35, mean=88, s=15). Assuming equal variances, the pooled standard deviation is approximately:',
-    option_a: '13.4',
+    option_a: '12.6',
     option_b: '13.5',
     option_c: '14.2',
-    correct_answer: 'A',
-    explanation: 'Pooled variance = [(n₁-1)s₁² + (n₂-1)s₂²]/(n₁+n₂-2) = [(39×144) + (34×225)]/(73) = [5,616 + 7,650]/73 = 13,266/73 = 181.73. Pooled SD = √181.73 = 13.48 ≈ 13.5. Actually this gives 13.5, so answer B appears correct.',
+    correct_answer: 'B',
+    explanation: 'Pooled variance = [(n1 - 1)s1² + (n2 - 1)s2²]/(n1 + n2 - 2) = [(39 × 144) + (34 × 225)]/73 = (5,616 + 7,650)/73 = 181.73. Pooled SD = √181.73 = 13.48, approximately 13.5.',
     difficulty: 3
   },
   {

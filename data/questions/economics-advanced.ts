@@ -355,12 +355,12 @@ export const economicsAdvancedQuestions: Question[] = [
   {
     id: 'eco-adv-32',
     topic_id: 'economics',
-    question_text: 'Country Albion has GDP = C + I + G + NX = $2,000B. Consumption is $1,200B, Investment is $350B, Government spending is $400B. Albion runs a current account deficit. What additional information is needed to determine whether fiscal or private sector behavior drives the current account deficit?',
+    question_text: 'Country Albion has GDP = C + I + G + NX = $2,000B. Consumption is $1,200B, Investment is $450B, Government spending is $400B. Albion runs a current account deficit. What additional information is needed to determine whether fiscal or private sector behavior drives the current account deficit?',
     option_a: 'The breakdown between private saving and government saving (fiscal balance).',
     option_b: 'The nominal exchange rate and inflation differential with trading partners.',
     option_c: 'The composition of imports between consumer goods and capital goods.',
     correct_answer: 'A',
-    explanation: 'From GDP: NX = GDP - C - I - G = 2000-1200-350-400 = $50B surplus. Wait — actually this gives a surplus. If there is a deficit, NX must be negative, implying GDP understated or components higher. The question asks what drives it: CA deficit = Investment - National Saving = I - (S_private + S_government). To decompose into private vs government drivers, we need the fiscal balance (government saving = T-G) and private saving rate. Without knowing the fiscal balance, we cannot determine if the deficit stems from government borrowing or private sector behavior.',
+    explanation: 'From GDP: NX = 2,000 - 1,200 - 450 - 400 = -$50B, a deficit. CA deficit = Investment - National Saving = I - (S_private + S_government). To decompose into private vs government drivers, we need the fiscal balance (government saving = T-G) and private saving rate. Without knowing the fiscal balance, we cannot determine if the deficit stems from government borrowing or private sector behavior.',
     difficulty: 3
   },
   {

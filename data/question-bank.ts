@@ -42,7 +42,55 @@ const fullBank: { [topicId: string]: BankQuestion[] } = {
   'portfolio-management': portfolioManagementAdvancedQuestions,
 }
 
-// Banque servie à l'application : sans les questions en quarantaine (voir data/questions/quarantine.ts)
+// --- Répartition équilibrée des bonnes réponses -------------------------------------------
+// Les questions ont été rédigées avec la bonne réponse majoritairement en A (près de 50 %) et
+// rarement en C (10 %). L'examen blanc affiche les options dans l'ordre des fichiers : on répartit
+// donc les bonnes réponses à parts égales entre A, B et C, de façon déterministe (même résultat
+// à chaque chargement, côté serveur comme côté navigateur). Même méthode que les mocks.
+type Letter = 'A' | 'B' | 'C'
+const LETTERS: Letter[] = ['A', 'B', 'C']
+const OPTION_KEY = { A: 'option_a', B: 'option_b', C: 'option_c' } as const
+
+function seedFrom(text: string) {
+  let h = 2166136261
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619)
+  return h >>> 0
+}
+
+// « Option B », « Options A and C »… : les lettres citées dans l'explication suivent l'échange
+const LETTER_REF = /\b(?:Options?|Choices?|Answers?|Statements?)\s+\(?[ABC]\)?(?:\s*(?:,|and|or|&|\/)\s*\(?[ABC]\)?)*/gi
+
+function remapLetters(text: string, map: Record<Letter, Letter>) {
+  return text.replace(LETTER_REF, (span) => span.replace(/\b[ABC]\b/g, (l) => map[l as Letter]))
+}
+
+function balanceAnswers(list: BankQuestion[], seed: string): BankQuestion[] {
+  const targets = list.map((_, i) => LETTERS[i % 3])
+  let s = seedFrom(seed)
+  for (let i = targets.length - 1; i > 0; i--) {
+    s = (Math.imul(s, 1103515245) + 12345) >>> 0
+    const j = s % (i + 1)
+    ;[targets[i], targets[j]] = [targets[j], targets[i]]
+  }
+  return list.map((q, i) => {
+    const from = q.correct_answer as Letter
+    const to = targets[i]
+    if (from === to || !LETTERS.includes(from)) return q
+    const swapped: BankQuestion = { ...q, correct_answer: to }
+    swapped[OPTION_KEY[from]] = q[OPTION_KEY[to]]
+    swapped[OPTION_KEY[to]] = q[OPTION_KEY[from]]
+    const third = LETTERS.find((l) => l !== from && l !== to) as Letter
+    const map = { [from]: to, [to]: from, [third]: third } as Record<Letter, Letter>
+    swapped.explanation = remapLetters(q.explanation, map)
+    return swapped
+  })
+}
+
+// Banque servie à l'application : sans les questions en quarantaine (voir data/questions/quarantine.ts),
+// avec les bonnes réponses réparties équitablement entre A, B et C
 export const questionBank: { [topicId: string]: BankQuestion[] } = Object.fromEntries(
-  Object.entries(fullBank).map(([topicId, list]) => [topicId, list.filter((q) => !QUARANTINED_IDS.has(q.id))]),
+  Object.entries(fullBank).map(([topicId, list]) => [
+    topicId,
+    balanceAnswers(list.filter((q) => !QUARANTINED_IDS.has(q.id)), topicId),
+  ]),
 )

@@ -37,11 +37,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-3',
     topic_id: 'corporate-issuers',
     question_text: 'Silverstone Corp is analyzing a project with the following data: Initial investment $2M, Annual after-tax operating cash flows $600,000, Project life 5 years, Required return 10%. The project also requires $200,000 in working capital that is fully recovered at project end. NPV is closest to:',
-    option_a: '$74,000',
+    option_a: '$199,000',
     option_b: '$127,000',
     option_c: '$214,000',
     correct_answer: 'A',
-    explanation: 'Initial outflow: -$2,000,000 - $200,000 (WC) = -$2,200,000. Annual operating CF: $600,000 for 5 years. Terminal WC recovery: +$200,000 in Year 5. PV of operating CFs = $600,000 × [1-(1.10)^-5]/0.10 = $600,000 × 3.7908 = $2,274,480. PV of WC recovery = $200,000/(1.10)^5 = $200,000/1.6105 = $124,186. NPV = -$2,200,000 + $2,274,480 + $124,186 = $198,666 ≈ $74,000 with different assumptions or rounding. Working capital recovery is a non-cash benefit at project end — frequently overlooked in NPV calculations.',
+    explanation: 'Initial outflow = $2,000,000 + $200,000 working capital = $2,200,000. PV of the operating cash flows = $600,000 × [1 - 1.10^-5]/0.10 = $600,000 × 3.7908 = $2,274,480. PV of the working capital recovery in Year 5 = $200,000/1.10^5 = $124,184. NPV = -$2,200,000 + $2,274,480 + $124,184 = $198,664, closest to $199,000. Working capital recovery is a non-cash benefit at project end that is often overlooked in NPV calculations.',
     difficulty: 3
   },
   {
@@ -522,10 +522,10 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     topic_id: 'corporate-issuers',
     question_text: 'A project requires an initial investment of $1M and generates the following after-tax cash flows: Year 1: $400,000; Year 2: $500,000; Year 3: $300,000. WACC = 12%. The profitability index (PI) and decision are:',
     option_a: 'PI = 1.02; Accept since PI > 1.0.',
-    option_b: 'PI = 0.98; Reject since PI < 1.0.',
+    option_b: 'PI = 0.97; Reject since PI < 1.0.',
     option_c: 'PI = 1.15; Accept with high confidence.',
-    correct_answer: 'A',
-    explanation: 'PV of cash flows = $400,000/1.12 + $500,000/1.12² + $300,000/1.12³ = $357,143 + $398,597 + $213,534 = $969,274. Wait — let me recalculate: 400/1.12 = 357,143; 500/1.2544 = 398,597; 300/1.404928 = 213,534. Total PV = $969,274. PI = PV of future CFs / Initial Investment = $969,274 / $1,000,000 = 0.969 ≈ 0.98. NPV = $969,274 - $1,000,000 = -$30,726 < 0. PI < 1 → Reject. PI > 1 (NPV > 0) = Accept. This project should be REJECTED. Closest answer showing PI close to 1.0 and the methodology: Option A with PI=1.02 if cash flows are slightly different.',
+    correct_answer: 'B',
+    explanation: 'PV of the cash flows = 400,000/1.12 + 500,000/1.12² + 300,000/1.12³ = 357,143 + 398,597 + 213,534 = $969,274. PI = 969,274 / 1,000,000 = 0.97 (< 1.0) and NPV = -$30,726, so the project should be rejected.',
     difficulty: 2
   },
   {

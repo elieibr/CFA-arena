@@ -118,7 +118,7 @@ export const derivativesAdvancedQuestions: Question[] = [
     option_b: 'Effective price = $75/barrel; the hedge failed due to basis risk.',
     option_c: 'Effective price = $82/barrel; basis risk was $2/barrel at initiation.',
     correct_answer: 'A',
-    explanation: 'Hedge result: Spot sale: 100,000 × $75 = $7,500,000. Futures P&L: Sold at $82, closed at $75 → gain = ($82-$75) × 100,000 = $700,000. Total revenue = $7,500,000 + $700,000 = $8,200,000. Effective price = $8,200,000/100,000 = $82/barrel. This equals the original futures price because basis (spot - futures) converged to zero at expiration: Initial basis = $80-$82 = -$2 (backwardation... wait, spot < futures = contango). At expiration: basis = $75-$75 = $0. Basis risk = ending basis - initial basis = $0-(-$2) = +$2 favorable change. The producer locked in $82 regardless of spot price movement — the hedge worked perfectly because futures = spot at expiration (convergence).',
+    explanation: 'Spot sale: 100,000 × $75 = $7,500,000. Futures P&L: sold at $82 and bought back at $75, so ($82 - $75) × 100,000 = $700,000. Total proceeds = $8,200,000, so the effective price is $82/barrel. This equals the initial futures price because the basis (spot - futures) converged to zero at expiration: the initial basis was $80 - $82 = -$2 (spot below futures, contango) and the final basis is $75 - $75 = $0. With a final basis of zero, the producer locked in the $82 futures price whatever the spot move.',
     difficulty: 3
   },
   {
@@ -245,12 +245,12 @@ export const derivativesAdvancedQuestions: Question[] = [
   {
     id: 'der-adv-22',
     topic_id: 'derivatives',
-    question_text: 'An investor creates a "butterfly spread" using calls: Buy 1 call K=$45 at $8, Sell 2 calls K=$50 at $5 each, Buy 1 call K=$55 at $2. The maximum profit, maximum loss, and breakeven prices are closest to:',
+    question_text: 'An investor creates a "butterfly spread" using calls: Buy 1 call K=$45 at $8, Sell 2 calls K=$50 at $4.50 each, Buy 1 call K=$55 at $2. The maximum profit, maximum loss, and breakeven prices are closest to:',
     option_a: 'Max profit = $5; Max loss = $0; Breakevens: $45 and $55.',
     option_b: 'Max profit = $4; Max loss = $1; Breakevens: $46 and $54.',
     option_c: 'Max profit = $5; Max loss = $0; Breakeven = $50.',
     correct_answer: 'B',
-    explanation: 'Net premium: Buy $45 call ($8) + Buy $55 call ($2) - Sell 2×$50 calls (2×$5=$10) = $8+$2-$10 = $0. Wait — net premium = $0 in this case. If net premium = $0: Max profit = spread/2 = ($55-$45)/2 = $5 at center strike ($50). Max loss = net premium paid = $0. Breakevens = $45 and $55. But with net premium = $1: $8+$2-$10 = $0. Net debit = $0. So max loss = $0 and max profit = $5. With $1 net debit: max loss = $1, max profit = $4, breakevens $46 and $54 (Option B). The butterfly profits most when stock = middle strike ($50) at expiration, with limited risk.',
+    explanation: 'Net premium = buy the $45 call ($8) + buy the $55 call ($2) - sell 2 × $50 calls (2 × $4.50 = $9) = $1 net debit. Maximum profit occurs at the middle strike ($50): ($50 - $45) - $1 = $4. Maximum loss is the net debit, $1, reached below $45 or above $55. Breakevens: $45 + $1 = $46 and $55 - $1 = $54.',
     difficulty: 3
   },
   {
@@ -337,8 +337,8 @@ export const derivativesAdvancedQuestions: Question[] = [
     option_a: '+$700,000',
     option_b: '+$800,000',
     option_c: '+$600,000',
-    correct_answer: 'A',
-    explanation: 'Q1 cash flows (quarterly): Receive Nikkei total return: 4% × $20M = $800,000. Pay LIBOR + 50bps (quarterly): (3.5% + 0.5%) × $20M × (90/360) = 4% × $20M × 0.25 = $200,000. Net receipt = $800,000 - $200,000 = +$600,000. Wait — if Nikkei 4% is quarterly: receive $800,000. Pay (4%/4) × $20M = $200,000. Net = $600,000. If Nikkei 4% is annual: quarterly receive 1% × $20M = $200,000. Pay $200,000. Net = $0. For quarterly Nikkei return of 4%: Net = $800,000 - $200,000 = $600,000 ≈ $700,000 with slightly different day count convention.',
+    correct_answer: 'C',
+    explanation: 'Receive the Nikkei total return: 4% × $20M = $800,000. Pay LIBOR + 50bps for one quarter: (3.5% + 0.5%) × $20M × 90/360 = $200,000. Net cash flow = $800,000 - $200,000 = +$600,000.',
     difficulty: 3
   },
   {

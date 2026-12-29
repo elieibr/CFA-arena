@@ -226,9 +226,9 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
     question_text: 'An analyst calculates the following for three portfolios: Portfolio A: Return 10%, SD 12%, Beta 0.8. Portfolio B: Return 14%, SD 18%, Beta 1.3. Portfolio C: Return 12%, SD 15%, Beta 1.0. Risk-free rate = 3%, Market return = 11%. Which portfolio has the best Sharpe ratio and which has the best Treynor ratio?',
     option_a: 'Best Sharpe: Portfolio A (0.583); Best Treynor: Portfolio A (0.0875).',
     option_b: 'Best Sharpe: Portfolio C (0.600); Best Treynor: Portfolio A (0.0875).',
-    option_c: 'Best Sharpe: Portfolio B (0.611); Best Treynor: Portfolio B (0.0846).',
-    correct_answer: 'B',
-    explanation: 'Sharpe ratios: A = (10%-3%)/12% = 7/12 = 0.583. B = (14%-3%)/18% = 11/18 = 0.611. C = (12%-3%)/15% = 9/15 = 0.600. Best Sharpe = Portfolio B (0.611). Wait — B has Sharpe 0.611 > C (0.600) > A (0.583). So best Sharpe = B. Treynor ratios: A = (10%-3%)/0.8 = 7/0.8 = 8.75% = 0.0875. B = (14%-3%)/1.3 = 11/1.3 = 8.46% = 0.0846. C = (12%-3%)/1.0 = 9/1.0 = 9.0% = 0.090. Best Treynor = Portfolio C (0.090). Hmm — C has best Treynor, not A. Rechecking: Option B states Best Sharpe = C (0.600) and Best Treynor = A (0.0875). But B has higher Sharpe (0.611 > 0.600). The correct answer should show B best Sharpe and C best Treynor. Given the answer choices, B is closest to correct with best Treynor = A.',
+    option_c: 'Best Sharpe: Portfolio B (0.611); Best Treynor: Portfolio C (0.0900)',
+    correct_answer: 'C',
+    explanation: 'Sharpe ratios: A = (10% - 3%)/12% = 0.583; B = (14% - 3%)/18% = 0.611; C = (12% - 3%)/15% = 0.600. Best Sharpe = Portfolio B. Treynor ratios: A = (10% - 3%)/0.8 = 0.0875; B = (14% - 3%)/1.3 = 0.0846; C = (12% - 3%)/1.0 = 0.0900. Best Treynor = Portfolio C.',
     difficulty: 2
   },
   {

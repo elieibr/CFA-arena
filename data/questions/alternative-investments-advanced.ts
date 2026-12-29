@@ -96,7 +96,7 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     option_b: 'Property value = $53.8M; Equity value = $33.8M',
     option_c: 'Property value = $63.6M; Equity value = $33.6M',
     correct_answer: 'A',
-    explanation: 'Property value = NOI / Cap rate = $3.5M / 0.055 = $63.64M ≈ $63.6M. Equity value = Property value - Debt = $63.6M - $20M = $43.6M. The debt service: $20M × 6.5% = $1.3M interest (IO = no principal). Cash flow to equity (before tax) = NOI - Interest = $3.5M - $1.3M = $2.2M. Cash-on-cash yield on equity = $2.2M/$43.6M = 5.05%. The cap rate (5.5%) is the unlevered yield on the property. Leverage amplifies equity returns when the property yield (5.5%) > cost of debt (6.5%)... actually here cost of debt > cap rate, suggesting negative leverage (debt reduces equity returns). With positive leverage, debt rate < cap rate.',
+    explanation: 'Property value = NOI / Cap rate = $3.5M / 0.055 = $63.64M ≈ $63.6M. Equity value = Property value - Debt = $63.6M - $20M = $43.6M. The debt service: $20M × 6.5% = $1.3M interest (IO = no principal). Cash flow to equity (before tax) = NOI - Interest = $3.5M - $1.3M = $2.2M. Cash-on-cash yield on equity = $2.2M/$43.6M = 5.05%. The cap rate (5.5%) is the unlevered yield on the property. Here the cost of debt (6.5%) exceeds the cap rate (5.5%), so leverage is negative: debt reduces the return to equity. Positive leverage requires a debt rate below the cap rate.',
     difficulty: 2
   },
   {
