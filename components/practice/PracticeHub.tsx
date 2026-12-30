@@ -35,7 +35,7 @@ export default function PracticeHub({ topics }: { topics: TopicSummary[] }) {
               Toutes les matières
             </div>
             <div className="text-[18px] font-[500]">Examens blancs complets</div>
-            <div className="text-[13px] text-[var(--fg-3)] mt-1">2 examens de 180 questions · 4 h 30 · pondération de l&apos;examen réel (1 fixe, 1 aléatoire)</div>
+            <div className="text-[13px] text-[var(--fg-3)] mt-1">3 examens de 180 questions · 4 h 30 · pondération de l&apos;examen réel (2 fixes, 1 aléatoire)</div>
           </div>
           <span className="text-[14px] text-[var(--acc)] font-[500]">Choisir →</span>
         </Link>

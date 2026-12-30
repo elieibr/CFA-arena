@@ -248,7 +248,7 @@ export default function ExamPage() {
               Examen Blanc CFA Level 1
             </h1>
 
-            {/* Choix de l'examen : deux examens côte à côte */}
+            {/* Choix de l'examen : trois examens côte à côte */}
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -280,6 +280,30 @@ export default function ExamPage() {
                 <span style={{ marginTop: 'auto', fontSize: '14px', fontWeight: 500, color: 'var(--acc)' }}>Commencer →</span>
               </Link>
 
+              <Link
+                href="/exam/blanc-2"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                  background: 'var(--bg-1)',
+                  border: '1px solid var(--line)',
+                  borderRadius: 'var(--radius)',
+                  padding: '24px',
+                  color: 'inherit',
+                  textDecoration: 'none'
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--fg-3)' }}>
+                  Questions fixes
+                </span>
+                <span style={{ fontSize: '20px', fontWeight: 500 }}>Examen blanc 2</span>
+                <span style={{ fontSize: '14px', color: 'var(--fg-2)', lineHeight: 1.5 }}>
+                  180 nouvelles questions fixes, plus piégeuses, couvrant les dix matières avec tableaux, formules et explications détaillées à la correction.
+                </span>
+                <span style={{ marginTop: 'auto', fontSize: '14px', fontWeight: 500, color: 'var(--acc)' }}>Commencer →</span>
+              </Link>
+
               <button
                 type="button"
                 onClick={handleStartExam}
@@ -301,7 +325,7 @@ export default function ExamPage() {
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--fg-3)' }}>
                   Tirage aléatoire
                 </span>
-                <span style={{ fontSize: '20px', fontWeight: 500 }}>Examen blanc 2</span>
+                <span style={{ fontSize: '20px', fontWeight: 500 }}>Examen blanc 3</span>
                 <span style={{ fontSize: '14px', color: 'var(--fg-2)', lineHeight: 1.5 }}>
                   180 questions tirées au hasard dans toute la banque, selon les poids officiels. Un examen différent à chaque fois.
                 </span>
