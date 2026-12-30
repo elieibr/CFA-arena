@@ -390,10 +390,10 @@ export const corporatePracticeQuestions: Question[] = [
     topic_id: 'corporate-issuers',
     question_text: 'A company earns net income of $50 million with 20 million shares outstanding. It uses cash that earns no interest to repurchase 4 million shares at market price. Net income is unchanged. Earnings per share after the repurchase is closest to:',
     option_a: '$2.50',
-    option_b: '$3.12',
+    option_b: '$3.13',
     option_c: '$3.00',
     correct_answer: 'B',
-    explanation: 'EPS before = $50M / 20M = $2.50. After the repurchase there are 16 million shares: $50M / 16M = $3.12. EPS rises mechanically because the number of shares falls and earnings do not.',
+    explanation: 'EPS before = $50M / 20M = $2.50. After the repurchase there are 16 million shares: $50M / 16M = $3.13. EPS rises mechanically because the number of shares falls and earnings do not.',
     difficulty: 1
   },
   {

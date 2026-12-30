@@ -325,9 +325,9 @@ export const equityPracticeQuestions: Question[] = [
     question_text: 'Which statement about P/E ratios is most accurate?',
     option_a: 'A trailing P/E uses forecast earnings, while a leading P/E uses past earnings',
     option_b: 'A leading P/E uses forecast earnings per share, while a trailing P/E uses the last four quarters of earnings',
-    option_c: 'P/E ratios cannot be used when earnings are positive',
+    option_c: 'P/E ratios remain meaningful when earnings are negative',
     correct_answer: 'B',
-    explanation: 'The trailing P/E divides price by the past 12 months of EPS, and the leading (forward) P/E divides price by expected EPS. Both can be used when earnings are positive; they are not meaningful when earnings are negative.',
+    explanation: 'The trailing P/E divides price by the past 12 months of EPS, and the leading (forward) P/E divides price by expected EPS. Both are meaningful only when earnings are positive.',
     difficulty: 1
   },
   {
