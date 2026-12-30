@@ -27,14 +27,14 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: "CharterPath — Préparation CFA Level 1",
-  description: "Plus de 600 questions CFA Level 1 au format examen, 40 mocks chronométrés, les formules essentielles et des statistiques précises par matière. Une préparation sérieuse au CFA Level 1.",
+  description: "1000 questions CFA Level 1 au format examen, 40 mocks chronométrés, les formules essentielles et des statistiques précises par matière. Une préparation sérieuse au CFA Level 1.",
   metadataBase: new URL('https://charterpath.app'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: "CharterPath — Préparation CFA Level 1",
-    description: "Plus de 600 questions CFA Level 1 au format examen, 40 mocks chronométrés, les formules essentielles et des statistiques précises par matière. Une préparation sérieuse au CFA Level 1.",
+    description: "1000 questions CFA Level 1 au format examen, 40 mocks chronométrés, les formules essentielles et des statistiques précises par matière. Une préparation sérieuse au CFA Level 1.",
     url: 'https://charterpath.app',
     siteName: 'CharterPath',
     locale: 'fr_FR',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "CharterPath — Préparation CFA Level 1",
-    description: "Plus de 600 questions CFA Level 1 au format examen, 40 mocks chronométrés, les formules essentielles et des statistiques précises par matière. Une préparation sérieuse au CFA Level 1.",
+    description: "1000 questions CFA Level 1 au format examen, 40 mocks chronométrés, les formules essentielles et des statistiques précises par matière. Une préparation sérieuse au CFA Level 1.",
   },
   robots: {
     index: true,

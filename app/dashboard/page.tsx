@@ -196,7 +196,7 @@ export default function DashboardPage() {
                 Reprenez là où vous vous êtes <span style={{ color: '#00e0c6' }}>arrêté</span>.
               </h1>
               <p className="hero-sub">
-                Plus de 600 questions, 10 matières, une progression sauvegardée à chaque réponse. La régularité fait la différence.
+                1000 questions, 10 matières, une progression sauvegardée à chaque réponse. La régularité fait la différence.
               </p>
               <div className="hero-cta">
                 <Link

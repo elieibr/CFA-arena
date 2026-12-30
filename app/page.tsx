@@ -50,7 +50,7 @@ export default function LandingPage() {
             maxWidth: '700px',
             margin: '0 auto 48px'
           }}>
-            Plus de 600 questions au format CFA, 40 mocks chronométrés, les formules à connaître et des statistiques précises sur vos points faibles. Une préparation sérieuse, sans distraction.
+            1000 questions au format CFA, 40 mocks chronométrés, les formules à connaître et des statistiques précises sur vos points faibles. Une préparation sérieuse, sans distraction.
           </p>
 
           <div className="landing-hero-buttons" style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '64px' }}>
@@ -83,7 +83,7 @@ export default function LandingPage() {
             borderRadius: '12px'
           }}>
             {[
-              '600+ QUESTIONS',
+              '1000 QUESTIONS',
               '40 MOCKS CHRONOMÉTRÉS',
               '10 MATIÈRES',
               'GRATUIT POUR COMMENCER'
@@ -121,7 +121,7 @@ export default function LandingPage() {
             {[
               {
                 title: 'Questions au format examen',
-                desc: "Plus de 600 questions à trois choix, rédigées dans le style de l'examen, avec une explication détaillée pour chaque réponse.",
+                desc: "1000 questions à trois choix, rédigées dans le style de l'examen, avec une explication détaillée pour chaque réponse.",
                 icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6h10M7 10h10M7 14h6"/></svg>
               },
               {

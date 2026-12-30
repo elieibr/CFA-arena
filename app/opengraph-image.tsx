@@ -106,7 +106,7 @@ export default async function Image() {
                   color: '#00e0c6',
                 }}
               >
-                600+
+                1000
               </div>
               <div
                 style={{
