@@ -113,6 +113,44 @@ export async function saveMockAttempt(
   await addToReview(supabase, userId, attempt.topicId, attempt.wrong)
 }
 
+// Examen fixe de 180 questions : résultat dans exam_simulations, ventilé par matière,
+// et questions ratées ajoutées à la révision espacée (groupées par matière).
+export async function saveExamAttempt(
+  supabase: SupabaseClient,
+  userId: string | null,
+  attempt: {
+    correct: number
+    total: number
+    timeTaken: number
+    breakdown: ReadingBreakdown
+    wrong: MockQuestion[]
+    topicIdByReading: Record<string, string>
+  }
+) {
+  if (!userId) return
+  const topicBreakdown: ReadingBreakdown = {}
+  for (const [reading, r] of Object.entries(attempt.breakdown)) {
+    const topicId = attempt.topicIdByReading[reading]
+    if (topicId) topicBreakdown[topicId] = r
+  }
+  const { error } = await supabase.from('exam_simulations').insert({
+    user_id: userId,
+    total_questions: attempt.total,
+    correct_answers: attempt.correct,
+    score_percentage: Math.round((attempt.correct / attempt.total) * 10000) / 100,
+    time_taken: attempt.timeTaken,
+    topic_breakdown: topicBreakdown,
+  })
+  if (error) console.error('Exam result not saved:', error.message)
+  const byTopic = new Map<string, MockQuestion[]>()
+  for (const q of attempt.wrong) {
+    const topicId = attempt.topicIdByReading[q.reading]
+    if (!topicId) continue
+    byTopic.set(topicId, [...(byTopic.get(topicId) ?? []), q])
+  }
+  for (const [topicId, qs] of byTopic) await addToReview(supabase, userId, topicId, qs)
+}
+
 type AttemptRow = {
   topic_id: string
   mock_id: string

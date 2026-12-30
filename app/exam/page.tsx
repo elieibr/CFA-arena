@@ -6,6 +6,7 @@ import { curriculum } from '@/data/curriculum'
 import { questionBank } from '@/data/question-bank'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 interface Question {
   id: string
@@ -393,10 +394,13 @@ export default function ExamPage() {
             </div>
 
             {/* Start button */}
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <button onClick={handleStartExam} className="btn btn-primary">
                 Démarrer l&apos;Examen
               </button>
+              <Link href="/exam/blanc-2" className="btn btn-ghost">
+                Examen fixe n°2 (180 questions)
+              </Link>
             </div>
           </div>
         </section>

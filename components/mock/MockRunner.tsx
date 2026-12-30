@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import type { Choice, Mock, MockQuestion } from '@/data/mocks/types'
 import { SECONDS_PER_QUESTION } from '@/data/mocks/types'
-import { saveMockAttempt, type ReadingBreakdown } from '@/lib/mock-scores'
+import { saveExamAttempt, saveMockAttempt, type ReadingBreakdown } from '@/lib/mock-scores'
 import RichText from './RichText'
 import Exhibit from './Exhibit'
 
@@ -32,7 +32,19 @@ function QuestionBody({ q, index }: { q: MockQuestion; index: number }) {
 
 type Phase = 'intro' | 'running' | 'review'
 
-export default function MockRunner({ mock, topicTitle }: { mock: Mock; topicTitle: string }) {
+// Mode examen : un examen fixe de 180 questions tous sujets confondus.
+// Les résultats vont dans exam_simulations (ventilés par matière) au lieu de mock_attempts.
+export type ExamMode = {
+  label: string
+  backHref: string
+  backLabel: string
+  topicIdByReading: Record<string, string>
+}
+
+export default function MockRunner({ mock, topicTitle, exam }: { mock: Mock; topicTitle: string; exam?: ExamMode }) {
+  const backHref = exam?.backHref ?? `/practice/${mock.topicId}`
+  const backLabel = exam?.backLabel ?? 'Retour à la matière'
+  const mockLabel = exam?.label ?? `Mock ${mock.id}`
   const supabase = useMemo(
     () => createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!),
     []
@@ -77,17 +89,29 @@ export default function MockRunner({ mock, topicTitle }: { mock: Mock; topicTitl
       const r = breakdown[q.reading] ?? { correct: 0, total: 0 }
       breakdown[q.reading] = { correct: r.correct + (final[i] === q.answer ? 1 : 0), total: r.total + 1 }
     })
-    saveMockAttempt(supabase, userId, {
-      topicId: mock.topicId,
-      mockId: mock.id,
-      correct,
-      total,
-      timeTaken: used,
-      answers: final,
-      breakdown,
-      wrong: mock.questions.filter((q, i) => final[i] !== q.answer),
-    })
-  }, [duration, mock, supabase, total, userId])
+    const wrong = mock.questions.filter((q, i) => final[i] !== q.answer)
+    if (exam) {
+      saveExamAttempt(supabase, userId, {
+        correct,
+        total,
+        timeTaken: used,
+        breakdown,
+        wrong,
+        topicIdByReading: exam.topicIdByReading,
+      })
+    } else {
+      saveMockAttempt(supabase, userId, {
+        topicId: mock.topicId,
+        mockId: mock.id,
+        correct,
+        total,
+        timeTaken: used,
+        answers: final,
+        breakdown,
+        wrong,
+      })
+    }
+  }, [duration, exam, mock, supabase, total, userId])
 
   const finishRef = useRef(finish)
   useEffect(() => {
@@ -167,14 +191,14 @@ export default function MockRunner({ mock, topicTitle }: { mock: Mock; topicTitl
     return (
       <div className="min-h-screen bg-[var(--bg-0)] text-[var(--fg-0)]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-          <Link href={`/practice/${mock.topicId}`} className="text-[13px] text-[var(--fg-3)] hover:text-[var(--acc)]" style={{ textDecoration: 'none' }}>
+          <Link href={backHref} className="text-[13px] text-[var(--fg-3)] hover:text-[var(--acc)]" style={{ textDecoration: 'none' }}>
             ← {topicTitle}
           </Link>
           <p className="eyebrow" style={{ margin: '24px 0 12px' }}>
             {topicTitle}
           </p>
           <h1 className="text-[32px] font-[500] mb-6" style={{ letterSpacing: '-0.02em' }}>
-            Mock {mock.id}
+            {mockLabel}
           </h1>
 
           <div className="grid grid-cols-3 gap-3 mb-8">
@@ -231,7 +255,7 @@ export default function MockRunner({ mock, topicTitle }: { mock: Mock; topicTitl
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
             <span className="text-[13px] text-[var(--fg-2)] truncate">
-              Mock {mock.id} · {answeredCount}/{total} répondues
+              {mockLabel} · {answeredCount}/{total} répondues
             </span>
             <span
               className="font-[var(--font-mono)] text-[15px] tabular-nums"
@@ -413,7 +437,7 @@ export default function MockRunner({ mock, topicTitle }: { mock: Mock; topicTitl
     <div className="min-h-screen bg-[var(--bg-0)] text-[var(--fg-0)]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <p className="eyebrow" style={{ marginBottom: '12px' }}>
-          {topicTitle} · Mock {mock.id}
+          {topicTitle} · {mockLabel}
         </p>
         <h1 className="text-[28px] font-[500] mb-6" style={{ letterSpacing: '-0.02em' }}>
           Correction
@@ -436,8 +460,8 @@ export default function MockRunner({ mock, topicTitle }: { mock: Mock; topicTitl
             <button type="button" onClick={start} className="btn btn-sm" style={{ background: 'var(--acc)', color: 'var(--bg-0)' }}>
               Refaire ce mock
             </button>
-            <Link href={`/practice/${mock.topicId}`} className="btn btn-ghost btn-sm" style={{ justifyContent: 'center' }}>
-              Retour à la matière
+            <Link href={backHref} className="btn btn-ghost btn-sm" style={{ justifyContent: 'center' }}>
+              {backLabel}
             </Link>
           </div>
         </div>
