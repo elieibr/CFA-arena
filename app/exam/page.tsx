@@ -248,6 +248,67 @@ export default function ExamPage() {
               Examen Blanc CFA Level 1
             </h1>
 
+            {/* Choix de l'examen : deux examens côte à côte */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '16px',
+              marginBottom: '36px'
+            }}>
+              <Link
+                href="/exam/blanc-1"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                  background: 'var(--bg-1)',
+                  border: '1px solid var(--acc)',
+                  borderRadius: 'var(--radius)',
+                  padding: '24px',
+                  color: 'inherit',
+                  textDecoration: 'none'
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--acc)' }}>
+                  Questions fixes
+                </span>
+                <span style={{ fontSize: '20px', fontWeight: 500 }}>Examen blanc 1</span>
+                <span style={{ fontSize: '14px', color: 'var(--fg-2)', lineHeight: 1.5 }}>
+                  180 questions toujours identiques, avec tableaux, formules et explications détaillées à la correction.
+                  Idéal pour mesurer vos progrès d&apos;une tentative à l&apos;autre.
+                </span>
+                <span style={{ marginTop: 'auto', fontSize: '14px', fontWeight: 500, color: 'var(--acc)' }}>Commencer →</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleStartExam}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  textAlign: 'left',
+                  background: 'var(--bg-1)',
+                  border: '1px solid var(--line)',
+                  borderRadius: 'var(--radius)',
+                  padding: '24px',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  font: 'inherit'
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--fg-3)' }}>
+                  Tirage aléatoire
+                </span>
+                <span style={{ fontSize: '20px', fontWeight: 500 }}>Examen blanc 2</span>
+                <span style={{ fontSize: '14px', color: 'var(--fg-2)', lineHeight: 1.5 }}>
+                  180 questions tirées au hasard dans toute la banque, selon les poids officiels. Un examen différent à chaque fois.
+                </span>
+                <span style={{ marginTop: 'auto', fontSize: '14px', fontWeight: 500, color: 'var(--acc)' }}>Commencer →</span>
+              </button>
+            </div>
+
             {/* Info card */}
             <div style={{
               background: 'var(--bg-1)',
@@ -393,15 +454,6 @@ export default function ExamPage() {
               </div>
             </div>
 
-            {/* Start button */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
-              <button onClick={handleStartExam} className="btn btn-primary">
-                Démarrer l&apos;Examen
-              </button>
-              <Link href="/exam/blanc-2" className="btn btn-ghost">
-                Examen fixe n°2 (180 questions)
-              </Link>
-            </div>
           </div>
         </section>
       </div>

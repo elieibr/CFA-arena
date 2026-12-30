@@ -1,7 +1,7 @@
 import type { Mock, MockQuestion } from '../mocks/types'
 import { mock, questionFactory } from '../mocks/helpers'
 
-// Practice Exam 2: fixed 180-question exam (CFA Level I format, three-choice questions).
+// Examen blanc 1: fixed 180-question exam (CFA Level I format, three-choice questions).
 // Questions adapted from the "CFA L1 Topicwise Questions & Solutions Book" (2018 edition): stems kept close to
 // the source, answers recomputed and checked, explanations rewritten. Content outside the 2027 curriculum
 // (GIPS, leverage, breakeven, dividends and buybacks in Corporate Finance, etc.) was left out.
@@ -1271,4 +1271,4 @@ const all: MockQuestion[] = [
   ...section_portfolio(),
 ]
 
-export const practiceExam2: Mock = mock('exam', 'E', 'Practice Exam 2', shuffle(all, 20271))
+export const examBlanc1: Mock = mock('exam', 'E', 'Examen blanc 1', shuffle(all, 20271))

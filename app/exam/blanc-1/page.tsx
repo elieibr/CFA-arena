@@ -1,14 +1,14 @@
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { curriculum } from '@/data/curriculum'
-import { practiceExam2 } from '@/data/exams/exam-blanc-2'
+import { examBlanc1 } from '@/data/exams/exam-blanc-1'
 import { createClient } from '@/lib/supabase/server'
 import MockRunner from '@/components/mock/MockRunner'
 
-export const metadata: Metadata = { title: 'Practice Exam 2 · 180 questions' }
+export const metadata: Metadata = { title: 'Examen blanc 1 · 180 questions' }
 
 // Examen fixe de 180 questions (mêmes questions pour tous), corrigé avec explications.
-export default async function PracticeExam2Page() {
+export default async function ExamBlanc1Page() {
   const supabase = await createClient()
   const {
     data: { user },
@@ -18,9 +18,9 @@ export default async function PracticeExam2Page() {
   const topicIdByReading = Object.fromEntries(curriculum.map((t) => [t.titleEn, t.id]))
   return (
     <MockRunner
-      mock={practiceExam2}
-      topicTitle="Full-length exam"
-      exam={{ label: 'Practice Exam 2', backHref: '/exam', backLabel: "Retour à l'examen blanc", topicIdByReading }}
+      mock={examBlanc1}
+      topicTitle="Examen blanc"
+      exam={{ label: 'Examen blanc 1', backHref: '/exam', backLabel: "Retour aux examens blancs", topicIdByReading }}
     />
   )
 }
