@@ -192,7 +192,7 @@ export default function MockRunner({ mock, topicTitle, exam }: { mock: Mock; top
       <div className="min-h-screen bg-[var(--bg-0)] text-[var(--fg-0)]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
           <Link href={backHref} className="text-[13px] text-[var(--fg-3)] hover:text-[var(--acc)]" style={{ textDecoration: 'none' }}>
-            ← {topicTitle}
+            ← {exam ? backLabel : topicTitle}
           </Link>
           <p className="eyebrow" style={{ margin: '24px 0 12px' }}>
             {topicTitle}
