@@ -3,7 +3,7 @@ import { mock, questionFactory } from './helpers'
 // Questions originales CharterPath, Equity Investments, mocks A à D.
 
 const T = 'equity-investments'
-const TITLE = 'Equity Investments'
+const TITLE = 'Equities'
 
 const MKT = 'Market Organization and Structure'
 const IDX = 'Security Market Indexes'

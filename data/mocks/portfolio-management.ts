@@ -3,7 +3,7 @@ import { mock, questionFactory } from './helpers'
 // Questions originales CharterPath, Portfolio Management, mocks A à D.
 
 const T = 'portfolio-management'
-const TITLE = 'Portfolio Management'
+const TITLE = 'Portfolio Construction'
 
 const RR1 = 'Portfolio Risk and Return: Part I'
 const RR2 = 'Portfolio Risk and Return: Part II'

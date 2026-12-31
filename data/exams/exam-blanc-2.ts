@@ -744,7 +744,7 @@ function section_fsa(): MockQuestion[] {
 
 function section_corporate(): MockQuestion[] {
   const e = questionFactory('ex3-ci', 'F')
-  const R = 'Corporate Issuers'
+  const R = 'Corporate Finance'
   return [
   e(1, R, 'The cash flows of projects A and B are shown in Exhibit 1. For a discount rate of 12%, compared with project B, the discounted payback period of project A is approximately:',
     [
@@ -878,7 +878,7 @@ function section_corporate(): MockQuestion[] {
 
 function section_equity(): MockQuestion[] {
   const e = questionFactory('ex3-eq', 'F')
-  const R = 'Equity Investments'
+  const R = 'Equities'
   return [
   e(1, R, 'Which of the following is least likely a macroeconomic influence that affects an industry\'s growth? Changes in:',
     [
@@ -1011,7 +1011,7 @@ function section_equity(): MockQuestion[] {
 
 function section_derivatives(): MockQuestion[] {
   const e = questionFactory('ex3-dv', 'F')
-  const R = 'Derivatives'
+  const R = 'Derivatives and Risk Management'
   return [
   e(1, R, 'The cost of protective put can most likely be reduced by:',
     [
@@ -1290,7 +1290,7 @@ function section_alternatives(): MockQuestion[] {
 
 function section_portfolio(): MockQuestion[] {
   const e = questionFactory('ex3-pm', 'F')
-  const R = 'Portfolio Management'
+  const R = 'Portfolio Construction'
   return [
   e(1, R, 'You are preparing an investment policy statement for a client who manages her own successful marketing consultancy. Her annual income is approximately \\$500,000. She describes herself as a finance novice. Most of her savings are invested in bank term deposits and short-term government securities. In her responses to the standard risk assessment questionnaire, she strongly agrees with the statements that she "feels more comfortable putting money in a bank account than in the stock market." Also, she "thinks of the word \'risk\' as being a \'loss\'". Based on this information, your client\'s ability and willingness to take risk can best be described as:',
     [

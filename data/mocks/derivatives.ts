@@ -4,7 +4,7 @@ import { mock, questionFactory } from './helpers'
 // Questions originales CharterPath, Derivatives, mocks A à D.
 
 const T = 'derivatives'
-const TITLE = 'Derivatives'
+const TITLE = 'Derivatives and Risk Management'
 
 const FEAT = 'Derivative Instrument and Derivative Market Features'
 const INSTR = 'Forward Commitment and Contingent Claim Features and Instruments'

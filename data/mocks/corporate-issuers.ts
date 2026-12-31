@@ -4,7 +4,7 @@ import { mock, questionFactory } from './helpers'
 // Questions originales CharterPath, Corporate Issuers, mocks A à D.
 
 const T = 'corporate-issuers'
-const TITLE = 'Corporate Issuers'
+const TITLE = 'Corporate Finance'
 
 const ORG = 'Organizational Forms, Corporate Issuer Features, and Ownership'
 const STAKE = 'Investors and Other Stakeholders'

@@ -128,14 +128,26 @@ export default function ExamPage() {
 
     const picked: Question[] = []
     const leftovers: Question[] = []
-    for (const topic of curriculum) {
+    // Répartition par la méthode du plus fort reste : le total fait exactement EXAM_SIZE
+    const raw = curriculum.map((t) => EXAM_SIZE * t.weight)
+    const counts = raw.map((r) => Math.floor(r))
+    let missing = EXAM_SIZE - counts.reduce((a, b) => a + b, 0)
+    raw
+      .map((r, i) => ({ i, rem: r - Math.floor(r) }))
+      .sort((a, b) => b.rem - a.rem)
+      .forEach(({ i }) => {
+        if (missing > 0) {
+          counts[i] += 1
+          missing -= 1
+        }
+      })
+    curriculum.forEach((topic, i) => {
       const pool = shuffle(questionBank[topic.id] || [])
-      const count = Math.round(EXAM_SIZE * topic.weight)
-      picked.push(...pool.slice(0, count))
-      leftovers.push(...pool.slice(count))
-    }
+      picked.push(...pool.slice(0, counts[i]))
+      leftovers.push(...pool.slice(counts[i]))
+    })
 
-    // Les pondérations ne totalisent pas 100 % : compléter avec des questions restantes
+    // Filet de sécurité si une matière manque de questions
     if (picked.length < EXAM_SIZE) {
       picked.push(...shuffle(leftovers).slice(0, EXAM_SIZE - picked.length))
     }

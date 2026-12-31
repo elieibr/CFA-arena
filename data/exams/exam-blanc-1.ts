@@ -608,7 +608,7 @@ function section_fsa(): MockQuestion[] {
 
 function section_corporate(): MockQuestion[] {
   const e = questionFactory('ex2-ci', 'E')
-  const R = 'Corporate Issuers'
+  const R = 'Corporate Finance'
   return [
   e(1, R, 'Net present value method assumes that cash flows are reinvested at the:',
     [
@@ -725,7 +725,7 @@ function section_corporate(): MockQuestion[] {
 
 function section_equity(): MockQuestion[] {
   const e = questionFactory('ex2-eq', 'E')
-  const R = 'Equity Investments'
+  const R = 'Equities'
   return [
   e(1, R, 'For short selling purposes if a security is extremely hard to borrow, the short rebate rate may be:',
     [
@@ -884,7 +884,7 @@ function section_equity(): MockQuestion[] {
 
 function section_derivatives(): MockQuestion[] {
   const e = questionFactory('ex2-dv', 'E')
-  const R = 'Derivatives'
+  const R = 'Derivatives and Risk Management'
   return [
   e(1, R, 'A put option is selling for \\$6. Its exercise price is \\$72 and the price of the underlying is \\$77. The maximum profit to the buyer and the breakeven price of the underlying at expiration are, respectively:',
     [
@@ -1163,7 +1163,7 @@ function section_alternatives(): MockQuestion[] {
 
 function section_portfolio(): MockQuestion[] {
   const e = questionFactory('ex2-pm', 'E')
-  const R = 'Portfolio Management'
+  const R = 'Portfolio Construction'
   return [
   e(1, R, 'Which of the following quantifies and allocates the tolerable risk by specific metrics?',
     [
