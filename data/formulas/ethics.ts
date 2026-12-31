@@ -17,11 +17,6 @@ export const ethicsFormulas: FormulaItem[] = [
     note: 'Démarche à suivre devant un dilemme.',
   },
   {
-    id: 'et-gips', group: 'GIPS', name: 'GIPS compliance',
-    text: 'La conformité GIPS s\'applique à l\'ensemble de l\'entreprise (firm-wide) : on ne peut pas se déclarer conforme pour un seul produit ou composite.',
-    note: 'Tout ou rien : l\'entreprise respecte toutes les exigences applicables ou ne peut pas revendiquer la conformité.',
-  },
-  {
     id: 'et-mnpi', group: 'Normes clés', name: 'Material nonpublic information (Standard II(A))',
     text: 'Information importante (susceptible d\'influencer le cours ou la décision d\'un investisseur raisonnable) ET non diffusée au marché → interdiction de négocier ou d\'inciter à négocier.',
     note: 'Théorie de la mosaïque : combiner des informations publiques et des informations non publiques non importantes reste permis.',

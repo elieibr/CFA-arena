@@ -553,12 +553,12 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
   {
     id: 'pm-adv-50',
     topic_id: 'portfolio-management',
-    question_text: 'A CFA charterholder is presenting investment performance to a prospective client. She selects the best 3-year period from her 10-year track record to show in the presentation. A colleague advises this violates GIPS standards. The colleague is correct because:',
-    option_a: 'GIPS requires presenting only the most recent 5 years of performance (or full performance history if less than 5 years) — cherry-picking favorable periods violates the standard\'s full disclosure requirements.',
-    option_b: 'GIPS prohibits presenting any historical performance — only future projections are permissible.',
-    option_c: 'The colleague is wrong — selecting favorable periods is standard marketing practice and fully compliant with GIPS.',
+    question_text: 'An investor has a high ability to take risk because of a long time horizon and stable income, but a low willingness to take risk. When preparing the risk objective of the investment policy statement, the adviser should most likely base it on:',
+    option_a: 'the lower of the investor\'s ability and willingness to take risk.',
+    option_b: 'the investor\'s ability to take risk, because it is objective.',
+    option_c: 'the average of the investor\'s ability and willingness to take risk.',
     correct_answer: 'A',
-    explanation: 'GIPS (Global Investment Performance Standards) compliance: Core GIPS principles: Fair representation: Composite performance must represent all accounts meeting the composite definition — cannot exclude underperforming accounts. Full disclosure: Present minimum 5 years of performance (or since inception if less than 5 years). Cannot cherry-pick favorable periods. Must include all relevant statistics: time-weighted returns, dispersion, number of portfolios. Composites: Performance must be presented for composites (groups of similar mandates), not individual best-performing accounts. Violation in this case: Selecting the best 3-year period from a 10-year track record: Cherry-picking favorable periods. Not presenting the full required history. Creates a misleading impression of manager skill. GIPS prohibition: Presenting selective periods when more complete data is available violates the full disclosure principle. The manager must present at least 5 full years (or complete history if less than 5 years). Consequences: Loss of GIPS compliance claim. Potential violation of CFA Standard I(C) — Misrepresentation.',
+    explanation: 'When ability and willingness to take risk conflict, the more conservative of the two should drive the risk objective. A client who is able but unwilling will be uncomfortable with a high-risk portfolio and may abandon the strategy in a downturn, while a client who is willing but unable could suffer a loss they cannot afford. Averaging the two hides the conflict, which should be discussed with the client.',
     difficulty: 2
   }
 ];

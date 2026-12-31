@@ -133,8 +133,8 @@ export default function SubscriptionPage() {
               Tout est gratuit pour l&apos;instant
             </h1>
             <p style={{ color: 'var(--fg-2)', fontSize: '16px', lineHeight: 1.6, marginBottom: '32px' }}>
-              Aucun abonnement n&apos;est nécessaire : vous avez accès à toutes les questions, aux mocks chronométrés, à
-              l&apos;examen blanc et aux fiches de cours. Si une offre payante est lancée, vous en serez prévenu à l&apos;avance.
+              Aucun abonnement n&apos;est nécessaire : vous avez accès à toutes les questions, aux mocks chronométrés,
+              aux trois examens blancs de 180 questions et aux fiches de cours. Si une offre payante est lancée, vous en serez prévenu à l&apos;avance.
             </p>
             <Link href="/practice" className="btn" style={{ background: 'var(--acc)', color: 'var(--bg-0)', fontWeight: 500 }}>
               S&apos;entraîner

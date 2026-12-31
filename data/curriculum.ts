@@ -108,7 +108,7 @@ export const curriculum: Topic[] = [
     weight: 0.15,
     icon: 'Scale',
     difficultyMultiplier: 0.8,
-    description: 'Code of Ethics, Standards of Professional Conduct et GIPS'
+    description: 'Code of Ethics et Standards of Professional Conduct'
   }
 ]
 

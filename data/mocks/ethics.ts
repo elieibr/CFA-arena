@@ -7,7 +7,6 @@ const TITLE = 'Ethical and Professional Standards'
 
 const TRUST = 'Ethics and Trust in the Investment Profession'
 const CODE = 'Code of Ethics and Standards of Professional Conduct'
-const GIPS = 'Introduction to GIPS'
 const I_A = 'Standard I(A): Knowledge of the Law'
 const I_B = 'Standard I(B): Independence and Objectivity'
 const I_C = 'Standard I(C): Misrepresentation'
@@ -119,13 +118,13 @@ export const ethicsMockA = mock(T, 'A', TITLE, [
     ], 'C',
     'Members in an advisory relationship must make a reasonable inquiry into the client\'s experience, risk and return objectives and financial constraints, and should update this information regularly (at least annually is recommended) and when circumstances change. No member can guarantee results.'),
   a(12, III_D,
-    'In a marketing brochure, a firm shows the performance of its five best-performing accounts as representative of its equity strategy. The firm is not GIPS compliant. The firm has most likely:',
+    'In a marketing brochure, a firm shows the performance of its five best-performing accounts as representative of its equity strategy. The firm has most likely:',
     [
       'violated Standard III(D), because the presentation is not fair, accurate and complete.',
-      'not violated the Standards, because GIPS compliance is voluntary.',
+      'not violated the Standards, because the firm is not required to follow any performance presentation standard.',
       'not violated the Standards, as long as past performance is disclosed as no guarantee of future results.',
     ], 'A',
-    'Standard III(D) requires performance presentations to be fair, accurate and complete. Selecting only the best accounts ("cherry-picking") misrepresents the strategy\'s results. GIPS compliance is voluntary, but the Standard applies to every member, whether or not the firm claims GIPS compliance.'),
+    'Standard III(D) requires performance presentations to be fair, accurate and complete. Selecting only the best accounts ("cherry-picking") misrepresents the strategy\'s results. The Standard applies to every member, whatever voluntary performance standards the firm may or may not follow.'),
   a(13, III_E,
     'While managing a client\'s account, a member learns that the client is involved in illegal activity. Applicable law requires the member to report it. Under Standard III(E), the member:',
     [
@@ -166,10 +165,10 @@ export const ethicsMockA = mock(T, 'A', TITLE, [
       'not be subject to any restriction, since the spouse is not an employee.',
     ], 'B',
     'Accounts in which a member has a beneficial ownership interest are treated as the member\'s personal accounts. Transactions for clients and employers must take priority over transactions in such accounts.'),
-  a(18, GIPS,
-    'Which of the following can claim compliance with the Global Investment Performance Standards (GIPS)?',
-    ['An investment management firm.', 'An individual portfolio manager.', 'A performance measurement software vendor.'], 'A',
-    'Only **investment firms** (and asset owners) can claim compliance with GIPS, and compliance applies firm-wide. Individuals, software vendors and consultants cannot claim GIPS compliance.'),
+  a(18, V_B,
+    'A portfolio manager has always selected stocks using fundamental analysis. The firm decides to move to a quantitative screening model for its flagship equity strategy and does not tell existing clients, reasoning that the stated objective has not changed. The manager has most likely:',
+    ['complied with the Standards, because the objective and benchmark are unchanged.', 'violated Standard V(B), because a significant change in the investment process must be communicated to clients.', 'violated Standard V(B) only if the performance of the strategy declines.'], 'B',
+    'Standard V(B) requires disclosure of the basic format and general principles of the investment process and of any significant changes to it. Moving from fundamental analysis to a quantitative model is a significant change that clients need to know about in order to judge whether the strategy still suits them, whatever the performance.'),
 ])
 
 // ---------------------------------------------------------------- Mock B
@@ -469,14 +468,10 @@ export const ethicsMockC = mock(T, 'C', TITLE, [
       '"There were three questions on Monte Carlo simulation and one asked about the number of trials."',
     ], 'C',
     'Candidates may share general impressions, such as that a topic was difficult. Disclosing specific exam content, such as the topics and details of particular questions, compromises the exam\'s integrity and violates Standard VII(A).'),
-  c(18, GIPS,
-    'Under the GIPS standards, a composite must include:',
-    [
-      'only the portfolios with the best performance in the strategy.',
-      'all actual, fee-paying, discretionary portfolios managed according to the composite\'s strategy.',
-      'all portfolios of the firm, regardless of strategy.',
-    ], 'B',
-    'A composite aggregates all actual, fee-paying, discretionary portfolios managed according to the same mandate or strategy. Including only the best portfolios would be cherry-picking, which GIPS is designed to prevent.'),
+  c(18, II_B,
+    'On the last trading day of the quarter, a fund manager buys a large block of a thinly traded stock that the fund already owns, with the aim of lifting its closing price and the fund\'s reported quarterly performance. The manager has most likely:',
+    ['complied with the Standards, because the purchase was made for the fund\'s own account.', 'violated Standard II(B), because the trade was intended to distort the price and mislead market participants.', 'violated Standard II(B) only if the price had fallen after the quarter-end.'], 'B',
+    'Standard II(B) prohibits actions that distort prices or trading volume with the intent to mislead market participants. Buying a thinly traded stock at the close to inflate reported performance ("marking the close") is a typical example. The intent to distort, not the later price move, is what matters.'),
 ])
 
 // ---------------------------------------------------------------- Mock D
@@ -582,7 +577,7 @@ export const ethicsMockD = mock(T, 'D', TITLE, [
       'complies with the Standards, because terminated accounts are no longer managed.',
       'complies with the Standards if the firm discloses the number of accounts.',
     ], 'A',
-    'Removing terminated accounts from historical results creates survivorship bias and overstates the firm\'s track record. Under GIPS, terminated portfolios must remain in the composite history up to the last full period they were managed.'),
+    'Removing terminated accounts from historical results creates survivorship bias and overstates the firm\'s track record. Terminated portfolios should stay in the historical record up to the last full period they were managed.'),
   d(13, IV_A,
     'After leaving her firm (with no non-compete agreement), a portfolio manager contacts former clients whose contact details she finds in a public directory. Under Standard IV(A), this is:',
     [
@@ -623,12 +618,8 @@ export const ethicsMockD = mock(T, 'D', TITLE, [
       'a violation, because client transactions must have priority.',
     ], 'C',
     'Trading ahead of clients ("front-running") puts the member\'s interests ahead of clients\' and violates Standard VI(B). The size of the personal order and the holding period do not change the conclusion.'),
-  d(18, GIPS,
-    'Which of the following statements about the GIPS standards is most accurate?',
-    [
-      'Verification by an independent third party is required to claim compliance.',
-      'GIPS allows prospective clients to compare the performance of firms on a consistent basis.',
-      'GIPS applies only to firms based in the United States.',
-    ], 'B',
-    'GIPS are global, voluntary standards that give prospective clients performance presentations that are fair, comparable and fully disclosed. Verification by an independent third party is recommended but optional.'),
+  d(18, III_E,
+    'While reviewing a long-standing client\'s account activity, a portfolio manager finds a pattern that strongly suggests the client is laundering money. Under Standard III(E), the manager:',
+    ['must keep the information confidential in all circumstances.', 'may disclose the information to the appropriate authorities, because it concerns possible illegal activity.', 'must first obtain the client\'s consent before disclosing anything.'], 'B',
+    'Standard III(E) requires members to keep client information confidential, but it allows disclosure when the information concerns illegal activities by the client. The manager may report it to the appropriate authorities and does not need the client\'s consent. The firm\'s compliance function should be involved.'),
 ])
