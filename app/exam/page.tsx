@@ -253,7 +253,7 @@ export default function ExamPage() {
         <section className="block">
           <div className="wrap" style={{ maxWidth: '960px' }}>
             <div className="eyebrow" style={{ marginBottom: '24px' }}>
-              180 questions · 4h30 · Score de passage 70%
+              180 questions · 4h30 · Score indicatif 70%
             </div>
 
             <h1 style={{ fontSize: '28px', fontWeight: 500, letterSpacing: '-0.02em', marginBottom: '48px' }}>
@@ -380,7 +380,7 @@ export default function ExamPage() {
                   <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M8 1l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/>
                   </svg>
-                  Score de passage: 70%
+                  Score indicatif : environ 70 % (note de passage non publiée par le CFA Institute)
                 </li>
               </ul>
             </div>
@@ -527,7 +527,7 @@ export default function ExamPage() {
                 fontWeight: 500,
                 marginTop: '12px'
               }}>
-                {isPassing ? '✅ Score de passage atteint (70%)' : '⚠️ Score de passage: 70%'}
+                {isPassing ? '✅ Score indicatif de 70% atteint' : '⚠️ Score indicatif : environ 70%'}
               </p>
             </div>
 
