@@ -20,6 +20,7 @@ import { derivativesPracticeQuestions } from '@/data/questions/derivatives-pract
 import { alternativeInvestmentsPracticeQuestions } from '@/data/questions/alternative-investments-practice'
 import { portfolioManagementPracticeQuestions } from '@/data/questions/portfolio-management-practice'
 import { quantPracticeQuestions } from '@/data/questions/quant-practice'
+import { topicwiseExtraByTopic } from '@/data/questions/topicwise-extra'
 import { QUARANTINED_IDS } from '@/data/questions/quarantine'
 
 export interface BankQuestion {
@@ -37,16 +38,16 @@ export interface BankQuestion {
 
 // Banque de questions par matière (ids = table `topics` / data/curriculum.ts)
 const fullBank: { [topicId: string]: BankQuestion[] } = {
-  'ethical-standards': [...ethicsQuestions, ...ethicsAdvancedQuestions],
-  'quantitative-methods': [...quantQuestions, ...quantAdvancedQuestions, ...quantPracticeQuestions],
-  'economics': [...economicsQuestions, ...economicsAdvancedQuestions],
-  'financial-statement-analysis': [...fraQuestions, ...fraAdvancedQuestions],
-  'corporate-issuers': [...corporateFinanceAdvancedQuestions, ...corporatePracticeQuestions],
-  'equity-investments': [...equityAdvancedQuestions, ...equityPracticeQuestions],
-  'fixed-income': [...fixedIncomeAdvancedQuestions, ...fixedIncomePracticeQuestions],
-  'derivatives': [...derivativesAdvancedQuestions, ...derivativesPracticeQuestions],
-  'alternative-investments': [...alternativeInvestmentsAdvancedQuestions, ...alternativeInvestmentsPracticeQuestions],
-  'portfolio-management': [...portfolioManagementAdvancedQuestions, ...portfolioManagementPracticeQuestions],
+  'ethical-standards': [...ethicsQuestions, ...ethicsAdvancedQuestions, ...(topicwiseExtraByTopic['ethical-standards'] ?? [])],
+  'quantitative-methods': [...quantQuestions, ...quantAdvancedQuestions, ...quantPracticeQuestions, ...(topicwiseExtraByTopic['quantitative-methods'] ?? [])],
+  'economics': [...economicsQuestions, ...economicsAdvancedQuestions, ...(topicwiseExtraByTopic['economics'] ?? [])],
+  'financial-statement-analysis': [...fraQuestions, ...fraAdvancedQuestions, ...(topicwiseExtraByTopic['financial-statement-analysis'] ?? [])],
+  'corporate-issuers': [...corporateFinanceAdvancedQuestions, ...corporatePracticeQuestions, ...(topicwiseExtraByTopic['corporate-issuers'] ?? [])],
+  'equity-investments': [...equityAdvancedQuestions, ...equityPracticeQuestions, ...(topicwiseExtraByTopic['equity-investments'] ?? [])],
+  'fixed-income': [...fixedIncomeAdvancedQuestions, ...fixedIncomePracticeQuestions, ...(topicwiseExtraByTopic['fixed-income'] ?? [])],
+  'derivatives': [...derivativesAdvancedQuestions, ...derivativesPracticeQuestions, ...(topicwiseExtraByTopic['derivatives'] ?? [])],
+  'alternative-investments': [...alternativeInvestmentsAdvancedQuestions, ...alternativeInvestmentsPracticeQuestions, ...(topicwiseExtraByTopic['alternative-investments'] ?? [])],
+  'portfolio-management': [...portfolioManagementAdvancedQuestions, ...portfolioManagementPracticeQuestions, ...(topicwiseExtraByTopic['portfolio-management'] ?? [])],
 }
 
 // --- Répartition équilibrée des bonnes réponses -------------------------------------------
