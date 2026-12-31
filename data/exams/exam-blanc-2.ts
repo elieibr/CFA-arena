@@ -5,7 +5,7 @@ import { mock, questionFactory } from '../mocks/helpers'
 // Most questions are adapted from the "CFA L1 Topicwise Questions & Solutions Book" (2018 edition): questions not
 // used in Examen blanc 1, answers recomputed and checked, explanations rewritten. Economics and part of Corporate
 // Issuers are original questions written for the 2027 curriculum. Content outside the 2027 curriculum was left out.
-// Distribution follows the official topic weights.
+// Distribution follows the official 2027 topic weights (ethics 25, quant 21, economics 15, FSA 24, corporate 14, equities 21, derivatives 11, fixed income 21, alternatives 13, portfolio 15).
 
 function section_ethics(): MockQuestion[] {
   const e = questionFactory('ex3-et', 'F')
@@ -161,24 +161,6 @@ function section_ethics(): MockQuestion[] {
       'duplicity.',
       'diligence.',
     ], 'B', 'Most societies see honesty, fairness or justice, diligence and respect for others\' rights as ethical principles. Duplicity means deceiving others, so it is the opposite of an ethical principle.'),
-  e(26, R, 'David Bravoria, CFA, is an independent financial adviser for a high-net-worth client with whom he had not had contact in more than two years. During a recent, brief telephone conversation, the client states he wants to increase his risk exposure. Bravoria subsequently recommends and invests in several high-risk venture capital funds on behalf of the client. Bravoria continues, as he has done in the past, to send to his client monthly, detailed itemized investment statements. Did Bravoria most likely violate any CFA Institute Standards of Professional Conduct?',
-    [
-      'No',
-      'Yes, with regard to purchasing venture capital funds',
-      'Yes, with regard to investment statements',
-    ], 'B', 'Bravoria had not updated the client\'s profile for more than two years and relied on a brief phone call to move into high-risk venture capital funds. That is an investment action taken without a current understanding of the client\'s situation, so it is unsuitable. Sending detailed statements is not a violation.'),
-  e(27, R, 'A large manufacturing company is seeking help finding a fund manager for its pension plan. After a comprehensive but unsuccessful search, Brett Arun, CFA, is hired to solicit proposals from various fund managers. The client pays Arun a lump-sum fee for his services. The search concludes with Ramport Investments being hired as the pension plan\'s manager. A year after Ramport is hired, the pension administrator sends Arun a letter telling him how satisfied the pension trustees are with the services provided by the fund manager. Subsequently, without the plan sponsor\'s knowledge, Arun receives a payment from Ramport for successfully introducing it to the pension plan under an agreement Arun entered into with Ramport when the initial contact with the fund manager was made. With regard to the payment received, did Arun most likely violate the CFA Institute Standards of Professional Conduct?',
-    [
-      'Yes, because he should have refused payment from the fund manager',
-      'Yes, because he did not disclose the referral fee to the client',
-      'No',
-    ], 'B', 'Arun accepted compensation from Ramport for the referral but did not tell his client, who had paid him a lump-sum fee. The Referral Fees standard requires disclosing any compensation received for recommending a service to a client before the recommendation is made.'),
-  e(28, R, 'Christy Pasley, CFA, is the chief investment officer for Risen Investment Funds (RIF), a mutual fund organization. At a meeting with Homeland Builders (HB), a publicly traded company, Pasley learns that HB sales are much slower than expected. In fact, HB sales declined more than 20% in the last quarter, but this information has not yet been widely disseminated. Immediately after meeting with HB, Pasley purchases put options on HB stock. Subsequently, HB issues a press release with their most recent sales figures. Has Pasley most likely violated the CFA Institute Standards of Professional Conduct?',
-    [
-      'No, because the information was obtained directly from the company',
-      'No, because the securities purchased were options',
-      'Yes',
-    ], 'C', 'Information received directly from the company can still be material and nonpublic. A sales decline of over 20% is material, and Pasley acted on it by buying puts. Options are securities, so the standard on material nonpublic information was violated.'),
   ]
 }
 
@@ -353,6 +335,18 @@ function section_quant(): MockQuestion[] {
       '\\$4,250',
       '\\$4,305',
     ], 'C', '$$PV = 5000 \\left(1 + \\frac{0.05}{12}\\right)^{-36} = 4{,}304.88$$ Using annual compounding would give 5000/1.05^3 = 4,319, which is the distractor.'),
+  e(20, R, 'The annual return on a portfolio is normally distributed with a mean of 8% and a standard deviation of 12%. The probability that the return will be negative next year is closest to:',
+    [
+      '16%.',
+      '25%.',
+      '75%.',
+    ], 'B', 'The standardized value of a 0% return is $z = \\frac{0 - 8}{12} = -0.67$. The cumulative probability $N(-0.67) \\approx 0.25$, so there is about a 25% chance of a loss. The 16% figure corresponds to a loss larger than one standard deviation below the mean, and 75% is the probability of a positive return.'),
+  e(21, R, 'A population is strongly skewed, with a mean of 50 and a standard deviation of 20. An analyst draws a random sample of 100 observations. The probability that the sample mean exceeds 54 is closest to:',
+    [
+      '2.3%.',
+      '4.6%.',
+      '15.9%.',
+    ], 'A', 'By the central limit theorem, the sample mean is approximately normal with mean 50 and standard error $20/\\sqrt{100} = 2$. Then $z = \\frac{54 - 50}{2} = 2.0$ and the upper-tail probability is $1 - 0.9772 = 2.3\\%$. The 4.6% figure is the two-tailed probability, and 15.9% would come from wrongly using a standard error of 4, which gives z = 1.0.'),
   ]
 }
 
@@ -461,24 +455,6 @@ function section_economics(): MockQuestion[] {
       'currency appreciation that offsets part of the fiscal stimulus by reducing net exports.',
       'no change in the exchange rate and a full multiplier effect on output.',
     ], 'B', 'In the Mundell-Fleming model, expansionary fiscal policy pushes domestic interest rates up. This attracts capital inflows, and the currency appreciates. Net exports fall and partly (in the extreme case fully) offset the stimulus, so fiscal policy is weak under floating rates with mobile capital, while monetary policy is strong.'),
-  e(16, R, 'Three countries eliminate all tariffs on trade among themselves and adopt a common external tariff on imports from non-members. They do not allow free movement of labor between them. This arrangement is best described as a:',
-    [
-      'free trade area.',
-      'customs union.',
-      'common market.',
-    ], 'B', 'A free trade area removes internal barriers, but each member keeps its own external tariffs. A customs union adds a common external tariff. A common market goes further and also allows free movement of labor and capital. Without the free movement of labor, this arrangement is a customs union.'),
-  e(17, R, 'The government cuts taxes and finances the cut entirely by issuing debt. If households are fully Ricardian, aggregate consumption will most likely:',
-    [
-      'rise by the full amount of the tax cut.',
-      'be unchanged, because households save the tax cut to pay future taxes.',
-      'fall, because higher government debt raises interest rates.',
-    ], 'B', 'Under Ricardian equivalence, households recognize that debt-financed tax cuts mean higher taxes in the future, so they save the extra disposable income and consumption does not change. The government\'s dissaving is offset by private saving. Equivalence breaks down if households are liquidity constrained, myopic or do not expect to bear the future taxes.'),
-  e(18, R, 'In the long-run equilibrium of a monopolistically competitive market, a typical firm will most likely produce an output where:',
-    [
-      'price equals marginal cost and average total cost is at its minimum.',
-      'price equals average total cost and is above marginal cost.',
-      'price is above average total cost and the firm earns positive economic profit.',
-    ], 'B', 'Free entry drives economic profit to zero, so price equals average total cost. Because the demand curve slopes down, the firm sets MR = MC at a price above marginal cost, and it produces on the falling part of the ATC curve, below the minimum efficient scale (excess capacity). Price equal to MC and minimum ATC is the perfectly competitive result.'),
   ]
 }
 
@@ -1067,6 +1043,18 @@ function section_derivatives(): MockQuestion[] {
       'is constant and set as part of the contract specifications',
       'decreases as the price of the underlying goes up',
     ], 'B', 'The forward price is set when the contract is agreed and stays the same for the life of the contract. What changes is the value of the contract, as the underlying moves. The price does not depend on the price of the underlying after initiation.'),
+  e(10, R, 'An investor buys a call option with an exercise price of 50 for a premium of 6 and sells a call option on the same stock and with the same expiration, with an exercise price of 60, for a premium of 2. At expiration, the maximum profit and the breakeven stock price of this strategy are closest to:',
+    [
+      '6 and 54.',
+      '10 and 56.',
+      '4 and 54.',
+    ], 'A', 'This is a bull call spread. The net cost is $6 - 2 = 4$. The maximum payoff is the difference between the exercise prices, 10, so the maximum profit is $10 - 4 = 6$ when the stock is at or above 60. The breakeven is the lower exercise price plus the net cost: $50 + 4 = 54$. The maximum loss is the net premium of 4.'),
+  e(11, R, 'A trader buys 5 futures contracts of 100 units each at a price of 2,000. The initial margin is 8,000 per contract and the maintenance margin is 6,000 per contract. At the first settlement, the futures price falls to 1,985. At the next settlement, it falls to 1,975. Ignoring interest, the deposit needed after the second settlement is closest to:',
+    [
+      '2,500.',
+      '7,500.',
+      '12,500.',
+    ], 'C', 'The account starts at $5 \\times 8{,}000 = 40{,}000$ and the maintenance margin is $5 \\times 6{,}000 = 30{,}000$. After the first loss ($15 \\times 100 \\times 5 = 7{,}500$), the account is 32,500, above the maintenance margin, so there is no margin call. After the second loss ($10 \\times 100 \\times 5 = 5{,}000$), it falls to 27,500, which is below 30,000. The trader must bring the account back to the initial margin, not just to the maintenance level: $40{,}000 - 27{,}500 = 12{,}500$.'),
   ]
 }
 
@@ -1370,6 +1358,18 @@ function section_portfolio(): MockQuestion[] {
       'tactical asset allocation',
       'rebalancing',
     ], 'B', 'Temporarily deviating from the policy weights to exploit a short-term view is tactical asset allocation. Strategic allocation sets the long-term policy weights, and rebalancing returns the portfolio to them.'),
+  e(14, R, 'Portfolio A has an expected return of 12% and a standard deviation of 15%. Portfolio B has an expected return of 9% and a standard deviation of 8%. The risk-free rate is 3%. On the basis of the Sharpe ratio, the best conclusion is that:',
+    [
+      'Portfolio A is better, with a Sharpe ratio of 0.80.',
+      'Portfolio B is better, with a Sharpe ratio of 0.75.',
+      'Portfolio A is better, because it has the higher expected return.',
+    ], 'B', 'The Sharpe ratio is the excess return per unit of total risk. For A it is $(12 - 3)/15 = 0.60$ and for B it is $(9 - 3)/8 = 0.75$. Portfolio B earns more excess return per unit of risk. The 0.80 figure comes from forgetting to subtract the risk-free rate from A, and a higher expected return alone is not a measure of risk-adjusted performance.'),
+  e(15, R, 'An investor has a long investment horizon and a very stable income, which give a high ability to take risk. However, after losing money in the past, the investor says he would be very uncomfortable with large losses, which indicates a low willingness to take risk. For the investment policy statement, the investor\'s overall risk tolerance should most appropriately be:',
+    [
+      'above average, because ability to take risk is high.',
+      'below average, because the lower of ability and willingness is the binding constraint.',
+      'average, because the two factors offset each other.',
+    ], 'B', 'When ability and willingness to take risk conflict, the more conservative of the two is used to set the overall risk tolerance. A client who is financially able to take risk but unwilling to do so will not stick to a risky plan. Averaging the two would still leave the portfolio riskier than the client accepts.'),
   ]
 }
 

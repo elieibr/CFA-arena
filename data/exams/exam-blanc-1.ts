@@ -5,7 +5,7 @@ import { mock, questionFactory } from '../mocks/helpers'
 // Questions adapted from the "CFA L1 Topicwise Questions & Solutions Book" (2018 edition): stems kept close to
 // the source, answers recomputed and checked, explanations rewritten. Content outside the 2027 curriculum
 // (GIPS, leverage, breakeven, dividends and buybacks in Corporate Finance, etc.) was left out.
-// Distribution follows the official topic weights.
+// Distribution follows the official 2027 topic weights (ethics 25, quant 21, economics 15, FSA 24, corporate 14, equities 21, derivatives 11, fixed income 21, alternatives 13, portfolio 15).
 
 function section_ethics(): MockQuestion[] {
   const e = questionFactory('ex2-et', 'E')
@@ -161,24 +161,6 @@ function section_ethics(): MockQuestion[] {
       'Yes, with regard to Fair Dealing and Material Nonpublic Information',
       'Yes, with regard to Fair Dealing',
     ], 'B', 'Letting one client trade after the market close is unfair to other fund holders (Standard III(B)) and gives that client the benefit of information not yet in the price (Standard II(A)). Mancini also had a conflict of interest he should have disclosed.'),
-  e(26, R, 'Richard Cardinal, CFA, is the founder of Volcano Capital Research, an investment management firm whose sole activity is short selling. Cardinal seeks out companies whose stocks have had large price increases. Cardinal also pays several lobbying firms to update him immediately on any legislative or regulatory changes that may impact his target companies. Cardinal sells short those target companies he estimates are near the peak of their sales and earnings and that his sources identify as facing legal or regulatory challenges. Immediately after he sells a stock, Cardinal conducts a public relations campaign to disclose all of the negative information he has gathered on the company, even if the information is not yet public. Which of Cardinal\'s actions is least likely to be in violation of the CFA Institute Standards of Professional Conduct?',
-    [
-      'Selling stock short',
-      'Trading on information from lobbyists',
-      'Disclosing information about target companies',
-    ], 'A', 'Selling short is a legitimate strategy and does not breach the Standards. Trading on lobbyists\' nonpublic information, and publicizing unreleased negative information after taking a position, would breach Standards II(A) and II(B).'),
-  e(27, R, 'Beth Kozniak, a CFA candidate, is an independent licensed real estate broker and a well-known property investor. She is currently brokering the sale of a commercial property on behalf of a client in financial distress. If the client\'s building is not sold within 30 days, he will lose the building to the bank. A year earlier, another client of Kozniak\'s had expressed interest in purchasing this same property. However, she is unable to contact this client, and she has not discovered any other potential buyers. Given her distressed client\'s limited time frame, Kozniak purchases the property herself and forgoes any sales commission. Six months later, she sells the property for a nice profit to the client who had earlier expressed interest in the property. Has Kozniak most likely violated the CFA Institute Standards of Professional Conduct?',
-    [
-      'Yes, she did not disclose her potential conflicts of interest to either client',
-      'Yes, she profited on the real estate to the detriment of her financially stressed client',
-      'No',
-    ], 'C', 'Kozniak acted as a principal in a market where both parties knew her as an investor and broker, so her interests were evident and she did not breach any Standard. She did not take advantage of the distressed seller, since she gave up the commission and the buyer was never promised the property.'),
-  e(28, R, 'Belen Zapata, CFA, is the owner of Kawah Investments. Kawah promises investors returns of up to 12% per year and claims to achieve these returns by investing in non-investment-grade bonds and other fixed-income instruments. Over the next 12 months, bond market yields reach unprecedented lows and Zapata finds it impossible to achieve the returns she expected. No investments are ever made by Kawah, and clients are completely paid back all of their original investment. Zapata most likely violated the CFA Institute Standards of Professional Conduct because of the:',
-    [
-      'investment mandate.',
-      'return of capital.',
-      'promised returns.',
-    ], 'C', 'Promising investors returns of up to 12% a year is a guarantee of returns on investments that are volatile. That is a misrepresentation under Standard I(C), even though the clients got their capital back.'),
   ]
 }
 
@@ -300,6 +282,18 @@ function section_quant(): MockQuestion[] {
       '1.60.',
       '3.06.',
     ], 'A', 'Standard error of the mean $= s/\\sqrt{n} = 15/\\sqrt{25} = 3.00$.'),
+  e(20, R, 'The returns of an asset next year depend on the state of the economy: 20% in an expansion (probability 30%), 8% in a normal state (probability 50%) and −10% in a recession (probability 20%). The standard deviation of the asset\'s return is closest to:',
+    [
+      '10.4%.',
+      '12.3%.',
+      '15.1%.',
+    ], 'A', 'The expected return is $0.30 \\times 20\\% + 0.50 \\times 8\\% + 0.20 \\times (-10\\%) = 8.0\\%$. The probability-weighted variance is $0.30 \\times (12)^2 + 0.50 \\times (0)^2 + 0.20 \\times (-18)^2 = 43.2 + 0 + 64.8 = 108$, so the standard deviation is $\\sqrt{108} = 10.4\\%$. The 15.1% figure treats the three outcomes as an equally likely sample (dividing by 2), and 12.3% treats them as an equally likely population (dividing by 3), both ignoring the probabilities.'),
+  e(21, R, 'A fund starts the year with 100. At the end of year 1 it is worth 120, and the investor then adds 40, so the starting value of year 2 is 160. At the end of year 2 the fund is worth 176. Which statement about the annualized returns is most accurate?',
+    [
+      'The time-weighted return (about 14.9%) is higher than the money-weighted return (about 14.2%), because the larger contribution was invested in the weaker year.',
+      'The money-weighted return (about 14.9%) is higher than the time-weighted return (about 14.2%), because the investor added money to the fund.',
+      'The two returns are equal, because the same cash flows are used in both calculations.',
+    ], 'A', 'Year 1 return is $120/100 - 1 = 20\\%$ and year 2 return is $176/160 - 1 = 10\\%$. The time-weighted return is $\\sqrt{1.20 \\times 1.10} - 1 = 14.9\\%$. For the money-weighted return, solve $100 + \\frac{40}{1 + r} = \\frac{176}{(1 + r)^2}$, which gives $r \\approx 14.2\\%$. The time-weighted return ignores the size of the contributions, while the money-weighted return gives more weight to the period in which more money was invested (year 2, with its lower return).'),
   ]
 }
 
@@ -421,37 +415,6 @@ function section_economics(): MockQuestion[] {
       '-0.25',
       '-4.00',
     ], 'A', 'Inverting demand gives $P = 3200 - 4Q$, so total revenue is $TR = 3200Q - 4Q^2$ and marginal revenue is $MR = 3200 - 8Q$. The slope of the marginal revenue curve is -8, twice the slope of the demand curve.'),
-  e(16, R, 'If a central bank reduces the money supply, this move will most likely lead to a:',
-    [
-      'rise in nominal interest rates and a decline in aggregate price level',
-      'decline in nominal interest rates and a rise in aggregate price level',
-      'rise in nominal interest rates and a rise in aggregate price level',
-    ], 'A', 'A lower money supply raises nominal interest rates in the money market, and, according to the quantity theory, it lowers the aggregate price level in the long run.'),
-  e(17, R, 'Assume the percentage increases shown in Exhibit 1. The predicted change in the nominal US spot exchange rate (USD/EUR) is closest to:',
-    [
-      '5.5%',
-      '-0.5%',
-      '4.5%',
-    ], 'C', 'Nominal rate = real rate x domestic price level / foreign price level. The predicted change is $(1.05 \\times 1.015)/1.02 - 1 = 4.5\\%$.',
-    [
-      {
-      kind: 'table',
-      title: 'Exhibit 1: Percentage increases',
-      columns: ['Item', 'Percentage increase'],
-      rows: [
-        ['Real domestic exchange rate (USD/EUR)', '5'],
-        ['Eurozone price level', '2'],
-        ['U.S. price level', '1.5'],
-      ],
-      align: ['left', 'right'],
-    },
-    ]),
-  e(18, R, 'Which of the following best describes a function of the International Bank for Reconstruction and Development?',
-    [
-      'Lending foreign currencies on a temporary basis to address balance of payment issues',
-      'Regulating cross-border trade relationships on a global scale',
-      'Providing low interest rate loans to developing countries',
-    ], 'C', 'The IBRD, part of the World Bank Group, lends at low interest rates to developing countries and provides them with grants. Lending foreign currency to cover balance-of-payments needs is an IMF function, and regulating trade is the role of the WTO.'),
   ]
 }
 
@@ -940,6 +903,18 @@ function section_derivatives(): MockQuestion[] {
       'decrease',
       'increase',
     ], 'B', 'Dividends reduce the price of the underlying on the ex-dividend date and are not received by the option holder. Larger expected dividends therefore lower the value of a European call and raise the value of a European put.'),
+  e(10, R, 'The spot price of an asset is 100, it pays no income and has no storage cost, and the effective annual risk-free rate is 4%. The no-arbitrage price of a forward contract on the asset expiring in six months is closest to:',
+    [
+      '101.98.',
+      '102.00.',
+      '104.00.',
+    ], 'A', 'With an effective annual rate, $F_0 = S_0 \\times (1 + r)^T = 100 \\times 1.04^{0.5} = 101.98$. The figure of 102.00 comes from using simple interest for half a year, which does not match an effective annual rate, and 104.00 ignores the six-month term.'),
+  e(11, R, 'A European call option on a non-dividend-paying stock with an exercise price of 100 and one year to expiration is trading at 8.00. The stock price is 100 and the risk-free rate, expressed as an effective annual rate, is 5%. Using put-call parity, the price of a European put option with the same exercise price and expiration is closest to:',
+    [
+      '3.24.',
+      '8.00.',
+      '12.76.',
+    ], 'A', 'Put-call parity gives $p_0 = c_0 + \\frac{X}{(1 + r)^T} - S_0 = 8.00 + \\frac{100}{1.05} - 100 = 8.00 + 95.24 - 100 = 3.24$. Omitting the discounting of the exercise price gives 8.00, and reversing the sign of the discounted exercise price gives 12.76.'),
   ]
 }
 
@@ -1243,6 +1218,18 @@ function section_portfolio(): MockQuestion[] {
       'equals its diversification effect.',
       'exceeds its diversification effect.',
     ], 'A', 'A low-correlation asset class improves the risk-return trade-off as long as its own stand-alone risk is not greater than the diversification benefit it brings to the portfolio.'),
+  e(14, R, 'A portfolio has an expected return of 11.0% and a beta of 1.2. The risk-free rate is 3.0% and the expected return of the market portfolio is 9.0%. According to the CAPM, the portfolio\'s alpha is closest to:',
+    [
+      '−0.8%.',
+      '+0.8%.',
+      '+2.0%.',
+    ], 'B', 'The required return is $3.0\\% + 1.2 \\times (9.0\\% - 3.0\\%) = 10.2\\%$. Alpha is the expected return minus the required return: $11.0\\% - 10.2\\% = +0.8\\%$, so the portfolio plots above the security market line. Comparing with the market return alone (11.0% − 9.0%) gives 2.0%.'),
+  e(15, R, 'A portfolio is invested 60% in Asset X (standard deviation 20%) and 40% in Asset Y (standard deviation 10%). The correlation between the two assets is 0.25. The standard deviation of the portfolio is closest to:',
+    [
+      '13.6%.',
+      '16.0%.',
+      '18.4%.',
+    ], 'A', 'The variance is $0.6^2 \\times 0.20^2 + 0.4^2 \\times 0.10^2 + 2 \\times 0.6 \\times 0.4 \\times 0.25 \\times 0.20 \\times 0.10 = 0.0144 + 0.0016 + 0.0024 = 0.0184$, so the standard deviation is $\\sqrt{0.0184} = 13.6\\%$. The weighted average of 16.0% ignores diversification, which is possible because the correlation is below 1. The value of 18.4% is the variance written as a percentage.'),
   ]
 }
 
