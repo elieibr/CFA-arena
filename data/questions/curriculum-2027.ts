@@ -270,5 +270,115 @@ export const curriculum2027ByTopic: { [topicId: string]: BankQuestion[] } = {
       explanation: 'The expected market return is the dividend yield plus growth: 2.0% + 5.0% = 7.0%. The equity risk premium is that return minus the risk-free rate: 7.0% − 3.5% = 3.5%. The 7.0% figure is the expected return, not the premium.',
       difficulty: 3
     },
+    {
+      id: 'q27-eq-013',
+      topic_id: 'equity-investments',
+      question_text: 'An analyst forecasts next year\'s revenue of 800 × 1.05 = 840, an EBIT margin of 14% and a tax rate of 25%. Depreciation is 40, capital expenditure is 55 and the increase in net working capital is 6. Free cash flow to the firm for next year is closest to:',
+      option_a: '67.2.',
+      option_b: '73.2.',
+      option_c: '88.2.',
+      correct_answer: 'A',
+      explanation: 'EBIT = 840 × 0.14 = 117.6, and NOPAT = 117.6 × (1 − 0.25) = 88.2. FCFF = NOPAT + depreciation − capital expenditure − increase in working capital = 88.2 + 40 − 55 − 6 = 67.2. Leaving out the working capital investment gives 73.2, and 88.2 is NOPAT alone.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-014',
+      topic_id: 'equity-investments',
+      question_text: 'At the end of year 5, an analyst estimates a terminal value using the Gordon growth model. Free cash flow to the firm in year 6 is 120, the cost of capital is 9% and the perpetual growth rate is 3%. The present value of the terminal value, as of today, is closest to:',
+      option_a: '1,300.',
+      option_b: '1,835.',
+      option_c: '2,000.',
+      correct_answer: 'A',
+      explanation: 'Terminal value at year 5 = 120 / (0.09 − 0.03) = 2,000. It must then be discounted over five years: 2,000 / 1.09^5 = 1,300. Discounting for only one year gives 1,835, and 2,000 is the undiscounted value.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-015',
+      topic_id: 'equity-investments',
+      question_text: 'An analyst values a company at 8 times EBITDA. EBITDA is 250, net debt is 600 and there are 100 million shares outstanding. The value per share is closest to:',
+      option_a: '14.00.',
+      option_b: '20.00.',
+      option_c: '26.00.',
+      correct_answer: 'A',
+      explanation: 'Enterprise value = 8 × 250 = 2,000. Equity value = enterprise value − net debt = 2,000 − 600 = 1,400, so the value per share is 1,400 / 100 = 14.00. Dividing enterprise value by the number of shares gives 20.00, and adding net debt gives 26.00.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-016',
+      topic_id: 'equity-investments',
+      question_text: 'Which approach is most appropriate when an analyst reads a sell-side research report to support an investment decision?',
+      option_a: 'Rely mainly on the target price, because it is based on audited information.',
+      option_b: 'Review the forecasts and assumptions behind the rating and compare them with historical results and industry data.',
+      option_c: 'Give more weight to reports from a firm that has an investment banking relationship with the company, because it has better access to management.',
+      correct_answer: 'B',
+      explanation: 'A rating or target price is only as good as the assumptions behind it, so a user should check whether growth, margin and discount rate assumptions are reasonable. Target prices are not audited, and an investment banking relationship is a source of potential bias, not a reason for more trust.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-017',
+      topic_id: 'equity-investments',
+      question_text: 'A company sells a product to a wide range of customers at a premium price because customers perceive its features and brand as unique. In Porter\'s generic strategies, this company is following:',
+      option_a: 'cost leadership.',
+      option_b: 'differentiation.',
+      option_c: 'focus.',
+      correct_answer: 'B',
+      explanation: 'Charging a premium for features and a brand perceived as unique is differentiation. Cost leadership aims at the lowest cost and therefore price. A focus strategy would target a narrow segment, not a wide range of customers.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-018',
+      topic_id: 'equity-investments',
+      question_text: 'Which statement most accurately distinguishes sensitivity analysis from scenario analysis in an equity valuation model?',
+      option_a: 'Sensitivity analysis changes one input at a time, while scenario analysis changes several inputs together to describe a coherent state of the world.',
+      option_b: 'Sensitivity analysis assigns probabilities to several states, while scenario analysis changes only one input.',
+      option_c: 'Sensitivity analysis draws thousands of random values, while scenario analysis uses a single set of inputs.',
+      correct_answer: 'A',
+      explanation: 'Sensitivity analysis isolates the effect of one input (for example the growth rate) on the value. Scenario analysis changes several inputs together so that they are consistent, such as a recession with low growth and low margins. Drawing thousands of random values describes a simulation.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-019',
+      topic_id: 'equity-investments',
+      question_text: 'The covariance between a stock\'s return and the market return is 0.027 and the variance of the market return is 0.0225 (a standard deviation of 15%). The stock\'s beta is closest to:',
+      option_a: '0.83.',
+      option_b: '1.20.',
+      option_c: '0.18.',
+      correct_answer: 'B',
+      explanation: 'Beta is the covariance of the stock with the market divided by the variance of the market: 0.027 / 0.0225 = 1.20. Dividing by the standard deviation instead of the variance gives 0.18, and inverting the ratio gives 0.83.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-020',
+      topic_id: 'equity-investments',
+      question_text: 'Stock X has a P/E of 18 and an expected earnings growth rate of 6%. Stock Y has a P/E of 30 and an expected earnings growth rate of 15%. On the basis of the PEG ratio, the best conclusion is that:',
+      option_a: 'Stock X is cheaper, because its P/E is lower and its PEG ratio is 3.0.',
+      option_b: 'Stock Y is cheaper, because its PEG ratio of 2.0 is lower than X\'s PEG ratio of 3.0.',
+      option_c: 'the two stocks are equally valued, because the PEG ratio adjusts for growth.',
+      correct_answer: 'B',
+      explanation: 'The PEG ratio is the P/E divided by the growth rate in percent: 18 / 6 = 3.0 for X and 30 / 15 = 2.0 for Y. Per unit of growth, Y is cheaper, even though its P/E is higher. A lower PEG indicates a lower price for the growth.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-021',
+      topic_id: 'equity-investments',
+      question_text: 'A company has a return on equity of 15% and retains 60% of its earnings. The sustainable growth rate is closest to:',
+      option_a: '6.0%.',
+      option_b: '9.0%.',
+      option_c: '15.0%.',
+      correct_answer: 'B',
+      explanation: 'The sustainable growth rate is the retention rate times ROE: 0.60 × 15% = 9.0%. Using the payout ratio (40%) instead of the retention rate gives 6.0%.',
+      difficulty: 3
+    },
+    {
+      id: 'q27-eq-022',
+      topic_id: 'equity-investments',
+      question_text: 'An investor sells short 100 shares at 50 with an initial margin requirement of 50% and a maintenance margin requirement of 30%. Ignoring dividends and interest, the stock price at which the investor receives a margin call is closest to:',
+      option_a: '57.69.',
+      option_b: '60.00.',
+      option_c: '75.00.',
+      correct_answer: 'A',
+      explanation: 'The margin call price is P0 × (1 + initial margin) / (1 + maintenance margin) = 50 × 1.50 / 1.30 = 57.69. At that price equity is 7,500 − 5,769 = 1,731, which is 30% of the 5,769 value of the short position. Subtracting the margins (50 × 1.20 = 60) is a common shortcut error, and 75 is the price at which equity would be zero.',
+      difficulty: 3
+    },
   ],
 }
