@@ -1,4 +1,5 @@
 import { mock, questionFactory } from './helpers'
+// Questions 7 to 10 of each mock: adapted from the FinQuiz CFA Level I Mock Exams (June 2016), used with permission; answers recomputed and checked against the 2027 curriculum.
 
 // Questions originales CharterPath, Derivatives, mocks A à D.
 
@@ -62,6 +63,52 @@ export const derivativesMockA = mock(T, 'A', TITLE, [
       'pays an upfront premium to the counterparty.',
     ], 'A',
     'A forward commitment fixes the price for both parties: the company is protected if prices rise but cannot benefit if they fall. Buying a call option would keep the downside benefit, at the cost of an upfront premium.'),
+  a(7, INSTR,
+    'In contrast to an interest rate option, a forward rate agreement (FRA) most likely:',
+    [
+      'commits both counterparties to settle at expiration.',
+      'gives the buyer the right, but not the obligation, to receive a fixed rate.',
+      'is a contract that has no interest rate as its underlying.',
+    ], 'A',
+    'An FRA is a forward commitment: both parties are obliged to settle at expiration, and the settlement can be a gain or a loss for either of them. The buyer of an interest rate option has a right, not an obligation, and pays a premium for it. Both instruments have an interest rate as their underlying, so that is not a difference.'),
+  a(8, SWAP,
+    'In terms of equivalence, an interest rate swap is most similar to a series of:',
+    [
+      'futures contracts expiring on the swap payment dates.',
+      'forward contracts expiring on the swap payment dates.',
+      'options expiring on the swap payment dates, with exercise prices equal to the swap rate.',
+    ], 'B',
+    'A swap can be viewed as a series of forward contracts, each settling on one of the swap payment dates. Options would give one side a right rather than an obligation, and futures are standardized exchange-traded contracts that are marked to market daily.'),
+  a(9, INSTR,
+    'An analyst evaluates a protective put on a stock, using the data in Exhibit 1. The value of the strategy (stock plus put) at expiration of the put is closest to:',
+    [
+      '49',
+      '50',
+      '58',
+    ], 'B',
+    'At expiration the stock is worth 49 and the put (exercise price 50) is worth $\\max(0, 50 - 49) = 1$, so the strategy is worth 49 + 1 = 50. A protective put is never worth less than its exercise price at expiration:\n\n$$V_T = S_T + \\max(0, X - S_T)$$\n\nThe premium affects the profit (50 − 58 − 6 = −14), not the value. 49 ignores the put, and 58 is the initial stock price.',
+    [
+      {
+        kind: 'table',
+        title: 'Exhibit 1: Protective put on a stock',
+        columns: ['Item', 'Value'],
+        rows: [
+          ['Exercise price of the put', 50],
+          ['Put premium', 6],
+          ['Stock price at initiation', 58],
+          ['Stock price at expiration', 49],
+        ],
+        align: ['left', 'right'],
+      },
+    ]),
+  a(10, OPT,
+    'An American put option on a bond has an exercise price of 0.90 per 1 of par and expires in 80 days. The bond currently trades at 1.20 per 1 of par and makes no payments during the life of the option. The risk-free rate is 3.5%. The highest and lowest possible values of the put (per 1 of par) are closest to:',
+    [
+      'highest 0.90; lowest 0.00',
+      'highest 0.89; lowest 0.00',
+      'highest 1.20; lowest 0.00',
+    ], 'A',
+    'The holder of an American put can exercise at any time and receive the exercise price, so the put can never be worth more than $X = 0.90$. (A European put is capped at the present value of the strike, about 0.89.) The lower bound is $\\max(0, X - S_0) = \\max(0, 0.90 - 1.20) = 0$, because an option cannot have a negative value. 1.20 is the cap for a call, which cannot be worth more than the underlying.'),
 ])
 
 // ---------------------------------------------------------------- Mock B
@@ -103,6 +150,38 @@ export const derivativesMockB = mock(T, 'B', TITLE, [
     'A put option has a strike price of 50 and the underlying trades at 45. The put is:',
     ['out of the money, with zero intrinsic value.', 'at the money.', 'in the money, with an intrinsic value of 5.'], 'C',
     'A put gives the right to sell at the strike price. With the underlying at 45, selling at 50 is worth 5: the put is in the money with an intrinsic value of $\\max(0, K - S) = 5$. Its total price also includes time value.'),
+  b(7, FEAT,
+    'Exchange-listed and over-the-counter options most likely differ in terms of:',
+    [
+      'the moneyness of the options.',
+      'the credit risk faced by the option buyer.',
+      'the premium paid relative to the exercise price.',
+    ], 'B',
+    'A clearinghouse stands between the buyers and sellers of exchange-listed options and guarantees performance, so the buyer is largely protected against default by the writer. In the over-the-counter market the option buyer bears the credit risk of the counterparty, because the writer may fail to pay if the option is exercised. Moneyness and the size of the premium depend on the underlying, the strike price and the other pricing factors in both markets.'),
+  b(8, PCP,
+    'A three-month European call option with an exercise price of 55 trades at 8. The underlying trades at 60 and the risk-free rate is 4.30% (annual compounding). Assuming put–call parity holds, the price of a three-month European put option with the same exercise price is closest to:',
+    [
+      '2.42',
+      '3.00',
+      '13.58',
+    ], 'A',
+    'Put–call parity: $S_0 + p_0 = c_0 + \\dfrac{X}{(1 + r)^T}$, so:\n\n$$p_0 = c_0 + \\frac{X}{(1 + r)^T} - S_0 = 8 + \\frac{55}{1.043^{0.25}} - 60 = 8 + 54.42 - 60 = 2.42$$\n\n3.00 ignores the discounting of the exercise price, and 13.58 adds the underlying price instead of subtracting it.'),
+  b(9, USES,
+    'The chief executive of an oil producer wants to hedge the price of 1 million liters of oil that the company will produce in 234 days. She wants a near-perfect hedge with minimal upfront investment. The most appropriate instrument is:',
+    [
+      'a short position in standardized futures contracts.',
+      'put options on oil.',
+      'a short forward contract tailored to the 234-day horizon.',
+    ], 'C',
+    'A forward contract can be customized to the exact quantity and the 234-day maturity, and it requires no premium, so it gives a near-perfect hedge with minimal upfront cost. Futures have standardized sizes and expiration dates, which leaves some basis risk, and put options require a premium to be paid up front.'),
+  b(10, INSTR,
+    'An investor buys an asset for 22.50 and writes a call option on it with an exercise price of 31.55 for a premium of 7.66. The maximum profit per unit of this covered call position is closest to:',
+    [
+      '14.84',
+      '16.71',
+      '30.16',
+    ], 'B',
+    'The call caps the gain on the asset at the exercise price. The maximum profit is reached when the asset price is at or above 31.55:\n\n$$\\text{Maximum profit} = (X - S_0) + c_0 = (31.55 - 22.50) + 7.66 = 16.71$$\n\n14.84 (22.50 − 7.66) is the breakeven price, not a profit, and 30.16 adds the premium to the cost of the asset.'),
 ])
 
 // ---------------------------------------------------------------- Mock C
@@ -159,6 +238,38 @@ export const derivativesMockC = mock(T, 'C', TITLE, [
       'buying a put and selling the underlying short.',
     ], 'A',
     'Put–call parity: $c_0 = p_0 + S_0 - \\dfrac{K}{(1 + r)^T}$. A long call is replicated by a long put, a long position in the underlying and a short risk-free bond (borrowing) with face value equal to the strike price.'),
+  c(7, FWD,
+    'An off-market forward contract is most likely a forward contract that:',
+    [
+      'has a nonzero value at initiation.',
+      'is traded outside regular market hours.',
+      'is entered into to offset an existing forward position.',
+    ], 'A',
+    'A forward contract normally has zero value at initiation because the forward price is set so that neither party pays anything. An off-market forward is set at a price that differs from the market forward price, so it has a nonzero value at initiation and one party compensates the other (for example with an upfront payment). Offsetting an existing position with a new forward is a different transaction.'),
+  c(8, PCP,
+    'Which combination of positions creates a synthetic long position in a risk-free bond that pays the exercise price at expiration?',
+    [
+      'A long put, a long position in the underlying and a short call.',
+      'A long call, a long position in the underlying and a short put.',
+      'A short put, a short position in the underlying and a long call.',
+    ], 'A',
+    'Rearranging put–call parity gives $\\dfrac{X}{(1 + r)^T} = p_0 + S_0 - c_0$. Holding the underlying and a put and writing a call pays exactly $X$ at expiration: if $S_T > X$ the gain on the underlying is offset by the loss on the call, and if $S_T < X$ the put pays $X - S_T$. The third combination is the mirror image: it creates a synthetic short position in the bond, equivalent to borrowing.'),
+  c(9, INSTR,
+    'An investor buys 100 shares at 65 per share and one put option on 100 shares with an exercise price of 55, paying a premium of 2 per share. At expiration the shares trade at 58 and the investor sells them. The net profit of the position is closest to:',
+    [
+      '−1,200',
+      '−900',
+      '−700',
+    ], 'B',
+    'The put expires worthless because the share price (58) is above the exercise price (55).\n\nLoss on the shares: $(58 - 65) \\times 100 = -700$. Premium paid: $2 \\times 100 = 200$.\n\nNet profit $= -700 - 200 = -900$. −700 ignores the premium, and −1,200 is the maximum possible loss, reached only if the shares end at or below 55.'),
+  c(10, CARRY,
+    'The present value of a commodity\'s storage costs is greater than the present value of its convenience yield. Compared with the spot price compounded at the risk-free rate, the commodity\'s forward price is most likely:',
+    [
+      'higher.',
+      'the same.',
+      'lower.',
+    ], 'A',
+    'The forward price reflects the cost of carry:\n\n$$F_0 = \\left(S_0 + PV(\\text{storage costs}) - PV(\\text{convenience yield})\\right)(1 + r)^T$$\n\nWhen storage costs exceed the convenience yield, the net cost of carrying the commodity (beyond interest) is positive, so the forward price is above $S_0(1 + r)^T$. For example, with $S_0 = 100$, $r = 5\\%$, $T = 1$, storage costs of 4 and a convenience yield of 1 (present values), $F_0 = 103 \\times 1.05 = 108.15$, against 105 for the compounded spot price.'),
 ])
 
 // ---------------------------------------------------------------- Mock D
@@ -192,4 +303,36 @@ export const derivativesMockD = mock(T, 'D', TITLE, [
     'A company has issued a fixed-rate bond and wants to convert its interest payments to floating rate. It should most likely enter into an interest rate swap in which it:',
     ['pays fixed and receives floating.', 'receives fixed and pays floating.', 'pays floating and receives floating.'], 'B',
     'Receiving fixed in the swap offsets the fixed coupons the company pays on its bond, and paying floating leaves it with a net floating-rate obligation. A company with floating-rate debt that wants fixed payments would do the opposite.'),
+  d(7, PCP,
+    'European calls and puts with an exercise price of 65 expire in 150 days. The underlying trades at 68 and makes no payments during the life of the options. The risk-free rate is 4.0% (annual compounding). The call trades at 7 and the put at 6. Based on put–call parity, the call option is most likely:',
+    [
+      'overpriced.',
+      'underpriced.',
+      'fairly priced.',
+    ], 'B',
+    'Put–call parity implies a synthetic call value of:\n\n$$c_0 = p_0 + S_0 - \\frac{X}{(1 + r)^T} = 6 + 68 - \\frac{65}{1.04^{150/365}} = 6 + 68 - 63.96 = 10.04$$\n\nThe call trades at 7, below its parity value of 10.04, so it is underpriced. An arbitrageur would buy the call and sell the synthetic call (sell the put, sell the underlying short and invest the present value of the exercise price).'),
+  d(8, FWD,
+    'A company with a floating-rate bank loan wants to protect itself against rising interest rates and enters into a forward rate agreement (FRA) at a rate of 6.50%. At expiration the reference rate is 7.35%. The company most likely took the:',
+    [
+      'long position and receives a payment at settlement.',
+      'short position and makes a payment at settlement.',
+      'short position and receives a payment at settlement.',
+    ], 'A',
+    'The long side of an FRA pays the fixed FRA rate and receives the reference rate, so it gains when interest rates rise. That gain offsets the higher interest the company pays on its floating-rate loan. Here the reference rate (7.35%) is above the FRA rate (6.50%), so the long position receives a payment at settlement. The short side loses when rates rise.'),
+  d(9, OPT,
+    'An investor pays 0.08 for a three-month call option with an exercise price of 1.32. The underlying currently trades at 1.35. Is the option in the money, and what is the breakeven price of the underlying at expiration?',
+    [
+      'No; 1.27',
+      'Yes; 1.40',
+      'Yes; 1.43',
+    ], 'B',
+    'The underlying (1.35) is above the exercise price (1.32), so the call is in the money, with an intrinsic value of 0.03. The buyer breaks even when the payoff equals the premium: $S_T = X + c_0 = 1.32 + 0.08 = 1.40$. 1.43 adds the premium to the current price instead of the exercise price, and 1.27 subtracts it.'),
+  d(10, INSTR,
+    'An investor sells a put option with an exercise price of 34 for a premium of 4 when the underlying trades at 36. At expiration the underlying trades at 37. The profit of the option seller is closest to:',
+    [
+      '0',
+      '4',
+      '7',
+    ], 'B',
+    'The put expires worthless because the underlying (37) is above the exercise price (34), so the seller pays nothing: $-\\max(0, X - S_T) = 0$. The seller keeps the premium:\n\n$$\\text{Profit} = p_0 - \\max(0, X - S_T) = 4$$\n\nThis is also the maximum profit of a short put. 7 wrongly adds the 3 by which the put is out of the money.'),
 ])

@@ -1,4 +1,5 @@
 import { mock, questionFactory } from './helpers'
+// Questions 9 to 12 of each mock: adapted from the FinQuiz CFA Level I Mock Exams (June 2016), used with permission; answers recomputed and checked against the 2027 curriculum.
 
 // Questions originales CharterPath, Corporate Issuers, mocks A à D.
 
@@ -71,6 +72,38 @@ export const corporateMockA = mock(T, 'A', TITLE, [
     'A company that connects buyers and sellers through its digital marketplace and earns a fee on each transaction is best described as following a:',
     ['platform business model.', 'vertically integrated model.', 'licensing model.'], 'A',
     'A platform (marketplace) business creates value by facilitating interactions between different groups of users and typically benefits from network effects: the more buyers there are, the more attractive it is to sellers, and vice versa.'),
+  a(9, WC,
+    'A company wants to raise cash without disrupting its normal operations. Which of the following is most likely a primary source of liquidity?',
+    [
+      'Cash held in operating bank accounts.',
+      'A newly negotiated debt contract with a bank.',
+      'Filing for bankruptcy protection and reorganization.',
+    ], 'A',
+    'Primary sources of liquidity are the resources a company uses in the ordinary course of business, such as cash in bank accounts, trade credit and short-term funds. Using them does not change the company\'s operating or financial position. Secondary sources, such as negotiating new debt contracts, selling assets or reorganizing under bankruptcy protection, can change the company\'s financial position and may signal distress.'),
+  a(10, CAPEX,
+    'A company with 150 million shares outstanding, trading at 85.00 per share, announces a plan to invest in a large new warehouse facility. Right after the announcement the share price rises to 86.70, and no other expectations about the company have changed. Assuming an efficient market, the net present value of the project is closest to:',
+    [
+      '170 million',
+      '255 million',
+      '260 million',
+    ], 'B',
+    'If the price change reflects only the project, the market is capitalizing its NPV:\n\n$$NPV = (86.70 - 85.00) \\times 150 \\text{ million} = 255 \\text{ million}$$\n\nThe other options do not correspond to the change in the company\'s total market value.'),
+  a(11, STRUCT,
+    'Rector Inc. is financed with equity and debt. The market value of its equity is 2.0 million and its equity beta is 1.2. It has bonds with a face value of 4 million, an 8% annual coupon paid semiannually, a yield to maturity of 9% and 5 years to maturity. The tax rate is 25%, the risk-free rate is 2% and the equity risk premium is 4%. Rector\'s weighted average cost of capital (WACC) is closest to:',
+    [
+      '6.27%',
+      '6.77%',
+      '8.25%',
+    ], 'B',
+    'Cost of equity (CAPM): $2\\% + 1.2 \\times 4\\% = 6.8\\%$. After-tax cost of debt: $9\\% \\times (1 - 0.25) = 6.75\\%$.\n\nMarket value of the debt: ten semiannual payments of 160,000 and 4,000,000 at maturity, discounted at 4.5% per period, give about 3.84 million. Weights: debt 3.84 / 5.84 = 65.8%, equity 34.2%.\n\n$$WACC = 0.342 \\times 6.8\\% + 0.658 \\times 6.75\\% = 6.77\\%$$\n\n8.25% ignores the tax shield on debt, and 6.27% uses the 8% coupon rate instead of the yield to maturity as the cost of debt.'),
+  a(12, GOV,
+    'Which of the following corporate policies is most consistent with strong corporate governance?',
+    [
+      'Restricting the repricing of executive stock options.',
+      'Making basic salary the largest part of executive compensation.',
+      'Setting up a company fund to finance the medical treatment of a senior manager\'s relative.',
+    ], 'A',
+    'Repricing options that are out of the money lowers their strike price and removes the link between management pay and long-term performance, so restricting it supports good governance. Compensation should be mostly performance-based to align managers with shareholders, not dominated by fixed salary. Using company funds for a manager\'s family is a personal use of shareholder assets, which governance codes prohibit.'),
 ])
 
 // ---------------------------------------------------------------- Mock B
@@ -121,6 +154,53 @@ export const corporateMockB = mock(T, 'B', TITLE, [
     'A company with stable cash flows and a large base of tangible assets most likely:',
     ['has a lower debt capacity.', 'has a higher debt capacity.', 'cannot benefit from the tax deductibility of interest.'], 'B',
     'Stable cash flows make debt service more predictable, and tangible assets can serve as collateral and keep their value in distress. Both increase the amount of debt a company can prudently carry.'),
+  b(9, WC,
+    'Exhibit 1 summarizes key results for a steel processor. Between 2012 and 2013, the company\'s days payables outstanding most likely:',
+    [
+      'increased.',
+      'decreased.',
+      'remained constant.',
+    ], 'A',
+    'The cash conversion cycle is $DSO + DIO - DPO$, so $DPO = DSO + DIO - CCC$.\n\n2013: DSO = 50 / (100 / 365) = 182.5 days; DIO = 40 / (65 / 365) = 224.6 days; DPO = 182.5 + 224.6 − 65 = 342.1 days.\n\n2012: DSO = 70 / (150 / 365) = 170.3 days; DIO = 25 / (50 / 365) = 182.5 days; DPO = 170.3 + 182.5 − 83 = 269.8 days.\n\nDays payables outstanding rose from about 270 to about 342.',
+    [
+      {
+        kind: 'table',
+        title: 'Exhibit 1: Key financial results (millions)',
+        columns: ['Item', '2013', '2012'],
+        rows: [
+          ['Credit sales', 100, 150],
+          ['Cost of goods sold', 65, 50],
+          ['Accounts receivable', 50, 70],
+          ['Inventory', 40, 25],
+          ['Cash conversion cycle (days)', 65, 83],
+        ],
+        align: ['left', 'right', 'right'],
+      },
+    ]),
+  b(10, CAPEX,
+    'Line Corporation will invest €100 million in a new research facility that is expected to generate cash flows of €30 million per year for eight years. Its weighted average cost of capital is 7.5%. Line has 5 million shares outstanding, priced at €26.50. Assuming the market has not yet reflected the project and no other information changes, the impact of the investment on Line\'s share price is most likely:',
+    [
+      'an increase of €15.14.',
+      'an increase of €35.14.',
+      'an increase of €41.64.',
+    ], 'A',
+    'The eight-year annuity of 30 million at 7.5% has a present value of $30 \\times 5.8573 = 175.72$ million, so:\n\n$$NPV = 175.72 - 100 = 75.72 \\text{ million}$$\n\nThe share price should rise by the NPV per share: $75.72 / 5 = 15.14$, that is €15.14. €35.14 is the present value of the inflows per share (ignoring the investment), and €41.64 is the new share price, not the change.'),
+  b(11, STRUCT,
+    'A company has noncallable, nonconvertible preferred stock that was issued at 38.50 per share. It pays a dividend of 1.50 per share, the stock currently yields 5%, and the company\'s WACC is 10%. The current price of the preferred share is closest to:',
+    [
+      '15.00',
+      '30.00',
+      '38.50',
+    ], 'B',
+    'Preferred stock with a fixed dividend is a perpetuity, so its price equals the dividend divided by the market yield:\n\n$$P = \\frac{1.50}{0.05} = 30.00$$\n\nThe issue price (38.50) is a historical value, and dividing by the WACC (1.50 / 0.10 = 15.00) uses the wrong discount rate.'),
+  b(12, GOV,
+    'Which of the following practices is least consistent with strong corporate governance?',
+    [
+      'Board members are held accountable for decisions taken on the advice of external consultants.',
+      'Directors of a manufacturing company occasionally receive fees from the company for investment advice outside their board duties.',
+      'The roles of board chair and CEO are held by one person, and an independent lead director is appointed.',
+    ], 'B',
+    'Directors should not receive compensation or benefits from the company for services outside their board role, because this can compromise their independence. Holding directors accountable for decisions taken on outside advice is good practice. Combining the roles of chair and CEO is less than ideal, but governance codes accept it when a lead independent director provides objective oversight.'),
 ])
 
 // ---------------------------------------------------------------- Mock C
@@ -199,6 +279,69 @@ export const corporateMockC = mock(T, 'C', TITLE, [
     'A software company offers a basic version of its product free of charge and charges for advanced features. This pricing approach is best described as:',
     ['freemium.', 'razor-and-blades.', 'cost-plus pricing.'], 'A',
     'Freemium gives a basic product away to build a large user base, and converts a fraction of users to paid tiers. Razor-and-blades sells a base product cheaply and profits on consumables; cost-plus adds a margin to costs.'),
+  c(9, WC,
+    'Exhibit 1 shows selected data for a manufacturer. The quick ratio differs from the current ratio only by excluding inventory. Between 2012 and 2013, the company\'s days of inventory on hand most likely:',
+    [
+      'shortened by about 45 days.',
+      'lengthened by about 45 days.',
+      'shortened by about 4 days.',
+    ], 'A',
+    'The difference between the current ratio and the quick ratio equals inventory divided by current liabilities.\n\n2013: inventory = (0.8 − 0.5) × 30.5 = 9.15 million; days of inventory = 9.15 / (15.6 / 365) = 214.1 days.\n\n2012: inventory = (1.2 − 0.8) × 32.7 = 13.08 million; days of inventory = 13.08 / (18.4 / 365) = 259.5 days.\n\nDays of inventory on hand fell by about 45 days.',
+    [
+      {
+        kind: 'table',
+        title: 'Exhibit 1: Selected data',
+        columns: ['Item', '2013', '2012'],
+        rows: [
+          ['Current ratio', 0.8, 1.2],
+          ['Quick ratio', 0.5, 0.8],
+          ['Current liabilities (millions)', 30.5, 32.7],
+          ['Cost of goods sold (millions)', 15.6, 18.4],
+        ],
+        align: ['left', 'right', 'right'],
+      },
+    ]),
+  c(10, CAPEX,
+    'A company compares two mutually exclusive projects of different scale. Its required rate of return is exactly equal to the crossover rate of the two NPV profiles, and the IRR of project A is 7 percentage points lower than the IRR of project B. The company should most likely:',
+    [
+      'choose project A.',
+      'choose project B.',
+      'be indifferent between the two projects.',
+    ], 'C',
+    'The crossover rate is the discount rate at which the two projects have the same NPV. At that rate the NPVs are equal, so the NPV criterion favors neither project, whatever their IRRs. The difference between the IRRs does not matter for this decision.'),
+  c(11, STRUCT,
+    'An analyst assesses a company that is financed with 75% common equity and 25% preferred stock, and has no debt. Exhibit 1 shows the data. The company\'s WACC is closest to:',
+    [
+      '11.99%',
+      '12.49%',
+      '12.90%',
+    ], 'C',
+    'Cost of common equity (CAPM): $4.0\\% + 1.45 \\times 7.0\\% = 14.15\\%$. Cost of preferred stock: current dividend / current price = 5.50 / 60 = 9.17%. Preferred dividends are not tax deductible, so there is no tax adjustment.\n\n$$WACC = 0.75 \\times 14.15\\% + 0.25 \\times 9.17\\% = 12.90\\%$$\n\n12.49% uses the five-year average dividend instead of the current one, and 11.99% wrongly adjusts the cost of preferred stock for taxes.',
+    [
+      {
+        kind: 'table',
+        title: 'Exhibit 1: Company data',
+        columns: ['Item', 'Value'],
+        rows: [
+          ['Current preferred dividend per share', '5.50'],
+          ['Five-year average preferred dividend per share', '4.50'],
+          ['Current preferred share price', '60.00'],
+          ['Equity beta', '1.45'],
+          ['Risk-free rate', '4.0%'],
+          ['Equity risk premium', '7.0%'],
+          ['Tax rate', '40%'],
+        ],
+        align: ['left', 'right'],
+      },
+    ]),
+  c(12, WC,
+    'A company buys on credit terms of 4/5 net 30 and pays its invoices on day 15. The supplier changes the terms to 3/8 net 30, and the company keeps paying on day 15. The effective annual cost of this trade credit will most likely:',
+    [
+      'increase.',
+      'decrease.',
+      'stay the same.',
+    ], 'A',
+    'Paying on day 15 means giving up the discount, so the cost is the annualized return implied by paying later instead of taking the discount.\n\nTerms 4/5 net 30 (10 days beyond the discount period): $\\left(1 + \\dfrac{0.04}{0.96}\\right)^{365/10} - 1 = 343.7\\%$\n\nTerms 3/8 net 30 (7 days beyond the discount period): $\\left(1 + \\dfrac{0.03}{0.97}\\right)^{365/7} - 1 = 389.5\\%$\n\nThe smaller discount is now given up for a shorter extra period, which raises the annualized cost.'),
 ])
 
 // ---------------------------------------------------------------- Mock D
@@ -259,4 +402,36 @@ export const corporateMockD = mock(T, 'D', TITLE, [
       'The company\'s share price performance over the past year.',
     ], 'C',
     'A business model describes who the customers are, what value is offered to them, how it is delivered (channels, value chain) and how the company earns money (pricing, revenue model). Past share price performance is an outcome, not an element of the business model.'),
+  d(9, WC,
+    'A company\'s operating cycle lengthened this year. Which of the following is the most likely reason?',
+    [
+      'The inventory balance decreased.',
+      'The company took advantage of early-payment discounts offered by its suppliers.',
+      'The average number of days taken to collect payments from customers increased.',
+    ], 'C',
+    'The operating cycle equals days of inventory on hand plus days of sales outstanding, so it lengthens when customers pay more slowly or when inventory is held longer. A lower inventory balance would shorten it. Paying suppliers earlier affects days payables outstanding, which is part of the cash conversion cycle but not of the operating cycle.'),
+  d(10, CAPEX,
+    'An analyst makes two comments on the principles of capital budgeting. Comment 1: "Financing costs, such as interest, should be deducted from the project\'s cash flows in addition to using a required rate of return." Comment 2: "Cash flows should be incremental and based on opportunity costs." Which comment is most likely correct?',
+    [
+      'Only Comment 1.',
+      'Only Comment 2.',
+      'Both comments.',
+    ], 'B',
+    'Financing costs are not deducted from project cash flows: they are already reflected in the required rate of return, so deducting them would count them twice. Comment 2 is correct: project cash flows are incremental, measured as the company\'s cash flows with the project minus those without it, and they include opportunity costs such as the value of an existing asset that the project would use.'),
+  d(11, CAPEX,
+    'Which of the following statements about the NPV and payback period methods is most accurate?',
+    [
+      'They always give the same ranking of projects.',
+      'NPV is a better measure of project liquidity than payback.',
+      'The payback period can lead to accepting a project with a negative NPV.',
+    ], 'C',
+    'Payback ignores the time value of money and every cash flow after the payback date. For example, a project that costs 100 and returns 100 in year 1 pays back within one year, but at a 10% discount rate its NPV is −9.09. Payback is a measure of liquidity, while NPV measures the value added, so the two methods can rank projects differently.'),
+  d(12, STRUCT,
+    'In the calculation of a company\'s weighted average cost of capital, the component cost that is adjusted for the tax deductibility of the payments is the cost of:',
+    [
+      'debt.',
+      'preferred stock.',
+      'common equity.',
+    ], 'A',
+    'Interest on debt is tax deductible, so the after-tax cost of debt is $r_d(1 - t)$. Dividends on preferred and common stock are paid out of after-tax profit, so their costs are not adjusted for a tax shield.'),
 ])
