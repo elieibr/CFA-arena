@@ -125,6 +125,16 @@ export const courses = [
         "name": "Combination Formula",
         "formula": "nCr = n! / [(n - r)! x r!]",
         "explanation": "Number of ways to choose r items from n when order does not matter."
+      },
+      {
+        "name": "Expected Value and Variance of a Discrete Distribution",
+        "formula": "E(X) = Sum of p(i) x X(i); Variance = Sum of p(i) x (X(i) - E(X))^2",
+        "explanation": "Probability-weighted mean and dispersion of the possible outcomes."
+      },
+      {
+        "name": "Confidence Interval for a Mean",
+        "formula": "x-bar +/- z x (sigma / sqrt(n))",
+        "explanation": "Use the t-value with n - 1 degrees of freedom when the population variance is unknown."
       }
     ],
     "definitions": [
@@ -167,6 +177,34 @@ export const courses = [
       {
         "term": "Coefficient of Determination (R-squared)",
         "definition": "The proportion of the variation in the dependent variable explained by the independent variable in a regression."
+      },
+      {
+        "term": "Supervised Learning",
+        "definition": "Machine learning in which a model is trained on labeled data, so that it learns to predict a known outcome (for example default or no default)."
+      },
+      {
+        "term": "Unsupervised Learning",
+        "definition": "Machine learning that finds structure, such as clusters, in data that carry no labeled outcome."
+      },
+      {
+        "term": "Overfitting",
+        "definition": "A model that fits noise in the training data, so it scores very well in-sample but poorly on new data."
+      },
+      {
+        "term": "Hallucination",
+        "definition": "A plausible-sounding but unsupported output produced by a large language model, which must be checked against the source."
+      },
+      {
+        "term": "Monte Carlo Simulation",
+        "definition": "A technique that draws many random values from the assumed distributions of the inputs to produce a distribution of outcomes; its output is only as good as those assumptions."
+      },
+      {
+        "term": "Scenario Analysis",
+        "definition": "The study of a limited number of defined cases, such as base, optimistic and pessimistic, usually with assigned probabilities."
+      },
+      {
+        "term": "Bootstrap",
+        "definition": "A resampling method that repeatedly draws samples with replacement from the observed data to estimate the sampling distribution of a statistic."
       }
     ]
   },
@@ -540,6 +578,26 @@ export const courses = [
         "name": "Expected Holding Period Return",
         "formula": "(D_1 + P_1 - P_0) / P_0",
         "explanation": "One-period return from dividends plus price appreciation."
+      },
+      {
+        "name": "CAPM Required Return",
+        "formula": "r = Rf + Beta x ERP",
+        "explanation": "The equity risk premium (ERP) is already the market return minus the risk-free rate."
+      },
+      {
+        "name": "Market Model",
+        "formula": "R(i) = alpha + beta x R(market) + error",
+        "explanation": "A statistical relationship estimated from past returns; unlike the CAPM it has an intercept."
+      },
+      {
+        "name": "Multifactor Required Return",
+        "formula": "r = Rf + Sum of beta(k) x premium(k)",
+        "explanation": "Each factor premium is multiplied by the stock's sensitivity to that factor."
+      },
+      {
+        "name": "Forward-Looking Equity Risk Premium",
+        "formula": "ERP = Dividend yield + Expected growth - Risk-free rate",
+        "explanation": "Expected market return is the dividend yield plus long-term growth."
       }
     ],
     "definitions": [
@@ -582,6 +640,26 @@ export const courses = [
       {
         "term": "Required Rate of Return",
         "definition": "The minimum return an investor demands for holding a security given its risk."
+      },
+      {
+        "term": "Porter's Five Forces",
+        "definition": "A framework for industry analysis: threat of new entrants, bargaining power of suppliers and of buyers, threat of substitutes, and rivalry among existing competitors."
+      },
+      {
+        "term": "PESTLE Analysis",
+        "definition": "A checklist of the political, economic, social, technological, legal and environmental factors that affect an industry or a company."
+      },
+      {
+        "term": "Capital Asset Pricing Model (CAPM)",
+        "definition": "A single-factor model in which required return equals the risk-free rate plus beta times the equity risk premium."
+      },
+      {
+        "term": "Multifactor Model",
+        "definition": "A model in which the expected return is the risk-free rate plus the sum of each factor's beta times that factor's risk premium (for example market, size and value)."
+      },
+      {
+        "term": "Sell-Side Research Report",
+        "definition": "A report published by a brokerage firm with a rating and target price; it can be affected by conflicts of interest such as an investment banking relationship."
       }
     ]
   },
