@@ -15,11 +15,11 @@ export const ethicsQuestions: Question[] = [
     id: 'eth-001',
     topic_id: 'ethical-standards',
     question_text: 'Sarah Mitchell, CFA, works as a portfolio manager at Greenfield Investments. She discovers that her firm\'s compliance procedures do not adequately prevent the use of material nonpublic information. Mitchell reports this deficiency to her supervisor, who takes no action. According to the CFA Institute Standards of Professional Conduct, which of the following actions is least appropriate for Mitchell?',
-    option_a: 'Continue working at the firm while documenting her concerns in writing',
-    option_b: 'Dissociate from the firm by resigning her position',
-    option_c: 'Report the violation directly to CFA Institute before exhausting internal remedies',
+    option_a: 'Escalate the concern in writing to the firm\'s compliance department or senior management and keep a record of it',
+    option_b: 'Dissociate from the activity and, if the firm still does not remedy the problem, consider resigning from the firm',
+    option_c: 'Keep managing client portfolios as usual and take no further step after her supervisor\'s inaction',
     correct_answer: 'C',
-    explanation: 'Under Standard I(A) Knowledge of the Law, members must first attempt to resolve violations through internal channels before reporting externally. Mitchell should dissociate from the activity or firm if internal remedies fail, but reporting directly to CFA Institute without exhausting internal options is premature.',
+    explanation: 'Standard I(A) Knowledge of the Law requires members to dissociate from any activity they know or suspect to violate laws, rules or regulations. The Standards recommend that a member who suspects a deficiency first take the matter to supervisors or compliance and, if the firm does not respond, escalate it to senior management and dissociate from the activity, which may mean leaving the firm. Reporting a violation to regulators or CFA Institute is permitted and encouraged, but I(A) does not make it a requirement and does not require a member to exhaust every internal remedy first. The least appropriate course is to carry on as before after the supervisor has done nothing, because the member then remains associated with the violation.',
     difficulty: 2
   },
   {

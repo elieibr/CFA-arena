@@ -201,12 +201,12 @@ export const quantAdvancedQuestions: Question[] = [
   {
     id: 'quant-adv-43',
     topic_id: 'quantitative-methods',
-    question_text: 'An analyst estimates a time series model: Rt = 0.003 + 0.65Rt-1 + εt. The long-run mean of this AR(1) process and its condition for covariance stationarity are:',
-    option_a: 'Long-run mean = 0.003; stationary only if the lag coefficient equals exactly 1.0.',
-    option_b: 'Long-run mean = 0.003/0.35 ≈ 0.86%; stationary because |0.65| < 1.',
-    option_c: 'Long-run mean = 0.65; stationary because the intercept is positive.',
+    question_text: 'A sample of 36 monthly returns has a mean of 1.2% and a standard deviation of 3.0%. An analyst tests H0: μ = 0 against Ha: μ ≠ 0 at the 5% significance level, using a t-test (critical value about 2.03 for 35 degrees of freedom). The test statistic and the conclusion are:',
+    option_a: 't = 0.40; fail to reject H0, because the statistic is below the critical value',
+    option_b: 't = 2.40; reject H0, because the statistic exceeds the critical value of about 2.03',
+    option_c: 't = 2.40; fail to reject H0, because the critical value at the 5% level is 2.58',
     correct_answer: 'B',
-    explanation: 'For AR(1): Rt = b0 + b1×Rt-1 + εt, the long-run mean (mean-reverting level) = b0/(1-b1) = 0.003/(1-0.65) = 0.003/0.35 = 0.857% ≈ 0.86%. Covariance stationarity requires |b1| < 1 — here |0.65| < 1, so the process is stationary and mean-reverting. If |b1| = 1, we have a unit root (random walk), which is non-stationary. The intercept sign is irrelevant to stationarity.',
+    explanation: 'Standard error = 3.0% / √36 = 0.5%. t = (1.2% - 0) / 0.5% = 2.40. The critical value for 35 degrees of freedom at the 5% level (two-tailed) is about 2.03, and 2.40 is larger, so H0 is rejected: the mean return is statistically different from zero. 2.58 is the critical value of the normal distribution at the 1% level, not the t critical value at 5%; and 0.40 results from dividing by the standard deviation without scaling by the square root of the sample size.',
     difficulty: 3
   },
   {

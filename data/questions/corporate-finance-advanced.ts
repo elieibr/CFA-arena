@@ -14,12 +14,12 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
   {
     id: 'cf-adv-1',
     topic_id: 'corporate-issuers',
-    question_text: 'Apex Capital is evaluating two mutually exclusive projects with the following cash flows: Project X: Year 0: -$500,000; Years 1-5: $140,000/year. Project Y: Year 0: -$300,000; Years 1-3: $130,000/year. The cost of capital is 9%. Which project should be selected and why?',
-    option_a: 'Project X because it has a longer life and generates more total cash flows.',
-    option_b: 'Project Y because it has a higher IRR and faster payback period.',
-    option_c: 'The projects cannot be directly compared without adjusting for the difference in project lives using either the replacement chain or equivalent annual annuity method.',
+    question_text: 'Apex Capital is evaluating two mutually exclusive projects, each of which can be repeated indefinitely with the same cash flows. Project X: Year 0: -$500,000; Years 1-5: $140,000/year. Project Y: Year 0: -$300,000; Years 1-3: $130,000/year. The cost of capital is 9%. Which project should be selected and why?',
+    option_a: 'Project X, because it has the higher NPV ($44,551 against $29,068).',
+    option_b: 'Project X, because it has a longer life and generates more total cash flows.',
+    option_c: 'Project Y, because with repetition its equivalent annual annuity (about $11,484) is slightly higher than Project X\'s (about $11,454).',
     correct_answer: 'C',
-    explanation: 'When comparing mutually exclusive projects with different lives, direct NPV comparison is misleading because it ignores the reinvestment opportunity at the end of the shorter project. Two methods resolve this: (1) Replacement chain — replicate projects until they end at the same time (LCM of lives = 15 years), then compare NPVs. (2) Equivalent Annual Annuity (EAA) — convert each project NPV to an annual annuity and choose the higher EAA. Simply choosing based on total cash flows (A) or IRR/payback (B) ignores the time value of money and reinvestment opportunities.',
+    explanation: 'Projects with different lives cannot be ranked on raw NPV, because the shorter project can be repeated. Project X: NPV = 140,000 × 3.8897 - 500,000 = $44,551, and EAA = 44,551 / 3.8897 = $11,454. Project Y: NPV = 130,000 × 2.5313 - 300,000 = $29,068, and EAA = 29,068 / 2.5313 = $11,484. The EAA converts each NPV to an annual amount, so the projects can be compared; Y has the higher EAA. The replacement chain method (repeating both over 15 years) leads to the same ranking. Choosing on total cash flows or on NPV alone ignores the difference in lives and the time value of money.',
     difficulty: 3
   },
   {
@@ -312,11 +312,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-28',
     topic_id: 'corporate-issuers',
     question_text: 'Which of the following correctly describes the difference between economic income and accounting income in the context of capital budgeting?',
-    option_a: 'Economic income equals accounting income plus depreciation minus the decline in economic value of assets.',
+    option_a: 'Economic income equals accounting income minus the decline in economic value of assets, with no adjustment for accounting depreciation.',
     option_b: 'Economic income = Cash flow - Economic depreciation, where economic depreciation = decline in present value of remaining cash flows.',
     option_c: 'Economic income is always higher than accounting income because it excludes non-cash depreciation charges.',
     correct_answer: 'B',
-    explanation: 'Economic income = Cash flow - Economic depreciation. Economic depreciation = Change (decline) in PV of future cash flows = PV(beginning of period) - PV(end of period). This differs from accounting depreciation (historical cost allocation). Economic income properly measures value creation because it reflects the true decline in asset value, not arbitrary accounting depreciation schedules. Example: a bond\'s economic income = coupon received - (PV at beginning - PV at end). If rates are stable, PV doesn\'t change much, so economic depreciation ≈ 0 for a bond, and economic income ≈ coupon. Option A conflates the components incorrectly. Option C is wrong — economic income can be lower.',
+    explanation: 'Economic income = Cash flow - Economic depreciation. Economic depreciation = Change (decline) in PV of future cash flows = PV(beginning of period) - PV(end of period). This differs from accounting depreciation (historical cost allocation). Economic income properly measures value creation because it reflects the true decline in asset value, not arbitrary accounting depreciation schedules. Example: a bond\'s economic income = coupon received - (PV at beginning - PV at end). If rates are stable, PV doesn\'t change much, so economic depreciation ≈ 0 for a bond, and economic income ≈ coupon. Economic income can be reconciled to accounting income: economic income = accounting income + accounting depreciation - economic depreciation. Economic income is not always higher than accounting income, because it depends on how fast the asset\'s value really declines.',
     difficulty: 3
   },
   {

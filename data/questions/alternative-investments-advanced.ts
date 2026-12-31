@@ -311,12 +311,12 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
   {
     id: 'ai-adv-28',
     topic_id: 'alternative-investments',
-    question_text: 'A global macro hedge fund takes the following position: Long €100M vs USD (expecting Euro strength), Short $50M Japanese equities (expecting Japan weakness), Long $75M US Treasuries (expecting US rates to fall). After 3 months: EUR/USD falls -3%, Japanese equities rise +8%, US 10Y yields rise +50bps (bond loss -4%). The approximate P&L is closest to:',
+    question_text: 'A global macro hedge fund takes the following position: Long €100M vs USD (EUR/USD = 1.00 at entry, so €100M = $100M) (expecting Euro strength), Short $50M Japanese equities (expecting Japan weakness), Long $75M US Treasuries (expecting US rates to fall). After 3 months: EUR/USD falls -3%, Japanese equities rise +8%, US 10Y yields rise +50bps (bond loss -4%). The approximate P&L is closest to:',
     option_a: 'Loss of approximately -$10M',
     option_b: 'Gain of approximately +$2M',
     option_c: 'Loss of approximately -$14M',
     correct_answer: 'A',
-    explanation: 'Global macro P&L calculation: Position 1 - Long EUR vs USD: Size = €100M ≈ $100M equivalent at entry. EUR/USD falls -3% → Loss = $100M × 3% = -$3M. Position 2 - Short Japanese equities: Size = $50M short. Japan equities rise +8% → Loss on short = $50M × 8% = -$4M. Position 3 - Long US Treasuries: Size = $75M long bonds. Yields rise +50bps → price falls ≈ -4% → Loss = $75M × 4% = -$3M. Total P&L = -$3M - $4M - $3M = -$10M. All three macro views were WRONG: EUR weakened, Japan strengthened, US rates rose. This illustrates global macro risk: directional bets on macro variables with potential for significant losses if views are incorrect. Unlike relative value strategies, global macro takes directional risk across currencies, rates, commodities, and equity indices.',
+    explanation: 'Global macro P&L calculation: Position 1 - Long EUR vs USD: Size = €100M, which equals $100M at the entry rate of 1.00. EUR/USD falls -3% → Loss = $100M × 3% = -$3M. Position 2 - Short Japanese equities: Size = $50M short. Japan equities rise +8% → Loss on short = $50M × 8% = -$4M. Position 3 - Long US Treasuries: Size = $75M long bonds. Yields rise +50bps → price falls ≈ -4% → Loss = $75M × 4% = -$3M. Total P&L = -$3M - $4M - $3M = -$10M. All three macro views were WRONG: EUR weakened, Japan strengthened, US rates rose. This illustrates global macro risk: directional bets on macro variables with potential for significant losses if views are incorrect. Unlike relative value strategies, global macro takes directional risk across currencies, rates, commodities, and equity indices.',
     difficulty: 3
   },
   {

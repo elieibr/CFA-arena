@@ -311,12 +311,12 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-28',
     topic_id: 'fixed-income',
-    question_text: 'Portfolio manager Amara Osei is comparing sovereign bonds from two emerging market countries: Country A: 10-year bond yielding 7.5%, S&P rating BB+, CDS spread 280bps. Country B: 10-year bond yielding 9.2%, S&P rating B+, CDS spread 520bps. US 10-year Treasury yields 4.0%. Which country offers better risk-adjusted compensation based on spread per unit of credit risk?',
-    option_a: 'Country A — lower spread but proportionally lower default risk creates better Sharpe-like ratio.',
+    question_text: 'Portfolio manager Amara Osei is comparing sovereign bonds from two emerging market countries: Country A: 10-year bond yielding 7.5%, S&P rating BB+, CDS spread 280bps. Country B: 10-year bond yielding 9.2%, S&P rating B+, CDS spread 520bps. US 10-year Treasury yields 4.0%. Which country offers better risk-adjusted compensation based on yield spread over Treasuries per unit of credit risk, measured by the CDS spread?',
+    option_a: 'Country A, because its yield spread over Treasuries is 1.25 times its CDS spread, against 1.00 times for Country B, so it earns more spread per unit of credit risk.',
     option_b: 'Country B — higher spread more than compensates for higher credit risk.',
     option_c: 'Insufficient information — country risk cannot be compared using bond yields alone.',
     correct_answer: 'A',
-    explanation: 'Spread over Treasuries: Country A = 7.5% - 4.0% = 350bps; Country B = 9.2% - 4.0% = 520bps. Spread per unit of CDS risk: Country A = 350/280 = 1.25; Country B = 520/520 = 1.00. Country A offers more spread per unit of credit risk, so it provides better risk-adjusted compensation.',
+    explanation: 'Spread over Treasuries: Country A = 7.5% - 4.0% = 350bps; Country B = 9.2% - 4.0% = 520bps. The CDS spread is a market price of credit risk. Yield spread per unit of CDS spread: Country A = 350/280 = 1.25; Country B = 520/520 = 1.00. Country A pays more spread for each unit of credit risk, so it offers better risk-adjusted compensation. Country B\'s higher spread is exactly what its CDS says its credit risk costs. This is a rough relative-value comparison, not a Sharpe ratio, because CDS spreads are not a measure of return volatility.',
     difficulty: 3
   },
   {
