@@ -169,11 +169,11 @@ export const economicsAdvancedQuestions: Question[] = [
     id: 'eco-adv-15',
     topic_id: 'economics',
     question_text: 'The price elasticity of demand for gasoline is estimated at -0.3 in the short run and -0.8 in the long run. A 20% increase in gasoline prices would cause quantity demanded to change by approximately:',
-    option_a: '-6% in the short run and -16% in the long run.',
+    option_a: '-6% in the short run and -16% in the long run, demonstrating that demand becomes less elastic over time.',
     option_b: '-6% in the short run and -16% in the long run, demonstrating that demand becomes more elastic over time.',
     option_c: '-0.3% in the short run and -0.8% in the long run.',
     correct_answer: 'B',
-    explanation: '%ΔQ = PED × %ΔP. Short run: -0.3 × 20% = -6%. Long run: -0.8 × 20% = -16%. Both A and B give the same numbers, but B correctly adds the economic insight that demand becomes MORE elastic over time as consumers can make substitutions (buy fuel-efficient cars, use public transport, move closer to work). Option C incorrectly applies the elasticity coefficient directly rather than multiplying by the price change percentage.',
+    explanation: '%ΔQ = PED × %ΔP. Short run: -0.3 × 20% = -6%. Long run: -0.8 × 20% = -16%. The long-run response is larger in absolute value, so demand becomes MORE elastic over time as consumers can substitute (buy fuel-efficient cars, use public transport, move closer to work). The answer that says demand becomes less elastic draws the wrong conclusion from the same numbers, and the answer giving -0.3% and -0.8% uses the elasticity coefficients directly instead of multiplying them by the 20% price change.',
     difficulty: 2
   },
   {
@@ -546,8 +546,8 @@ export const economicsAdvancedQuestions: Question[] = [
     option_a: 'Long short-term bonds, short long-term bonds (bullet strategy at short end).',
     option_b: 'Long long-term bonds, short short-term bonds (barbell strategy at long end).',
     option_c: 'Long both short and long-term bonds, short intermediate bonds (barbell).',
-    correct_answer: 'B',
-    explanation: 'A steepening yield curve means long-term rates rise relative to short-term rates (or short rates fall more than long rates). Fed rate cuts directly reduce short-term rates. In a bull steepener (short rates fall more), long bonds benefit from falling short rates but less from stable/rising long rates. To profit from steepening, you want to be: long long-term bonds (prices rise if long rates fall in a bull steepener) and short short-term bonds (short positions gain if prices fall as short rates are already falling). Actually for steepening: long short end (gains from rate cuts) and short long end (hedges against long rate rises). Option B is correct for a bear steepener scenario.',
+    correct_answer: 'A',
+    explanation: 'A steepening curve means the gap between long-term and short-term yields widens. This can happen as a bull steepener (short rates fall more than long rates, as after a Fed cut) or as a bear steepener (long rates rise more than short rates). A position that is long short-term bonds and short long-term bonds gains in both cases: the short-term bonds rise in price when short rates fall, and the short long-term bonds gain when long rates rise relative to short rates. The opposite position, long long-term bonds and short short-term bonds, profits from flattening, not steepening. A barbell that is long both ends and short the middle is a bet on curvature, not on the slope.',
     difficulty: 3
   },
   {

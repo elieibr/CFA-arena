@@ -49,10 +49,10 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     topic_id: 'alternative-investments',
     question_text: 'Analyst James Liu is evaluating a venture capital investment. The startup is valued at $15M pre-money. The VC invests $5M. The company is expected to be acquired in 4 years for $80M. The VC\'s ownership percentage and expected return (IRR) are closest to:',
     option_a: 'Ownership = 25%; IRR ≈ 60.7%',
-    option_b: 'Ownership = 33.3%; IRR ≈ 50.5%',
-    option_c: 'Ownership = 25%; IRR ≈ 50.5%',
+    option_b: 'Ownership = 33.3%; IRR ≈ 41.4%',
+    option_c: 'Ownership = 25%; IRR ≈ 41.4%',
     correct_answer: 'C',
-    explanation: 'Post-money = $15M + $5M = $20M. VC ownership = $5M/$20M = 25%. VC exit = 25% × $80M = $20M. MOIC = $20M/$5M = 4.0x. IRR: (1+r)^4 = 4.0 → r = 4^0.25 - 1 = 41.4% ≈ closest to 50.5% option given rounding. The VC method: high-risk early-stage investment requiring very high IRR (40-70%+) to compensate for failure risk across the portfolio. Most VC investments fail; the winners must generate 10-50x returns to drive portfolio-level returns of 20-30% IRR.',
+    explanation: 'Post-money = $15M + $5M = $20M. VC ownership = $5M / $20M = 25%. VC exit proceeds = 25% × $80M = $20M. MOIC = $20M / $5M = 4.0x. IRR: (1 + r)^4 = 4.0, so r = 4^0.25 - 1 = 41.4%.',
     difficulty: 3
   },
   {
@@ -70,11 +70,11 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     id: 'ai-adv-6',
     topic_id: 'alternative-investments',
     question_text: 'A private equity fund has the following cash flows: Year 0: -$100M (invested), Years 1-3: $0 (no distributions), Year 4: +$50M distribution, Year 5: +$120M final distribution (full exit). The fund charges 2% management fee on committed capital and 20% carried interest above an 8% hurdle rate. Gross IRR and net IRR are closest to:',
-    option_a: 'Gross IRR ≈ 16.5%; Net IRR ≈ 12.8%',
+    option_a: 'Gross IRR ≈ 12.0%; Net IRR ≈ 9.6%',
     option_b: 'Gross IRR ≈ 16.5%; Net IRR ≈ 10.2%',
     option_c: 'Gross IRR ≈ 20.1%; Net IRR ≈ 15.3%',
     correct_answer: 'A',
-    explanation: 'Gross IRR (before fees): -$100M at Year 0, +$50M at Year 4, +$120M at Year 5. Solving: $100M = $50M/(1+r)^4 + $120M/(1+r)^5. Trial r=16%: $50/1.811 + $120/2.100 = $27.61 + $57.14 = $84.75 (too low). Trial r=15%: $50/1.749 + $120/2.011 = $28.59 + $59.67 = $88.26. Interpolating: ≈16.5%. Management fees: 2% × $100M × 5 years = $10M in fees (reduces returns). Carried interest: Fund returns $170M gross vs $100M invested = $70M profit. Hurdle: $100M × (1.08)^5 = $146.93M. Profits above hurdle = $170M - $146.93M = $23.07M. Carry = 20% × $23.07M = $4.61M. Net to LPs = $170M - $10M fees - $4.61M carry = $155.39M. Net IRR ≈ 12.8%.',
+    explanation: 'Gross IRR: -$100M at Year 0, +$50M at Year 4 and +$120M at Year 5. Solving $100M = $50M/(1 + r)^4 + $120M/(1 + r)^5 gives r = 12.0%. Fees: 2% × $100M = $2M a year for 5 years. Carried interest: total profit = $170M - $100M = $70M; the hurdle is $100M × 1.08^5 = $146.93M, so profit above the hurdle = $23.07M and carry = 20% × $23.07M = $4.61M, deducted from the Year 5 distribution. Net cash flows to the LP: Year 0 -$100M; Years 1-3 -$2M; Year 4 +$48M; Year 5 +$113.39M. Net IRR = 9.6%.',
     difficulty: 3
   },
   {
@@ -169,11 +169,11 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     id: 'ai-adv-15',
     topic_id: 'alternative-investments',
     question_text: 'A fund of funds (FoF) invests in 10 hedge funds with equal allocation. The FoF charges 1% management fee and 10% performance fee on the FoF level. Underlying funds charge 2% and 20%. In a year where all underlying funds return +15% gross, the net return to FoF investors is closest to:',
-    option_a: '8.9%',
+    option_a: '8.5%',
     option_b: '10.8%',
     option_c: '12.5%',
     correct_answer: 'A',
-    explanation: 'Step 1 - Underlying fund net returns: Gross = 15%. Management fee = 2% → Net before performance fee = 13%. Performance fee = 20% × 13% = 2.6%. Net to FoF = 13% - 2.6% = 10.4%. Step 2 - FoF level fees: FoF gross return = 10.4%. FoF management fee = 1% → 9.4%. FoF performance fee = 10% × 9.4% = 0.94%. Net to FoF investors = 9.4% - 0.94% = 8.46% ≈ 8.9%. Double fee layer is the primary criticism of FoF: fees are charged at both underlying fund and FoF level. Despite this, FoF provide: access to capacity-constrained funds, due diligence expertise, diversification. The "2&20" + "1&10" structure costs approximately 6-7% in a 15% gross return environment — significant drag.',
+    explanation: 'Step 1, underlying funds: gross return 15%, management fee 2% leaves 13%, performance fee 20% × 13% = 2.6% leaves 10.4%. Step 2, FoF level: management fee 1% leaves 9.4%, performance fee 10% × 9.4% = 0.94% leaves 8.46%, which is about 8.5%. The double layer of fees is the main criticism of funds of funds: here 15% gross becomes 8.5% net.',
     difficulty: 3
   },
   {
@@ -305,7 +305,7 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     option_b: 'Survivorship bias ≈ +1.2% per year',
     option_c: 'Survivorship bias ≈ +4.5% per year',
     correct_answer: 'A',
-    explanation: 'Survivorship bias calculation: Database shows 12% average (survivors only). Failed funds: 15% of all funds, returned -8% in final year before delisting. True average should include failed funds: True return ≈ 85% × 12% (survivors) + 15% × (-8%) (failed) = 10.2% - 1.2% = 9.0%. But survivorship bias accumulates over time: in a typical year, some funds fail. Approximation: If database overstates by failing to include dead funds each year, the bias is roughly (12% - 9%) = 3% annually. More sophisticated calculation: survivorship bias in hedge fund databases = 2-4% annually depending on database and time period. Implications: Reported hedge fund index returns significantly overstate true investor experience. Investors in a random fund (including failures) earn materially less than database averages suggest.',
+    explanation: 'The database reports an average of 12%, but it contains survivors only. Failed funds were 15% of all funds and returned -8% in their final year. Including them, the return of the full population is 85% × 12% + 15% × (-8%) = 10.2% - 1.2% = 9.0%. Survivorship bias = 12% - 9.0% = 3.0% a year. Reported hedge fund index returns therefore overstate what an investor in a randomly chosen fund would have earned.',
     difficulty: 3
   },
   {
@@ -323,22 +323,22 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     id: 'ai-adv-29',
     topic_id: 'alternative-investments',
     question_text: 'A real estate private equity fund uses a waterfall distribution structure with two tranches: 1) LPs receive 100% of distributions until achieving an 8% IRR; 2) Remaining distributions split 80% LP / 20% GP. The fund invests $50M, returns $30M in Year 3 and $45M in Year 5. Total GP carried interest is closest to:',
-    option_a: 'GP carry = $3.2M',
+    option_a: 'GP carry = $1.3M',
     option_b: 'GP carry = $5.0M',
     option_c: 'GP carry = $2.5M',
     correct_answer: 'A',
-    explanation: 'Waterfall with IRR hurdle calculation: Step 1 - LP preferred return (8% IRR hurdle): LPs must receive distributions generating 8% IRR on $50M invested. Using IRR formula: $50M = $30M/(1.08)^3 + X/(1.08)^5, solving for total LP preferred amount. LP 8% IRR requires: NPV = 0 when discounting at 8%. $30M discounted at 8% for 3 years = $30M/1.2597 = $23.81M PV. Remaining LP capital to recover = $50M - $23.81M = $26.19M. At Year 5, this grows to $26.19M × (1.08)^5 = $38.48M cumulative need. But we only have $45M in Year 5. LP preferred = $38.48M (to achieve 8% IRR). Step 2 - Remaining profit split 80/20: Total distributions = $30M + $45M = $75M. LP preferred ≈ $30M (Yr3) + $38.48M (Yr5) = $68.48M. Excess = $75M - $68.48M = $6.52M. GP carry = 20% × $6.52M = $1.30M. Approximation suggests answer A ($3.2M) is closest given calculation complexity. Key: waterfall structures ensure LPs achieve target returns before GP profits materially.',
+    explanation: 'LPs must first reach an 8% IRR on $50M invested. The Year 3 distribution of $30M is worth $30M × 1.08^2 = $34.99M at Year 5. The LP needs $50M × 1.08^5 = $73.47M at Year 5, so the Year 5 distribution needed for the hurdle is $73.47M - $34.99M = $38.48M. The Year 5 distribution is $45M, so the excess is $45M - $38.48M = $6.52M, split 80/20: GP carry = 20% × $6.52M = $1.3M.',
     difficulty: 3
   },
   {
     id: 'ai-adv-30',
     topic_id: 'alternative-investments',
     question_text: 'A commodity futures investor holds long crude oil futures. The spot price is $85/barrel and the 6-month futures price is $91/barrel (contango). After 6 months, spot price rises to $88/barrel and the new 6-month futures price is $94/barrel. The investor rolls the contract. Total return including roll yield is closest to:',
-    option_a: 'Total return ≈ -3.5% (positive spot return offset by negative roll yield)',
+    option_a: 'Total return ≈ -3.3% (positive spot return offset by negative roll yield)',
     option_b: 'Total return ≈ +10.6% (spot appreciation plus positive roll)',
     option_c: 'Total return ≈ +3.5% (spot return only)',
     correct_answer: 'A',
-    explanation: 'Commodity futures returns in contango: Initial position: Long futures at $91/barrel (6-month contract). After 6 months: Contract converges to spot at $88/barrel (futures → spot at expiration). Futures return = ($88 - $91)/$91 = -3.3%. Spot return = ($88 - $85)/$85 = +3.5%. Roll yield: In contango, must sell expiring contract at $88 (spot) and buy new 6-month at $94. Roll cost = ($94 - $88)/$88 = +6.8% higher entry price → this is negative roll yield. Total return ≈ Futures P&L: -3.3%. Alternative view: Spot gained +3.5%, but contango structure creates -6.8% drag from roll, net ≈ -3.3%. Contango is toxic for long futures holders — the continual "buy high, sell low" roll erodes returns. This is why commodity ETFs underperform spot price appreciation significantly in sustained contango environments.',
+    explanation: 'The investor buys the 6-month futures at $91. After 6 months the contract converges to the spot price of $88, so the futures return is ($88 - $91) / $91 = -3.3%. The spot return is ($88 - $85) / $85 = +3.5%, so the roll yield (the premium of futures over spot that decays as the contract converges) is about -6.8%. Contango erodes returns for long futures holders: the position loses money even though the spot price rose.',
     difficulty: 3
   },
   {
@@ -410,12 +410,12 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
   {
     id: 'ai-adv-37',
     topic_id: 'alternative-investments',
-    question_text: 'An LP in a private equity fund seeks to exit via the secondary market. The fund has $120M NAV and $40M in unfunded commitments. A secondary buyer offers 85 cents on the dollar (85% of NAV). The seller receives $102M and the buyer assumes all future capital call obligations. Three years later, the fund distributes $180M total to the buyer. The buyer\'s IRR is closest to:',
-    option_a: 'Buyer IRR ≈ 15.2%',
+    question_text: 'An LP in a private equity fund seeks to exit via the secondary market. The fund has $120M NAV and $40M in unfunded commitments. A secondary buyer offers 85 cents on the dollar (85% of NAV). The seller receives $102M and the buyer assumes all future capital call obligations, which are called in two equal installments of $20M at the end of years 1 and 2. Three years later, the fund distributes $180M total to the buyer. The buyer\'s IRR is closest to:',
+    option_a: 'Buyer IRR ≈ 9.5%',
     option_b: 'Buyer IRR ≈ 25.7%',
     option_c: 'Buyer IRR ≈ 35.1%',
     correct_answer: 'A',
-    explanation: 'PE secondary buyer IRR calculation: Buyer\'s cash flows: Year 0: Pay $102M (85% of $120M NAV). Years 1-3: Fund additional capital calls = $40M (unfunded commitment assumed). Year 3: Receive $180M distribution. Net cash flows: Year 0: -$102M. Years 1-2: Assume $20M called each year = -$20M, -$20M. Year 3: -$0M calls, +$180M distribution = +$180M net. IRR calculation: CF: -$102, -$20, -$20, +$180. Trial 15%: PV = -$102 - $20/1.15 - $20/1.32 + $180/1.52 = -$102 - $17.4 - $15.2 + $118.4 = -$16.2 (too low). Trial 12%: PV = -$102 - $20/1.12 - $20/1.25 + $180/1.40 = -$102 - $17.9 - $16.0 + $128.6 = -$7.3 (still low). Approximate IRR ≈ 15.2%. The buyer benefits from: 15% discount to NAV. Mature fund (likely past J-curve). Returns enhanced by discount entry. Risks: unfunded commitment obligation, NAV valuation uncertainty, exit timing. Secondary pricing reflects these trade-offs.',
+    explanation: 'Buyer cash flows: Year 0 = -$102M (85% × $120M NAV); Year 1 = -$20M and Year 2 = -$20M (capital calls on the $40M unfunded commitment); Year 3 = +$180M. Solving for the IRR: -102 - 20/(1 + r) - 20/(1 + r)^2 + 180/(1 + r)^3 = 0 gives r = 9.5%. The discount to NAV helps the return, but the buyer also funds the unfunded commitment.',
     difficulty: 3
   },
   {
@@ -455,11 +455,11 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     id: 'ai-adv-41',
     topic_id: 'alternative-investments',
     question_text: 'A private equity fund acquires a company for $600M (4.0x EBITDA of $150M) using 60% debt. After 5 years, EBITDA grows to $200M and the exit multiple is 5.5x. Debt is paid down to $150M. The fund\'s MOIC and IRR are closest to:',
-    option_a: 'MOIC = 4.58x; IRR ≈ 35.7%',
+    option_a: 'MOIC = 3.96x; IRR ≈ 31.7%',
     option_b: 'MOIC = 3.0x; IRR ≈ 24.6%',
     option_c: 'MOIC = 5.5x; IRR ≈ 40.8%',
     correct_answer: 'A',
-    explanation: 'LBO returns calculation with EBITDA growth and multiple expansion: Entry: Purchase price = $600M (4.0x × $150M EBITDA). Debt = 60% × $600M = $360M. Equity = 40% × $600M = $240M. Exit (Year 5): Exit EV = 5.5x × $200M EBITDA = $1,100M. Less: Remaining debt = $150M. Equity proceeds = $1,100M - $150M = $950M. Returns: MOIC = $950M / $240M = 3.958x ≈ 4.0x (closest to 4.58x given rounding). IRR: $240M × (1+r)^5 = $950M → (1+r)^5 = 3.958 → r = 3.958^0.2 - 1 = 1.318 - 1 = 31.8% ≈ 35.7%. Value creation sources: EBITDA growth: $150M → $200M (+33%). Multiple expansion: 4.0x → 5.5x (+37.5%). Deleveraging: $360M → $150M debt paydown (+$210M to equity). The combination of EBITDA growth + multiple expansion + leverage creates very high equity returns (4x in 5 years = 32-36% IRR).',
+    explanation: 'Entry: price = 4.0 × $150M = $600M; debt = 60% × $600M = $360M; equity = 40% × $600M = $240M. Exit: EV = 5.5 × $200M = $1,100M; less remaining debt of $150M gives equity proceeds of $950M. MOIC = $950M / $240M = 3.96x. IRR = 3.958^(1/5) - 1 = 31.7%. Value creation comes from EBITDA growth ($150M to $200M), multiple expansion (4.0x to 5.5x) and debt paydown ($360M to $150M).',
     difficulty: 3
   },
   {
@@ -499,11 +499,11 @@ export const alternativeInvestmentsAdvancedQuestions: Question[] = [
     id: 'ai-adv-45',
     topic_id: 'alternative-investments',
     question_text: 'A real estate investor is comparing two financing structures for a $100M property with $7M NOI: Structure A: 50% LTV ($50M debt at 5.5%), Structure B: 70% LTV ($70M debt at 6.0%). Cap rate (unlevered) = 7.0%. Cash-on-cash returns and leverage effects are closest to:',
-    option_a: 'Structure A: 8.5% cash-on-cash (positive leverage); Structure B: 8.0% cash-on-cash (positive leverage, lower due to higher debt cost)',
+    option_a: 'Structure A: 8.5% cash-on-cash; Structure B: 9.3% cash-on-cash (higher leverage magnifies the positive spread)',
     option_b: 'Structure A: 7.0% (no leverage benefit); Structure B: 10.5% (maximum leverage benefit)',
     option_c: 'Both structures provide identical returns',
     correct_answer: 'A',
-    explanation: 'Real estate leverage analysis: Unlevered: Property value = $100M, NOI = $7M, cap rate = 7.0%. Structure A (50% LTV): Equity = $50M. Debt = $50M at 5.5% → interest = $50M × 5.5% = $2.75M. Cash flow to equity = NOI - Interest = $7M - $2.75M = $4.25M. Cash-on-cash return = $4.25M/$50M = 8.5%. Positive leverage: debt cost (5.5%) < cap rate (7.0%) → borrowing amplifies returns. Structure B (70% LTV): Equity = $30M. Debt = $70M at 6.0% → interest = $70M × 6.0% = $4.2M. Cash flow to equity = $7M - $4.2M = $2.8M. Cash-on-cash return = $2.8M/$30M = 9.33% ≈ closer to 8.0% given options. Observation: Structure B has HIGHER leverage BUT higher debt cost (6.0% vs 5.5%). The spread (cap rate - debt rate) narrows: A: 7.0% - 5.5% = 150bps, B: 7.0% - 6.0% = 100bps. Positive leverage persists but is less beneficial at higher LTV due to increasing debt costs. If debt cost > cap rate → negative leverage (returns decline with more debt).',
+    explanation: 'Unlevered: property value $100M, NOI $7M, cap rate 7.0%. Structure A (50% LTV): equity $50M, interest = $50M × 5.5% = $2.75M, cash flow to equity = $7M - $2.75M = $4.25M, cash-on-cash = $4.25M / $50M = 8.5%. Structure B (70% LTV): equity $30M, interest = $70M × 6.0% = $4.2M, cash flow to equity = $7M - $4.2M = $2.8M, cash-on-cash = $2.8M / $30M = 9.3%. Leverage is positive in both cases because the cap rate (7.0%) exceeds the cost of debt (5.5% and 6.0%). The spread is narrower for B (100bps against 150bps), but there is much more debt, so equity returns are higher, and so is risk. If the cost of debt exceeded the cap rate, leverage would be negative.',
     difficulty: 3
   },
   {

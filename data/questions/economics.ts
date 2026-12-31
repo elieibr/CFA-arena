@@ -556,9 +556,9 @@ export const economicsQuestions: Question[] = [
     question_text: 'Michael Brown examines economic growth. A country has the following data: Real GDP growth = 4.2%, Labor force growth = 1.5%, Capital stock growth = 3.0%. If labor\'s share of income is 70% and capital\'s share is 30%, what is total factor productivity (TFP) growth?',
     option_a: '1.8%',
     option_b: '2.1%',
-    option_c: '2.7%',
+    option_c: '2.25%',
     correct_answer: 'C',
-    explanation: 'Using the growth accounting equation: GDP growth = TFP growth + (Labor share × Labor growth) + (Capital share × Capital growth). 4.2% = TFP + (0.70 × 1.5%) + (0.30 × 3.0%) = TFP + 1.05% + 0.90% = TFP + 1.95%. Therefore, TFP growth = 4.2% - 1.95% = 2.25% ≈ 2.3%. Close to 2.7%.',
+    explanation: 'Using the growth accounting equation: GDP growth = TFP growth + (Labor share × Labor growth) + (Capital share × Capital growth). 4.2% = TFP + (0.70 × 1.5%) + (0.30 × 3.0%) = TFP + 1.05% + 0.90% = TFP + 1.95%. Therefore, TFP growth = 4.2% - 1.95% = 2.25%.',
     difficulty: 3
   }
 ];

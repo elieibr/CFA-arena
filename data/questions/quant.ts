@@ -16,10 +16,10 @@ export const quantQuestions: Question[] = [
     topic_id: 'quantitative-methods',
     question_text: 'Thomas Rodriguez deposits $25,000 in a savings account that pays 6.5% interest compounded quarterly. If he makes no additional deposits or withdrawals, what will be the account balance after 8 years?',
     option_a: '$41,250',
-    option_b: '$42,847',
+    option_b: '$41,875',
     option_c: '$43,127',
     correct_answer: 'B',
-    explanation: 'Using the compound interest formula FV = PV(1 + r/m)^(m×n), where r=0.065, m=4 (quarterly), n=8: FV = $25,000(1 + 0.065/4)^(4×8) = $25,000(1.01625)^32 = $42,847. The quarterly compounding results in a higher balance than simple or annual compounding.',
+    explanation: 'Using the compound interest formula FV = PV(1 + r/m)^(m×n), where r=0.065, m=4 (quarterly), n=8: FV = $25,000(1 + 0.065/4)^(4×8) = $25,000(1.01625)^32 = $25,000 × 1.6750 = $41,875. Quarterly compounding gives a higher balance than annual compounding at the same stated rate.',
     difficulty: 1
   },
   {
@@ -27,21 +27,21 @@ export const quantQuestions: Question[] = [
     topic_id: 'quantitative-methods',
     question_text: 'Sarah Chen invests in a certificate of deposit with a stated annual rate of 5.2% compounded continuously. What is the effective annual rate (EAR) of this investment?',
     option_a: '5.20%',
-    option_b: '5.33%',
+    option_b: '5.34%',
     option_c: '5.35%',
     correct_answer: 'B',
-    explanation: 'For continuous compounding, EAR = e^r - 1, where e is Euler\'s number (2.71828) and r is the stated rate. EAR = e^0.052 - 1 = 1.0533 - 1 = 0.0533 or 5.33%. Continuous compounding produces the highest effective rate for a given stated rate.',
+    explanation: 'For continuous compounding, EAR = e^r - 1, where e is Euler\'s number (2.71828) and r is the stated rate. EAR = e^0.052 - 1 = 1.0534 - 1 = 0.0534 or 5.34%. Continuous compounding produces the highest effective rate for a given stated rate.',
     difficulty: 2
   },
   {
     id: 'qm-003',
     topic_id: 'quantitative-methods',
     question_text: 'Marcus Williams plans to retire in 15 years and wants to accumulate $750,000. He can earn 7.8% annually on his investments. If he makes equal annual deposits at the end of each year, how much must he deposit annually?',
-    option_a: '$28,450',
+    option_a: '$28,055',
     option_b: '$29,125',
     option_c: '$30,200',
     correct_answer: 'A',
-    explanation: 'Using the future value of an ordinary annuity formula: FV = PMT × [(1+r)^n - 1]/r. Solving for PMT: $750,000 = PMT × [(1.078)^15 - 1]/0.078. PMT = $750,000/26.367 = $28,450. This is an ordinary annuity since payments occur at year-end.',
+    explanation: 'Using the future value of an ordinary annuity formula: FV = PMT × [(1+r)^n - 1]/r. Solving for PMT: $750,000 = PMT × [(1.078)^15 - 1]/0.078. The annuity factor is 26.733, so PMT = $750,000/26.733 = $28,055. This is an ordinary annuity since payments occur at year-end.',
     difficulty: 2
   },
   {
@@ -346,10 +346,10 @@ export const quantQuestions: Question[] = [
     topic_id: 'quantitative-methods',
     question_text: 'George Foster wants to estimate the proportion of institutional investors in a market with 95% confidence and a margin of error of ±3%. He estimates the proportion to be around 40%. What minimum sample size does he need?',
     option_a: '896',
-    option_b: '1,024',
+    option_b: '1,025',
     option_c: '1,068',
     correct_answer: 'B',
-    explanation: 'For proportions, n = (z²×p×(1-p))/E², where z=1.96 for 95% confidence, p=0.40, E=0.03. n = (1.96²×0.40×0.60)/0.03² = (3.8416×0.24)/0.0009 = 1,024.43. Round up to 1,024. Using p=0.50 (maximum variance) would give n=1,068, but with p=0.40, we need 1,024.',
+    explanation: 'For proportions, n = (z²×p×(1-p))/E², where z=1.96 for 95% confidence, p=0.40, E=0.03. n = (1.96²×0.40×0.60)/0.03² = (3.8416×0.24)/0.0009 = 1,024.4. A sample size must be rounded up to the next whole number, so the minimum is 1,025. Using p=0.50 (maximum variance) would give n=1,068.',
     difficulty: 3
   },
   {

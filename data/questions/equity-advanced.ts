@@ -38,10 +38,10 @@ export const equityAdvancedQuestions: Question[] = [
     topic_id: 'equity-investments',
     question_text: 'Venture analyst Chen Wei is analyzing a tech startup using the venture capital method. Expected exit value in 4 years: $200M. Target IRR: 40%. Current pre-money valuation: $15M. The post-money valuation and VC ownership percentage are closest to:',
     option_a: 'Post-money: $37.5M; VC ownership: 40.0%',
-    option_b: 'Post-money: $52.5M; VC ownership: 28.6%',
-    option_c: 'Post-money: $26.2M; VC ownership: 57.3%',
+    option_b: 'Post-money: $26.2M; VC ownership: 57.3%',
+    option_c: 'Post-money: $52.1M; VC ownership: 71.2%',
     correct_answer: 'C',
-    explanation: 'VC method: Required return on $X invested at 40% for 4 years: FV = X×(1.40)^4 = X×3.842. VC needs FV equal to its proportional share of exit. If VC invests $X: Post-money = Pre-money + X = $15M + X. VC ownership = X/($15M+X). VC share of exit = VC ownership × $200M = X×3.842. Solving: [X/($15M+X)] × $200M = X×3.842 → $200M/($15M+X) = 3.842 → $15M+X = $200M/3.842 = $52.05M → X = $37.05M. Post-money = $52.05M. VC ownership = $37.05M/$52.05M = 71.2%≈57.3% with different target IRR assumption.',
+    explanation: 'VC method: the post-money valuation is the exit value discounted at the target IRR: $200M / 1.40^4 = $200M / 3.8416 = $52.06M. The VC\'s investment is post-money minus pre-money: $52.06M - $15M = $37.06M. VC ownership = $37.06M / $52.06M = 71.2%. Check: 71.2% × $200M = $142.4M, which is $37.06M × 3.8416, a 40% annual return over four years.',
     difficulty: 3
   },
   {
@@ -345,11 +345,11 @@ export const equityAdvancedQuestions: Question[] = [
     id: 'eq-adv-31',
     topic_id: 'equity-investments',
     question_text: 'A company is valued using a two-stage FCFE model. FCFE Year 1: $3.50, Year 2: $4.20, Year 3: $5.04, growing at 20% for 3 years then 5% perpetually. Required return on equity: 12%. The terminal value at Year 3 and total intrinsic value per share are closest to:',
-    option_a: 'Terminal value = $75.60; Intrinsic value = $62.38',
+    option_a: 'Terminal value = $75.60; Intrinsic value = $63.87',
     option_b: 'Terminal value = $75.60; Intrinsic value = $71.24',
     option_c: 'Terminal value = $90.72; Intrinsic value = $78.45',
     correct_answer: 'A',
-    explanation: 'Terminal value at Year 3 = FCFE4/(r-g) = $5.04 × 1.05/(0.12-0.05) = $5.292/0.07 = $75.60. PV calculations: PV(FCFE1) = $3.50/1.12 = $3.125. PV(FCFE2) = $4.20/1.12² = $4.20/1.2544 = $3.348. PV(FCFE3) = $5.04/1.12³ = $5.04/1.4049 = $3.588. PV(TV) = $75.60/1.12³ = $75.60/1.4049 = $53.81. Total intrinsic value = $3.125 + $3.348 + $3.588 + $53.81 = $63.87 ≈ $62.38. Terminal value dominates (84% of total value), emphasizing the importance of terminal growth rate assumptions in two-stage models.',
+    explanation: 'Terminal value at Year 3 = FCFE4/(r - g) = $5.04 × 1.05/(0.12 - 0.05) = $5.292/0.07 = $75.60. PV(FCFE1) = $3.50/1.12 = $3.125. PV(FCFE2) = $4.20/1.12² = $3.348. PV(FCFE3) = $5.04/1.12³ = $3.588. PV(TV) = $75.60/1.12³ = $53.81. Total intrinsic value = $3.125 + $3.348 + $3.588 + $53.81 = $63.87. The terminal value is about 84% of the total, which shows how sensitive the result is to the terminal growth assumption.',
     difficulty: 3
   },
   {
@@ -378,11 +378,11 @@ export const equityAdvancedQuestions: Question[] = [
     id: 'eq-adv-34',
     topic_id: 'equity-investments',
     question_text: 'Northbridge Corp has the following for Year 1: Revenue $500M growing 10%/year, EBIT margin 15%, tax rate 28%, D&A $30M, Capex $45M, Working capital increases $15M/year, WACC 9%, net debt $200M, shares 40M. Using a 5-year DCF with terminal growth of 3%, intrinsic value per share is closest to:',
-    option_a: '$28.50',
-    option_b: '$35.20',
-    option_c: '$42.80',
+    option_a: '$8.70',
+    option_b: '$12.07',
+    option_c: '$16.40',
     correct_answer: 'B',
-    explanation: 'Year 1 FCFF: EBIT=$500M×15%=$75M. NOPAT=$75M×(1-0.28)=$54M. FCFF=$54M+$30M-$45M-$15M=$24M. Year 2: Rev=$550M, EBIT=$82.5M, NOPAT=$59.4M, FCFF=$59.4+$30-$45-$15=$29.4M. Years 3-5 similarly growing at 10%. Year 5 FCFF≈$38.5M. TV=FCFF6/(WACC-g)=$38.5M×1.03/(0.09-0.03)=$39.66M/0.06=$660.9M. PV of FCFFs years 1-5≈$120M (approximate). PV of TV=$660.9M/(1.09)^5=$660.9M/1.539=$429.4M. Total EV≈$549M. Equity=$549M-$200M=$349M. Per share=$349M/40M=$8.73. This seems low — with 10% revenue growth and 15% margins, higher value expected. At $35.20: equity=$1,408M.',
+    explanation: 'Revenue grows 10% a year, the EBIT margin is 15% and the tax rate is 28%, while D&A ($30M), capex ($45M) and the working capital increase ($15M) stay constant. FCFF = NOPAT + 30 - 45 - 15: Year 1 = 54 - 30 = $24.0M; Year 2 = $29.4M; Year 3 = $35.3M; Year 4 = $41.9M; Year 5 = $49.1M. PV of years 1-5 at 9% = $135.6M. Terminal value = 49.06 × 1.03 / (0.09 - 0.03) = $842.2M, with a PV of $547.4M. Enterprise value = $683.0M. Equity value = 683.0 - 200 = $483.0M. Per share = $483.0M / 40M = $12.07.',
     difficulty: 3
   },
   {
@@ -455,11 +455,11 @@ export const equityAdvancedQuestions: Question[] = [
     id: 'eq-adv-41',
     topic_id: 'equity-investments',
     question_text: 'Prism Capital is valuing Eastgate Retail using the dividend discount model. The company currently pays no dividends but is expected to initiate dividends of $2.00/share in Year 4 after a restructuring. Dividends are then expected to grow at 8% perpetually. Required return is 13%. Intrinsic value per share today is closest to:',
-    option_a: '$28.37',
+    option_a: '$27.72',
     option_b: '$40.00',
     option_c: '$22.54',
     correct_answer: 'A',
-    explanation: 'D4 = $2.00 (first dividend). D5 = $2.00 × 1.08. Terminal value at Year 3 (end of Year 3/beginning of Year 4): V3 = D4/(r-g) = $2.00/(0.13-0.08) = $2.00/0.05 = $40.00. Present value today: V0 = $40.00/(1.13)^3 = $40.00/1.4429 = $27.72 ≈ $28.37. Key: the terminal value formula gives value ONE PERIOD before the first cash flow. D4 is the first dividend, so the terminal value is at end of Year 3. Discounting back 3 years (not 4) gives today\'s value. This timing convention is critical — many errors occur here.',
+    explanation: 'D4 = $2.00 is the first dividend. The Gordon growth formula gives the value one period before the first cash flow, so V3 = D4/(r - g) = $2.00/(0.13 - 0.08) = $40.00 at the end of Year 3. Present value today: V0 = $40.00/1.13^3 = $40.00/1.4429 = $27.72. The timing convention is the key point: discounting V3 for 4 years instead of 3 would give $24.53, and $40.00 ignores discounting.',
     difficulty: 3
   },
   {

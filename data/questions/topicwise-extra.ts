@@ -956,7 +956,7 @@ export const topicwiseExtraByTopic: { [topicId: string]: BankQuestion[] } = {
   {
     id: 'tw-alt-004',
     topic_id: 'alternative-investments',
-    question_text: 'The following information is available about a hedge fund : Initial investment capital $100 million Return at the end of one year 12% Management fee based on assets under management 1% Incentive fee based on the return net of the 10% management fee Assume management fees are calculated using end-of-period valuation. The investor\'s net return given this fee structure is closest to :',
+    question_text: 'The following information is available about a hedge fund : Initial investment capital $100 million Return at the end of one year 12% Management fee based on assets under management 1% Incentive fee of 10% based on the return net of the management fee Assume management fees are calculated using end-of-period valuation. The investor\'s net return given this fee structure is closest to :',
     option_a: '10.88%.',
     option_b: '9.79%.',
     option_c: '9.68%.',

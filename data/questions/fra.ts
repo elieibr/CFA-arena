@@ -169,11 +169,11 @@ export const fraQuestions: Question[] = [
     id: 'fra-015',
     topic_id: 'financial-statement-analysis',
     question_text: 'Emily Watson examines Beta Inc., which has current assets of $2,400,000, inventory of $850,000, prepaid expenses of $120,000, current liabilities of $1,600,000. What is the quick ratio?',
-    option_a: '0.91',
+    option_a: '0.89',
     option_b: '1.43',
     option_c: '1.50',
     correct_answer: 'A',
-    explanation: 'Quick ratio = (Current assets - Inventory - Prepaid expenses) / Current liabilities = ($2,400,000 - $850,000 - $120,000) / $1,600,000 = $1,430,000 / $1,600,000 = 0.894 ≈ 0.91. The quick ratio excludes less liquid current assets to measure short-term liquidity.',
+    explanation: 'Quick ratio = (Current assets - Inventory - Prepaid expenses) / Current liabilities = ($2,400,000 - $850,000 - $120,000) / $1,600,000 = $1,430,000 / $1,600,000 = 0.89. The 1.43 figure is the numerator in millions, not the ratio.',
     difficulty: 1
   },
   {
@@ -271,8 +271,8 @@ export const fraQuestions: Question[] = [
     option_a: '$0',
     option_b: '$105,000',
     option_c: 'An amount based on the specific portion unlikely to be realized',
-    correct_answer: 'C',
-    explanation: 'A valuation allowance reduces deferred tax assets when it is more likely than not (>50% probability) that some or all will not be realized. While 25% probability doesn\'t meet the threshold for the entire DTA, management must assess specific portions. The allowance should reflect the specific amount unlikely to be realized, not a simple percentage.',
+    correct_answer: 'A',
+    explanation: 'A valuation allowance is recorded only when it is more likely than not (more than 50% probability) that some or all of the deferred tax asset will not be realized. A 25% probability of non-realization means there is a 75% probability that the asset will be realized, so the threshold is not met and no valuation allowance is recorded ($0). Applying 25% to the $420,000 asset ($105,000) is a common mistake, because a probability weighting is not the test.',
     difficulty: 3
   },
   {
@@ -292,9 +292,9 @@ export const fraQuestions: Question[] = [
     question_text: 'Linda Martinez examines Xi Corp., which has pretax income of $3,200,000 and reports tax expense of $800,000. The company has $400,000 in permanent differences (non-deductible expenses). What is the statutory tax rate?',
     option_a: '21.4%',
     option_b: '25.0%',
-    option_c: '28.6%',
+    option_c: '22.2%',
     correct_answer: 'C',
-    explanation: 'Taxable income = Pretax income - Permanent differences = $3,200,000 - $400,000 = $2,800,000. Statutory tax rate = Tax expense / Taxable income = $800,000 / $2,800,000 = 28.6%. Permanent differences don\'t create deferred taxes but affect taxable income.',
+    explanation: 'Non-deductible expenses (permanent differences) increase taxable income: taxable income = $3,200,000 + $400,000 = $3,600,000. With no deferred taxes, tax expense equals tax payable, so the statutory rate = $800,000 / $3,600,000 = 22.2%. Subtracting the permanent difference instead (giving 28.6%) gets the direction wrong, and 25.0% is the effective rate on pretax income.',
     difficulty: 3
   },
   {
@@ -327,7 +327,7 @@ export const fraQuestions: Question[] = [
     option_b: '$1,650,000',
     option_c: '$2,400,000',
     correct_answer: 'B',
-    explanation: 'FCFE = CFO - Capital expenditures + Net borrowing - Dividends paid. However, the simpler definition when net borrowing is not given is: FCFE = CFO - CapEx (for all equity-financed). But the most common definition is FCFE before dividends = CFO - CapEx = $2,850,000 - $1,200,000 = $1,650,000. Dividends are a use of FCFE, not a deduction in calculating it.',
+    explanation: 'FCFE = CFO - Fixed capital investment + Net borrowing. No net borrowing is given, so FCFE = $2,850,000 - $1,200,000 = $1,650,000. Dividends paid are a use of FCFE (a distribution to equity holders), not a deduction in calculating it.',
     difficulty: 2
   },
   {
@@ -368,10 +368,10 @@ export const fraQuestions: Question[] = [
     topic_id: 'financial-statement-analysis',
     question_text: 'Andrew Foster analyzes Phi Inc., which owns 18% of Chi Corp. and accounts for it as a financial asset at fair value through profit or loss (FVPL). During the year, Chi reported net income of $1,200,000 and paid dividends of $400,000. The fair value of Phi\'s investment increased by $185,000. What income does Phi recognize?',
     option_a: '$72,000',
-    option_b: '$185,000',
+    option_b: '$257,000',
     option_c: '$216,000',
     correct_answer: 'B',
-    explanation: 'Under FVPL, investments are marked to fair value with all changes recognized in income. Phi recognizes the $185,000 fair value increase. Dividends received ($72,000) are not additional income but are captured within the fair value change. The total income recognized is $185,000.',
+    explanation: 'Under FVPL, the investment is marked to fair value and the $185,000 change is recognized in income. Dividends received are also recognized in income: 18% × $400,000 = $72,000. Total income = $185,000 + $72,000 = $257,000. Using the investee\'s net income (18% × $1,200,000 = $216,000) is the equity method logic, which does not apply to an 18% financial asset.',
     difficulty: 3
   },
   {

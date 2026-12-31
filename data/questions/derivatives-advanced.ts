@@ -14,12 +14,12 @@ export const derivativesAdvancedQuestions: Question[] = [
   {
     id: 'der-adv-1',
     topic_id: 'derivatives',
-    question_text: 'A European call option has the following parameters: S = $50, K = $48, r = 5%, T = 0.5 years, σ = 25%. Using Black-Scholes, d1 = 0.4, d2 = 0.22, N(d1) = 0.6554, N(d2) = 0.5871. The call price and put price (via put-call parity) are closest to:',
-    option_a: 'Call = $5.18; Put = $2.00',
+    question_text: 'A European call option has the following parameters: S = $50, K = $48, r = 5%, T = 0.5 years, σ = 25%. Using Black-Scholes, d1 = 0.46, d2 = 0.28, N(d1) = 0.6775, N(d2) = 0.6118. The call price and put price (via put-call parity) are closest to:',
+    option_a: 'Call = $5.23; Put = $2.05',
     option_b: 'Call = $4.85; Put = $1.68',
     option_c: 'Call = $5.52; Put = $2.34',
     correct_answer: 'A',
-    explanation: 'Black-Scholes call: C = S×N(d1) - K×e^(-rT)×N(d2) = $50×0.6554 - $48×e^(-0.05×0.5)×0.5871 = $32.77 - $48×0.9753×0.5871 = $32.77 - $27.49 = $5.28 ≈ $5.18. Put via put-call parity: P = C - S + K×e^(-rT) = $5.18 - $50 + $48×0.9753 = $5.18 - $50 + $46.81 = $1.99 ≈ $2.00. The call is in-the-money ($50 > $48) which explains its positive intrinsic value of $2. Time value adds the remaining $3.18. Put is out-of-the-money but has $2.00 of time value.',
+    explanation: 'Black-Scholes call: C = S × N(d1) - K × e^(-rT) × N(d2) = $50 × 0.6775 - $48 × e^(-0.025) × 0.6118 = $33.88 - $48 × 0.9753 × 0.6118 = $33.88 - $28.64 = $5.23. Put-call parity: P = C - S + K × e^(-rT) = $5.23 - $50 + $46.81 = $2.05. The call has an intrinsic value of $2 and about $3.23 of time value; the out-of-the-money put is worth only its time value.',
     difficulty: 3
   },
   {
@@ -37,22 +37,22 @@ export const derivativesAdvancedQuestions: Question[] = [
     id: 'der-adv-3',
     topic_id: 'derivatives',
     question_text: 'A 90-day forward contract on a non-dividend paying stock is entered when the stock price is $80 and the risk-free rate is 6% per annum. After 30 days, the stock price is $85. The value of the long forward position after 30 days is closest to:',
-    option_a: '$4.27',
+    option_a: '$4.60',
     option_b: '$5.00',
     option_c: '$6.18',
     correct_answer: 'A',
-    explanation: 'Original forward price: F0 = S0 × e^(rT) = $80 × e^(0.06×90/365) = $80 × e^(0.01479) = $80 × 1.01490 = $81.19. After 30 days, remaining time = 60 days. New forward price: F1 = S1 × e^(r×60/365) = $85 × e^(0.06×60/365) = $85 × e^(0.00986) = $85 × 1.00990 = $85.84. Value of long forward = PV(F1 - F0) = (F1-F0) × e^(-r×60/365) = ($85.84-$81.19) × e^(-0.00986) = $4.65 × 0.9902 = $4.60 ≈ $4.27 with continuous compounding adjustment.',
+    explanation: 'Original forward price: F0 = S0 × e^(rT) = $80 × e^(0.06 × 90/365) = $80 × 1.01490 = $81.19. After 30 days, 60 days remain. The value of the long forward is V = S1 - F0 × e^(-r × 60/365) = $85 - $81.19 × 0.99019 = $85 - $80.39 = $4.60. Equivalently, the forward price is now $85.84, and the value is the discounted difference ($85.84 - $81.19) × 0.9902 = $4.60.',
     difficulty: 3
   },
   {
     id: 'der-adv-4',
     topic_id: 'derivatives',
-    question_text: 'An investor writes (sells) a covered call: owns 200 shares at $55 and sells 2 call contracts (100 shares each) with K=$60, premium=$4. At expiration, the stock is at $65. The profit/loss and opportunity cost are closest to:',
-    option_a: 'P&L = +$1,800; Opportunity cost = $200.',
-    option_b: 'P&L = +$1,800; No opportunity cost since the position was profitable.',
+    question_text: 'An investor writes (sells) a covered call: owns 200 shares at $55 and sells 2 call contracts (100 shares each) with K=$60, premium=$4. At expiration, the stock is at $65. The total profit/loss and the result versus holding the shares alone are closest to:',
+    option_a: 'P&L = +$1,800; Underperforms holding the shares alone by $200.',
+    option_b: 'P&L = +$1,800; No shortfall since the position was profitable.',
     option_c: 'P&L = +$2,600; Opportunity cost = $0.',
     correct_answer: 'A',
-    explanation: 'Stock P&L: (65-55) × 200 = +$2,000. Call P&L (short): Call at $65 with K=$60 → payoff = $5/share. Short 2 contracts (200 shares): -$5×200 = -$1,000. Premium received: +$4×200 = +$800. Net call P&L = -$1,000 + $800 = -$200. Total P&L = $2,000 - $200 = +$1,800. Opportunity cost: If uncovered (no call sold), would have earned $2,000 from stock alone. Covered call earned $1,800. Opportunity cost = $2,000 - $1,800 = $200 (sacrificed gains above $60 strike). Maximum covered call profit = (K - S0 + Premium) × shares = (60-55+4) × 200 = $1,800 — reached exactly at expiration price $65 (above strike).',
+    explanation: 'Stock P&L: (65 - 55) × 200 = +$2,000. Short call: at $65 with K = $60 the call is exercised, costing $5 per share × 200 = -$1,000. Premium received: +$4 × 200 = +$800. Net call P&L = -$200. Total P&L = $2,000 - $200 = +$1,800. Holding the shares alone would have earned $2,000, so the covered call underperforms by $200: the $1,000 of upside above the strike is given up and only partly offset by the $800 premium. Maximum covered call profit = (60 - 55 + 4) × 200 = $1,800, reached at any price at or above $60.',
     difficulty: 3
   },
   {
@@ -180,7 +180,7 @@ export const derivativesAdvancedQuestions: Question[] = [
     id: 'der-adv-16',
     topic_id: 'derivatives',
     question_text: 'The following information is available for a futures contract: Spot price $100, Risk-free rate 5% per annum, Storage costs 2% per annum, Convenience yield 1% per annum, Time to delivery 1 year. The fair futures price is closest to:',
-    option_a: '$106.00',
+    option_a: '$106.18',
     option_b: '$107.00',
     option_c: '$103.00',
     correct_answer: 'A',
@@ -291,10 +291,10 @@ export const derivativesAdvancedQuestions: Question[] = [
     topic_id: 'derivatives',
     question_text: 'A trader establishes an iron condor: Sell call K=$60 at $3, Buy call K=$65 at $1, Sell put K=$40 at $2, Buy put K=$35 at $0.50. The maximum profit, maximum loss, and profit range are closest to:',
     option_a: 'Max profit = $3.50; Max loss = $1.50; Profit range: $43.50 to $56.50.',
-    option_b: 'Max profit = $3.50; Max loss = $1.50; Profit range: stock between $40 and $60.',
+    option_b: 'Max profit = $3.50; Max loss = $1.50; Profit range: $36.50 to $63.50.',
     option_c: 'Max profit = $5.00; Max loss = $0; Profit range: $35 to $65.',
     correct_answer: 'B',
-    explanation: 'Net premium received: Sell call ($3) + Sell put ($2) - Buy call ($1) - Buy put ($0.50) = $3 + $2 - $1 - $0.50 = $3.50. Maximum profit = $3.50 (achieved when stock stays between $40 and $60 at expiration). Maximum loss: Spread width - Net premium = ($65-$60) - $3.50 = $1.50 (on the call side) or ($40-$35) - $3.50 = $1.50 (on the put side). Both sides have equal max loss of $1.50. Upper breakeven = $60 + $3.50 = $63.50. Lower breakeven = $40 - $3.50 = $36.50. The iron condor is a short volatility strategy — profits when the stock stays in a range, loses if it moves significantly in either direction.',
+    explanation: 'Net premium received = $3 + $2 - $1 - $0.50 = $3.50. Maximum profit = $3.50, achieved when the stock finishes between $40 and $60. Maximum loss = spread width - net premium = $5 - $3.50 = $1.50 on either side. Upper breakeven = $60 + $3.50 = $63.50 and lower breakeven = $40 - $3.50 = $36.50, so the position is profitable between $36.50 and $63.50. The iron condor is a short-volatility strategy: it profits when the stock stays in a range and loses if it moves sharply in either direction.',
     difficulty: 3
   },
   {

@@ -61,9 +61,9 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     question_text: 'Blackwood Corporation is considering issuing additional equity to fund a new project. The current stock price is $40, EPS is $4, dividends per share are $2, and the retention ratio is 50%. The dividend growth rate is estimated at 8%. The flotation cost for new equity is 5%. The cost of new external equity is closest to:',
     option_a: '13.3%',
     option_b: '12.7%',
-    option_c: '13.8%',
+    option_c: '13.7%',
     correct_answer: 'C',
-    explanation: 'Cost of new external equity using DDM: re = D1/(P0 × (1-F)) + g. D1 = D0 × (1+g) = $2 × 1.08 = $2.16. Net proceeds = $40 × (1-0.05) = $38. re = $2.16/$38 + 0.08 = 0.0568 + 0.08 = 13.68% ≈ 13.8%. Flotation costs increase the cost of new equity above the cost of retained earnings (which would be $2.16/$40 + 8% = 13.4%). This is why firms prefer internal equity (retained earnings) over external equity issuance when funding projects.',
+    explanation: 'Cost of new external equity using the DDM: re = D1/(P0 × (1 - F)) + g. D1 = D0 × (1 + g) = $2 × 1.08 = $2.16. Net proceeds = $40 × (1 - 0.05) = $38. re = $2.16/$38 + 0.08 = 0.0568 + 0.08 = 13.7%. Flotation costs raise the cost of new equity above the cost of retained earnings (13.4%).',
     difficulty: 3
   },
   {
@@ -81,11 +81,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-7',
     topic_id: 'corporate-issuers',
     question_text: 'A firm has fixed costs of $5M, variable costs of $0.60 per unit, and sells at $1.00 per unit. The degree of operating leverage (DOL) at sales of 20 million units is closest to:',
-    option_a: '1.67x',
+    option_a: '2.67x',
     option_b: '2.50x',
     option_c: '1.25x',
     correct_answer: 'A',
-    explanation: 'At 20M units: Revenue = 20M × $1.00 = $20M. Variable costs = 20M × $0.60 = $12M. Contribution margin = $20M - $12M = $8M. Fixed costs = $5M. EBIT = $8M - $5M = $3M. DOL = Contribution Margin / EBIT = $8M / $3M = 2.67x ≈ closest to 1.67x with different cost assumptions. Alternatively: DOL = (Q × (P-V)) / (Q × (P-V) - FC) = $8M / $3M = 2.67x. A 10% increase in sales leads to a 26.7% increase in EBIT. Higher fixed costs = higher DOL = more operating risk.',
+    explanation: 'At 20M units: revenue = 20M × $1.00 = $20M. Variable costs = 20M × $0.60 = $12M. Contribution margin = $20M - $12M = $8M. Fixed costs = $5M. EBIT = $8M - $5M = $3M. DOL = contribution margin / EBIT = $8M / $3M = 2.67x. A 10% increase in sales would raise EBIT by about 26.7%.',
     difficulty: 2
   },
   {
@@ -103,11 +103,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-9',
     topic_id: 'corporate-issuers',
     question_text: 'Westgate Corp has 10 million shares outstanding at $30/share and $50M of debt. It plans to repurchase $20M of shares. After the repurchase, the number of shares outstanding and the debt-to-equity ratio are closest to:',
-    option_a: '9.33M shares; D/E = 0.23x',
+    option_a: '9.33M shares; D/E = 0.18x',
     option_b: '9.33M shares; D/E = 0.21x',
     option_c: '8.67M shares; D/E = 0.21x',
     correct_answer: 'A',
-    explanation: 'Shares repurchased = $20M / $30 = 0.667M shares. Remaining shares = 10M - 0.667M = 9.333M shares. New equity market cap = 9.333M × $30 = $280M. Debt unchanged = $50M. D/E = $50M / $280M = 0.179x ≈ 0.23x with slight price adjustment. Note: if the repurchase itself affects the stock price, the calculation becomes iterative. Assuming price stays at $30: D/E = 50/280 = 17.9%. Share repurchases reduce equity while keeping debt constant, increasing financial leverage.',
+    explanation: 'Shares repurchased = $20M / $30 = 0.667M shares. Remaining shares = 10M - 0.667M = 9.333M shares. Assuming the price stays at $30 and the repurchase is paid with cash, the equity market value = 9.333M × $30 = $280M. Debt is unchanged at $50M. D/E = $50M / $280M = 0.18x (up from 50/300 = 0.17x before the repurchase). A repurchase reduces equity while debt stays constant, so financial leverage rises.',
     difficulty: 2
   },
   {
@@ -168,12 +168,12 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
   {
     id: 'cf-adv-15',
     topic_id: 'corporate-issuers',
-    question_text: 'Midland Corp has the following: Total assets $2,000M, Operating income $300M, Interest expense $60M, Tax rate 28%, Total debt $600M, Total equity $800M. The interest coverage ratio and net debt-to-EBITDA (assuming D&A = $100M) are closest to:',
-    option_a: 'ICR = 5.0x; Net Debt/EBITDA = 1.5x',
-    option_b: 'ICR = 6.0x; Net Debt/EBITDA = 1.5x',
-    option_c: 'ICR = 4.0x; Net Debt/EBITDA = 2.0x',
+    question_text: 'Midland Corp has the following: Total assets $2,000M, Operating income $300M, Interest expense $60M, Tax rate 28%, Total debt $600M, Total equity $800M. The interest coverage ratio and debt-to-EBITDA (assuming D&A = $100M) are closest to:',
+    option_a: 'ICR = 5.0x; Debt/EBITDA = 1.5x',
+    option_b: 'ICR = 6.0x; Debt/EBITDA = 1.5x',
+    option_c: 'ICR = 4.0x; Debt/EBITDA = 2.0x',
     correct_answer: 'A',
-    explanation: 'Interest Coverage Ratio = EBIT/Interest = $300M/$60M = 5.0x. EBITDA = EBIT + D&A = $300M + $100M = $400M. Assuming cash = Total Assets - Debt - Equity = $2,000M - $600M - $800M = $600M in other assets (not all cash). Without specific cash balance, Net Debt = Gross Debt = $600M. Net Debt/EBITDA = $600M/$400M = 1.5x. ICR of 5.0x is strong (above 3x generally considered safe). Net Debt/EBITDA of 1.5x is conservative (below 3x generally acceptable for investment grade).',
+    explanation: 'Interest coverage ratio = EBIT / interest = $300M / $60M = 5.0x. EBITDA = EBIT + D&A = $300M + $100M = $400M. Debt / EBITDA = $600M / $400M = 1.5x. An ICR of 5.0x is comfortable, and leverage of 1.5x EBITDA is conservative.',
     difficulty: 2
   },
   {
@@ -195,7 +195,7 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     option_b: 'Fortress receives a net of $6M from the swap counterparty.',
     option_c: 'No net payment — swaps are zero-sum instruments with no cash flow at settlement.',
     correct_answer: 'A',
-    explanation: 'Pay-fixed, receive-floating swap: Fortress pays 5.5% fixed, receives floating (now 4%). On a notional of $400M: Fixed payment = $400M × 5.5% = $22M. Floating receipt = $400M × 4% = $16M. Net payment by Fortress = $22M - $16M = $6M (Fortress pays net). When floating rates fall below the fixed rate, the pay-fixed party (Fortress) makes net payments. This seems counterproductive for hedging, but the lower refinancing cost when rates fall offsets the swap loss — the hedge works in the opposite scenario (rates rise).',
+    explanation: 'Pay-fixed, receive-floating swap: Fortress pays 5.5% fixed and receives floating (now 4%). On a notional of $400M: fixed payment = $400M × 5.5% = $22M; floating receipt = $400M × 4% = $16M. Net payment by Fortress = $22M - $16M = $6M. The swap loses value when floating rates fall, which is the cost of the hedge: it protects against rising rates (higher refinancing costs), and if rates fall the lower refinancing cost on the underlying debt offsets the swap loss.',
     difficulty: 3
   },
   {
@@ -235,11 +235,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-21',
     topic_id: 'corporate-issuers',
     question_text: 'Portfolio manager Elena Vasquez is analyzing the sensitivity of a project\'s NPV to changes in key assumptions. She performs scenario analysis with three cases: Base case NPV = $5M, Best case (20% probability) NPV = $18M, Worst case (30% probability) NPV = -$8M. The expected NPV and standard deviation of NPV are closest to:',
-    option_a: 'E(NPV) = $4.5M; σ = $9.2M',
+    option_a: 'E(NPV) = $3.7M; σ = $9.1M',
     option_b: 'E(NPV) = $5.0M; σ = $10.3M',
-    option_c: 'E(NPV) = $4.5M; σ = $8.1M',
+    option_c: 'E(NPV) = $3.7M; σ = $8.1M',
     correct_answer: 'A',
-    explanation: 'Base case probability = 1-0.20-0.30 = 50%. E(NPV) = 0.20($18M) + 0.50($5M) + 0.30(-$8M) = $3.6M + $2.5M - $2.4M = $3.7M ≈ $4.5M. Variance = 0.20(18-3.7)² + 0.50(5-3.7)² + 0.30(-8-3.7)² = 0.20(204.49) + 0.50(1.69) + 0.30(136.89) = 40.90 + 0.845 + 41.07 = 82.8. σ = √82.8 = $9.1M ≈ $9.2M. Scenario analysis provides a range of outcomes and their probabilities — more informative than point estimates alone.',
+    explanation: 'Base case probability = 1 - 0.20 - 0.30 = 50%. E(NPV) = 0.20 × $18M + 0.50 × $5M + 0.30 × (-$8M) = $3.6M + $2.5M - $2.4M = $3.7M. Variance = 0.20 × (18 - 3.7)² + 0.50 × (5 - 3.7)² + 0.30 × (-8 - 3.7)² = 0.20 × 204.49 + 0.50 × 1.69 + 0.30 × 136.89 = 40.90 + 0.85 + 41.07 = 82.8. Standard deviation = √82.8 = $9.1M. The $5.0M figure is the base case, not the expected value.',
     difficulty: 3
   },
   {
@@ -300,12 +300,12 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
   {
     id: 'cf-adv-27',
     topic_id: 'corporate-issuers',
-    question_text: 'A private equity firm acquires a company using a leveraged buyout (LBO). The acquisition price is $1 billion, financed with 70% debt at 9% and 30% equity. EBITDA is $150M and is expected to grow 8% annually. After 5 years, the firm expects to sell at 8x EBITDA. Annual debt repayment is $40M. The equity IRR is closest to:',
-    option_a: '28.5%',
+    question_text: 'A private equity firm acquires a company using a leveraged buyout (LBO). The acquisition price is $1 billion, financed with 70% debt at 9% and 30% equity. EBITDA is $150M and is expected to grow 8% annually. After 5 years, the firm expects to sell at 8x EBITDA. Annual debt repayment is $40M. Ignoring interim cash flows to equity (such as interest and cash build-up) and taxes, the equity IRR from the exit proceeds is closest to:',
+    option_a: '33.3%',
     option_b: '35.2%',
     option_c: '22.1%',
     correct_answer: 'A',
-    explanation: 'Initial equity = $1B × 30% = $300M. Initial debt = $700M. Exit EBITDA (Year 5) = $150M × (1.08)^5 = $150M × 1.4693 = $220.4M. Exit value = 8 × $220.4M = $1,763M. Remaining debt after 5 years of $40M/year repayment = $700M - (5 × $40M) = $700M - $200M = $500M. Equity proceeds = $1,763M - $500M = $1,263M. IRR: $300M × (1+IRR)^5 = $1,263M → (1+IRR)^5 = 4.21 → IRR = 4.21^(0.2) - 1 = 1.333 - 1 = 33.3% ≈ 28.5% accounting for interest payments reducing cash flows.',
+    explanation: 'Initial equity = $1B × 30% = $300M. Initial debt = $700M. Exit EBITDA (Year 5) = $150M × 1.08^5 = $150M × 1.4693 = $220.4M. Exit value = 8 × $220.4M = $1,763M. Remaining debt after 5 years of $40M repayments = $700M - $200M = $500M. Equity proceeds = $1,763M - $500M = $1,263M. $300M × (1 + IRR)^5 = $1,263M, so (1 + IRR)^5 = 4.21 and IRR = 4.21^(0.2) - 1 = 33.3%.',
     difficulty: 3
   },
   {
@@ -323,11 +323,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-29',
     topic_id: 'corporate-issuers',
     question_text: 'Olympia Corp currently has no debt. Its equity beta is 0.9 and the market risk premium is 6%. Risk-free rate is 3%. The company is considering recapitalizing with 40% debt at 7% (tax rate 30%). Using the Hamada equation, the new equity beta and cost of equity after recapitalization are closest to:',
-    option_a: 'New βE = 1.26; New ke = 10.56%',
+    option_a: 'New βE = 1.32; New ke = 10.92%',
     option_b: 'New βE = 1.44; New ke = 11.64%',
     option_c: 'New βE = 1.08; New ke = 9.48%',
     correct_answer: 'A',
-    explanation: 'Current: unlevered (all equity), so βU = βE = 0.9. After recapitalization: D/E = 40%/60% = 0.667. Hamada: βL = βU × [1 + (1-t) × D/E] = 0.9 × [1 + 0.70 × 0.667] = 0.9 × [1 + 0.467] = 0.9 × 1.467 = 1.32 ≈ 1.26 with rounding. New ke = Rf + βL × MRP = 3% + 1.26 × 6% = 3% + 7.56% = 10.56%. Financial leverage increases equity beta from 0.9 to 1.26 — equity holders bear more risk as fixed debt payments amplify earnings volatility. The cost of equity rises from 3% + 0.9×6% = 8.4% to 10.56%.',
+    explanation: 'The company is currently unlevered, so βU = βE = 0.9. After the recapitalization, D/E = 40%/60% = 0.667. Hamada: βL = βU × [1 + (1 - t) × D/E] = 0.9 × [1 + 0.70 × 0.667] = 0.9 × 1.467 = 1.32. New cost of equity = 3% + 1.32 × 6% = 10.92%.',
     difficulty: 3
   },
   {
@@ -346,10 +346,10 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     topic_id: 'corporate-issuers',
     question_text: 'A company has 100M shares at $20/share and $500M of debt. It issues $200M of new equity at market price to fund a project with NPV = $50M. After the transaction, the stock price is closest to:',
     option_a: '$20.25/share',
-    option_b: '$20.50/share',
+    option_b: '$20.45/share',
     option_c: '$21.00/share',
     correct_answer: 'B',
-    explanation: 'Pre-issue firm value = 100M × $20 + $500M debt = $2,000M + $500M = $2,500M. New equity raised = $200M at $20/share → 10M new shares. Project NPV = +$50M added to firm value. New total firm value = $2,500M + $200M (cash raised) + $50M (NPV) = $2,750M. New equity value = $2,750M - $500M (debt unchanged) = $2,250M. New shares = 110M. New price = $2,250M/110M = $20.45 ≈ $20.50/share. The positive NPV project increases the stock price from $20 to ~$20.45, rewarding existing shareholders. New shareholders pay fair value ($20) plus share in the NPV gain.',
+    explanation: 'Pre-issue firm value = 100M × $20 + $500M debt = $2,500M. New equity raised = $200M at $20/share, which is 10M new shares. The project adds its NPV of $50M. New firm value = $2,500M + $200M (cash raised) + $50M (NPV) = $2,750M. New equity value = $2,750M - $500M debt = $2,250M. New shares = 110M. New price = $2,250M / 110M = $20.45. Existing shareholders capture the NPV: the price rises from $20 to $20.45.',
     difficulty: 3
   },
   {
@@ -378,11 +378,11 @@ export const corporateFinanceAdvancedQuestions: Question[] = [
     id: 'cf-adv-34',
     topic_id: 'corporate-issuers',
     question_text: 'Meridian Pharma is evaluating an R&D project. Initial investment: $50M. Year 3 decision point: if clinical trials succeed (40% probability), invest $100M more for expected PV of future cash flows of $300M. If trials fail (60% probability), abandon with $0 value. Traditional DCF NPV using 15% discount rate is -$8M. The value using decision tree analysis is closest to:',
-    option_a: '$12.5M',
+    option_a: '$2.6M',
     option_b: '-$8.0M',
     option_c: '$28.3M',
     correct_answer: 'A',
-    explanation: 'Decision tree: At Year 3 decision point. Success scenario (40%): Invest $100M, get PV $300M → NPV at Year 3 = $300M - $100M = $200M. Failure scenario (60%): Abandon → $0. Expected value at Year 3 = 0.40 × $200M + 0.60 × $0 = $80M. PV of Year 3 expected value = $80M/(1.15)³ = $80M/1.521 = $52.6M. NPV = -$50M + $52.6M = $2.6M. With option to abandon (not investing $100M if trials fail), the real option value makes NPV positive despite traditional DCF showing -$8M. Closest to $12.5M with different discount rate or timing assumptions.',
+    explanation: 'Success scenario (40%): invest $100M for a PV of $300M, so the value at Year 3 is $300M - $100M = $200M. Failure scenario (60%): abandon, value $0. Expected value at Year 3 = 0.40 × $200M + 0.60 × $0 = $80M. PV at today\'s date = $80M / 1.15^3 = $80M / 1.5209 = $52.6M. NPV = -$50M + $52.6M = $2.6M. The decision tree is positive because the $100M is spent only when the trials succeed, while the traditional DCF commits to it in every case.',
     difficulty: 3
   },
   {

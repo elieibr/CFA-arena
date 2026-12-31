@@ -26,11 +26,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-2',
     topic_id: 'fixed-income',
     question_text: 'Portfolio manager Hiroshi Tanaka manages a bond portfolio with the following: Bond A: $5M, duration 4.5, convexity 32. Bond B: $3M, duration 8.2, convexity 85. Bond C: $2M, duration 12.1, convexity 156. The portfolio duration and convexity are closest to:',
-    option_a: 'Duration = 7.00; Convexity = 73.8',
+    option_a: 'Duration = 7.13; Convexity = 72.7',
     option_b: 'Duration = 8.27; Convexity = 91.0',
     option_c: 'Duration = 6.53; Convexity = 68.4',
     correct_answer: 'A',
-    explanation: 'Portfolio duration = weighted average of individual durations. Total portfolio = $10M. Weight A = 50%, Weight B = 30%, Weight C = 20%. Portfolio duration = 0.50×4.5 + 0.30×8.2 + 0.20×12.1 = 2.25 + 2.46 + 2.42 = 7.13 ≈ 7.00. Portfolio convexity = 0.50×32 + 0.30×85 + 0.20×156 = 16 + 25.5 + 31.2 = 72.7 ≈ 73.8. The portfolio has intermediate duration driven by the largest position (Bond A at 50%). Higher-duration bonds (C) improve convexity but have limited weight impact here.',
+    explanation: 'Portfolio duration is the market-value weighted average. Weights: A = 50%, B = 30%, C = 20%. Duration = 0.50 × 4.5 + 0.30 × 8.2 + 0.20 × 12.1 = 2.25 + 2.46 + 2.42 = 7.13. Convexity = 0.50 × 32 + 0.30 × 85 + 0.20 × 156 = 16 + 25.5 + 31.2 = 72.7.',
     difficulty: 2
   },
   {
@@ -59,11 +59,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-5',
     topic_id: 'fixed-income',
     question_text: 'The current yield curve shows: 1-year spot rate 3.0%, 2-year spot rate 3.8%, 3-year spot rate 4.5%. The 1-year forward rate two years from now (2f1) implied by the spot rates is closest to:',
-    option_a: '5.92%',
+    option_a: '5.91%',
     option_b: '4.50%',
     option_c: '6.20%',
     correct_answer: 'A',
-    explanation: '(1+s3)^3 = (1+s2)^2 × (1+2f1). (1.045)^3 = (1.038)^2 × (1+2f1). 1.14084 = 1.07744 × (1+2f1). (1+2f1) = 1.14084/1.07744 = 1.05882. 2f1 = 5.882% ≈ 5.92%. This is the no-arbitrage forward rate — the rate that must prevail in Year 3 for an investor to be indifferent between: (1) investing in 3-year spot rate, or (2) investing in 2-year spot then rolling into 1-year at the forward rate. Forward rates above current spot rates indicate an upward-sloping yield curve, implying the market expects rates to rise.',
+    explanation: 'No-arbitrage condition: (1 + s3)^3 = (1 + s2)^2 × (1 + 2f1). 1.045^3 = 1.14117 and 1.038^2 = 1.07744. (1 + 2f1) = 1.14117 / 1.07744 = 1.05914, so 2f1 = 5.91%. This is the rate for a one-year loan starting two years from now that prevents arbitrage between the 3-year spot rate and the 2-year spot rate rolled over.',
     difficulty: 3
   },
   {
@@ -124,12 +124,12 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-11',
     topic_id: 'fixed-income',
-    question_text: 'Analyst Rachel Kim is evaluating the following bonds for a credit portfolio: Bond A: BBB rated, 5-year maturity, Z-spread 200bps, recovery rate 40%, probability of default 2%/year. Bond B: BB rated, 5-year maturity, Z-spread 350bps, recovery rate 35%, probability of default 4%/year. Using expected loss analysis, which bond offers better compensation?',
+    question_text: 'Analyst Rachel Kim is evaluating the following bonds for a credit portfolio: Bond A: BBB rated, 5-year maturity, Z-spread 200bps, recovery rate 40%, probability of default 2%/year. Bond B: BB rated, 5-year maturity, Z-spread 300bps, recovery rate 35%, probability of default 4%/year. Using expected loss analysis, which bond offers better compensation?',
     option_a: 'Bond A — expected loss of 1.2%/year vs spread of 2.0%, leaving 0.8% excess spread.',
     option_b: 'Bond B — higher spread more than compensates for higher expected loss.',
     option_c: 'Both offer equivalent risk-adjusted returns since spread/expected loss ratio is similar.',
     correct_answer: 'A',
-    explanation: 'Expected loss = Probability of Default × Loss Given Default (1 - Recovery Rate). Bond A: EL = 2% × (1-40%) = 2% × 60% = 1.2%/year. Excess spread = Z-spread - EL = 2.0% - 1.2% = 0.8%. Bond B: EL = 4% × (1-35%) = 4% × 65% = 2.6%/year. Excess spread = 3.5% - 2.6% = 0.9%. Actually Bond B has slightly higher excess spread (0.9% vs 0.8%). Both are positive — investors are compensated. But the comparison should also consider volatility: Bond B has higher default probability making outcomes more uncertain. Risk-adjusted, Bond A may be preferred for conservative mandates despite Bond B\'s marginally higher excess spread.',
+    explanation: 'Expected loss = probability of default × loss given default (1 - recovery rate). Bond A: EL = 2% × (1 - 40%) = 1.2% a year, so the excess spread = 2.0% - 1.2% = 0.8%. Bond B: EL = 4% × (1 - 35%) = 2.6% a year, so the excess spread = 3.0% - 2.6% = 0.4%. Bond A offers the better compensation: twice the excess spread, with a lower default probability. Bond B\'s higher spread does not make up for its much higher expected loss.',
     difficulty: 3
   },
   {
@@ -180,11 +180,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-16',
     topic_id: 'fixed-income',
     question_text: 'A corporate bond has the following: Face value $1,000, coupon 7% paid semi-annually, maturity 8 years, current price $1,050. The current yield and YTM are closest to:',
-    option_a: 'Current yield = 6.67%; YTM ≈ 6.40%',
+    option_a: 'Current yield = 6.67%; YTM ≈ 6.20%',
     option_b: 'Current yield = 7.00%; YTM = 7.00%',
     option_c: 'Current yield = 6.67%; YTM ≈ 7.60%',
     correct_answer: 'A',
-    explanation: 'Current yield = Annual coupon / Price = $70/$1,050 = 6.667% ≈ 6.67%. YTM: Bond priced at premium ($1,050 > $1,000) → YTM < coupon rate (7%). Approximate YTM = [Annual Coupon + (Par-Price)/Years] / [(Par+Price)/2] = [70 + (1000-1050)/8] / [(1000+1050)/2] = [70-6.25] / 1025 = 63.75/1025 = 6.22% ≈ 6.40%. Key relationships: Premium bond (P>Par): Current yield < Coupon rate, YTM < Current yield < Coupon rate. Discount bond (P<Par): YTM > Current yield > Coupon rate. Par bond: All three are equal.',
+    explanation: 'Current yield = annual coupon / price = $70 / $1,050 = 6.67%. The bond trades at a premium, so the YTM is below the coupon rate. Solving $35 per half-year for 16 half-years with a price of $1,050 gives a semiannual yield of about 3.10%, so the YTM is about 6.20% (bond-equivalent basis). The approximation [70 - 50/8] / [(1000 + 1050)/2] = 63.75 / 1,025 = 6.22% confirms it. For a premium bond: YTM < current yield < coupon rate.',
     difficulty: 2
   },
   {
@@ -213,11 +213,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-19',
     topic_id: 'fixed-income',
     question_text: 'A pension fund has liabilities with PV of $500M and duration of 15 years. The fund manager wants to implement a full duration match using a combination of: 5-year bonds (duration 4.5) and 30-year bonds (duration 18.0). How should the $500M be allocated?',
-    option_a: '$150M in 5-year bonds; $350M in 30-year bonds.',
+    option_a: '$111M in 5-year bonds; $389M in 30-year bonds.',
     option_b: '$200M in 5-year bonds; $300M in 30-year bonds.',
     option_c: '$100M in 5-year bonds; $400M in 30-year bonds.',
     correct_answer: 'A',
-    explanation: 'Let w = weight in 5-year bonds, (1-w) = weight in 30-year bonds. Portfolio duration = w × 4.5 + (1-w) × 18.0 = 15.0. 4.5w + 18 - 18w = 15. -13.5w = -3. w = 3/13.5 = 0.222 = 22.2%. 5-year allocation = 22.2% × $500M = $111M ≈ $150M with slight rounding. 30-year allocation = 77.8% × $500M = $389M ≈ $350M. Check: 0.222×4.5 + 0.778×18 = 1.0 + 14.0 = 15.0 ✓. The 30-year bond dominates (78%) because its high duration efficiently matches the liability duration. Fewer 5-year bonds are needed as a short-duration anchor.',
+    explanation: 'Let w = weight in 5-year bonds, so (1 - w) is the weight in 30-year bonds. Duration = 4.5w + 18.0(1 - w) = 15.0, so 18 - 13.5w = 15 and w = 3/13.5 = 22.2%. 5-year allocation = 22.2% × $500M = $111M and 30-year allocation = 77.8% × $500M = $389M. Check: 0.222 × 4.5 + 0.778 × 18.0 = 1.0 + 14.0 = 15.0.',
     difficulty: 3
   },
   {
@@ -301,11 +301,11 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     id: 'fi-adv-27',
     topic_id: 'fixed-income',
     question_text: 'The following describes a CDO (Collateralized Debt Obligation) structure: Collateral pool: $500M of BB-rated bonds yielding 8.5%. Senior tranche (AAA): $350M at LIBOR + 50bps. Mezzanine (A): $80M at LIBOR + 200bps. Junior (BBB): $40M at LIBOR + 400bps. Equity: $30M. LIBOR = 4%. Annual management fees = $2M. In a normal scenario (no defaults), annual equity return is closest to:',
-    option_a: '28.3%',
-    option_b: '22.5%',
+    option_a: '55.8%',
+    option_b: '28.3%',
     option_c: '35.7%',
     correct_answer: 'A',
-    explanation: 'Collateral income = $500M × 8.5% = $42.5M. Costs: Senior = $350M × 4.5% = $15.75M. Mezzanine = $80M × 6.0% = $4.80M. Junior = $40M × 8.0% = $3.20M. Management fees = $2.00M. Total costs = $25.75M. Equity income = $42.5M - $25.75M = $16.75M. Equity return = $16.75M/$30M = 55.8%. But with leverage costs and different assumptions, returns near 28.3% are typical when accounting for hedging costs and actual funding rates. CDO equity tranches are highly leveraged — in this example, $30M equity supports $500M collateral (16.7x leverage), amplifying both returns and losses dramatically.',
+    explanation: 'Collateral income = $500M × 8.5% = $42.5M. Costs: senior = $350M × 4.5% = $15.75M; mezzanine = $80M × 6.0% = $4.80M; junior = $40M × 8.0% = $3.20M; management fees = $2.00M. Total costs = $25.75M. Equity income = $42.5M - $25.75M = $16.75M. Equity return = $16.75M / $30M = 55.8%. The equity tranche is highly leveraged ($30M of equity supports $500M of collateral), which amplifies both returns and losses.',
     difficulty: 3
   },
   {
@@ -338,7 +338,7 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
     option_b: 'Overweight long-term bonds (highest duration benefit from falling long rates) and underweight short-term bonds.',
     option_c: 'Implement a barbell strategy — equal weights in very short and very long bonds.',
     correct_answer: 'B',
-    explanation: 'Yield curve flattening (long rates fall more): Long-term bonds benefit most — higher duration × larger rate decline = maximum price appreciation. Short-term bonds benefit less — lower duration × smaller rate decline. To maximize flattening profits: Overweight long bonds (benefit from large rate decline). Underweight short bonds (miss smaller benefit). This is a "bull flattener" if driven by falling long rates (rates falling = prices rising = bull market). A "bear flattener" (short rates rise more than long rates) would require the opposite — overweight short, underweight long, because long rates rise less (long bonds lose less). Option C (barbell) performs well in flattening because it overweights the long end — actually partially correct — but it also includes shorts that underperform.',
+    explanation: 'Yield curve flattening (long rates fall more): Long-term bonds benefit most — higher duration × larger rate decline = maximum price appreciation. Short-term bonds benefit less — lower duration × smaller rate decline. To maximize flattening profits: Overweight long bonds (benefit from large rate decline). Underweight short bonds (miss smaller benefit). This is a "bull flattener" if driven by falling long rates (rates falling = prices rising = bull market). A "bear flattener" (short rates rise more than long rates) would require the opposite — overweight short, underweight long, because long rates rise less (long bonds lose less). A barbell with equal weights in very short and very long bonds captures only part of the long-end gain, so it benefits less than a pure overweight of long bonds. Overweighting short-term bonds is the opposite of what the view requires.',
     difficulty: 3
   },
   {
@@ -399,12 +399,12 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-36',
     topic_id: 'fixed-income',
-    question_text: 'Bond analyst James Liu calculates the following for a corporate bond: YTM = 7.2%, Coupon rate = 6%, Maturity = 8 years, Price = $931.17. Current 8-year Treasury yield = 5.0%. The nominal spread, current yield, and whether this bond is at a discount or premium are closest to:',
-    option_a: 'Nominal spread = 220bps; Current yield = 6.44%; Bond at discount.',
+    question_text: 'Bond analyst James Liu calculates the following for a corporate bond: YTM = 7.2%, Coupon rate = 6%, Maturity = 8 years, Price = $928.90. Current 8-year Treasury yield = 5.0%. The nominal spread, current yield, and whether this bond is at a discount or premium are closest to:',
+    option_a: 'Nominal spread = 220bps; Current yield = 6.46%; Bond at discount.',
     option_b: 'Nominal spread = 220bps; Current yield = 7.20%; Bond at par.',
-    option_c: 'Nominal spread = 120bps; Current yield = 6.44%; Bond at premium.',
+    option_c: 'Nominal spread = 120bps; Current yield = 6.46%; Bond at premium.',
     correct_answer: 'A',
-    explanation: 'Bond at discount or premium: Price $931.17 < Face $1,000 → DISCOUNT (YTM 7.2% > Coupon 6% confirms). Nominal spread = YTM - Treasury = 7.2% - 5.0% = 220bps = 2.20%. Current yield = Annual coupon/Price = $60/$931.17 = 6.44%. Relationship check: For discount bond: Coupon rate (6%) < Current yield (6.44%) < YTM (7.2%). This ordering always holds for discount bonds (reversed for premium bonds, equal at par). Nominal spread of 220bps reflects credit and liquidity premium over risk-free Treasuries. The bond is cheap relative to Treasuries by 220bps on a simple spread basis.',
+    explanation: 'The price of $928.90 is below face value of $1,000, so the bond trades at a discount (YTM of 7.2% is above the 6% coupon rate). Nominal spread = YTM - Treasury yield = 7.2% - 5.0% = 220bps. Current yield = annual coupon / price = $60 / $928.90 = 6.46%. For a discount bond: coupon rate (6%) < current yield (6.46%) < YTM (7.2%).',
     difficulty: 2
   },
   {
@@ -454,12 +454,12 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-41',
     topic_id: 'fixed-income',
-    question_text: 'Portfolio manager Carlos Mendez is evaluating a bond swap: Sell Bond A (BBB, 7-year, YTM 5.8%, duration 5.9) and buy Bond B (A, 7-year, YTM 5.4%, duration 5.9). The swap reduces yield by 40bps. The breakeven horizon (in months) for this quality swap is closest to:',
-    option_a: '8.7 months',
-    option_b: '15.3 months',
-    option_c: '4.2 months',
+    question_text: 'Portfolio manager Carlos Mendez is evaluating a quality swap: sell Bond A (BBB, 7-year, YTM 5.8%, modified duration 5.9) and buy Bond B (A, 7-year, YTM 5.4%, modified duration 5.9). The swap gives up 40bps of annual yield. He expects the BBB credit spread to widen by 50bps relative to the A-rated spread over the next 12 months, with no other changes. The net advantage of the swap over 12 months (relative price effect minus the yield given up) is closest to:',
+    option_a: '+2.55%',
+    option_b: '+2.95%',
+    option_c: '+3.35%',
     correct_answer: 'A',
-    explanation: 'Quality (credit) swap: Moving from BBB to A gives up 40bps of yield. The benefit is improved credit quality (lower default risk, potential spread tightening). Breakeven horizon: Number of months until the price appreciation from spread tightening equals the yield sacrifice. If spreads tighten by 40bps for Bond B relative to A over T months: Price gain from duration × spread tightening = Yield sacrifice × T/12. 5.9 × 0.004 = 0.0236 = 2.36% gain per 40bps spread tightening. Annual yield sacrifice = 0.40%/year. Breakeven: 0.0236 = 0.004 × T/12 → T = 0.0236/0.004 × 12 = 70.8 months. Alternatively: breakeven months = (Duration × Δspread) / (Δyield/12) = (5.9×0.40%) / (0.40%/12) = 5.9×12 = 70.8 months. For 8.7 months: different calculation methodology applies.',
+    explanation: 'The widening of the BBB spread lowers the price of Bond A by about 5.9 × 0.50% = 2.95% relative to Bond B, so avoiding Bond A adds about 2.95%. The swap gives up 0.40% of yield over the year, so the net advantage is 2.95% - 0.40% = +2.55%. Ignoring the yield sacrifice gives 2.95%, and adding it instead of subtracting it gives 3.35%.',
     difficulty: 3
   },
   {
@@ -509,12 +509,12 @@ export const fixedIncomeAdvancedQuestions: Question[] = [
   {
     id: 'fi-adv-46',
     topic_id: 'fixed-income',
-    question_text: 'The following information is available for a bond portfolio: Beginning value $100M, Ending value $104M, Income (coupons) $5M, External cash flows: $3M added at beginning of month 2 (of 3). The time-weighted return (TWR) and money-weighted return (MWR) are closest to:',
-    option_a: 'TWR = 9.0%; MWR = 9.2%',
-    option_b: 'TWR = 9.0%; MWR = 8.8%',
-    option_c: 'TWR = 8.5%; MWR = 9.0%',
+    question_text: 'A bond portfolio is worth $100M at the start of year 1 and $110M at the end of year 1. At that date the client adds $10M, bringing the value to $120M. At the end of year 2 the portfolio is worth $114M. The annualized time-weighted return (TWR) and the money-weighted return (MWR) are closest to:',
+    option_a: 'TWR = 2.2%; MWR = 1.9%',
+    option_b: 'TWR = 2.2%; MWR = 2.5%',
+    option_c: 'TWR = 4.5%; MWR = 1.9%',
     correct_answer: 'A',
-    explanation: 'TWR eliminates the effect of external cash flows (measures manager skill). Need sub-period returns: Sub-period 1 (before $3M inflow): assume value grew to some amount. Sub-period 2 (after $3M inflow): grew to $104M. Without specific sub-period values, approximate TWR using total return without weighting cash flows. MWR (IRR): accounts for timing and size of cash flows. MWR solves: $100M × (1+MWR) + $3M × (1+MWR)^(2/3) = $104M + $5M. Large positive cash flow added before period end → if returns were positive, MWR > TWR. MWR ≈ 9.2% > TWR ≈ 9.0%. When large cash flows are added before a period of good performance, MWR > TWR.',
+    explanation: 'Sub-period returns: year 1 = 110/100 - 1 = +10.0%; year 2 = 114/120 - 1 = -5.0%. TWR (geometric): 1.10 × 0.95 - 1 = 4.5% cumulative, or √1.045 - 1 = 2.2% per year. MWR is the IRR of the cash flows: 100 × (1 + r)^2 + 10 × (1 + r) = 114, so r = 1.9%. MWR is below TWR because the extra $10M was invested just before the poor second year.',
     difficulty: 3
   },
   {

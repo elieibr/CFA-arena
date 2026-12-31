@@ -181,10 +181,10 @@ export const fraAdvancedQuestions: Question[] = [
     topic_id: 'financial-statement-analysis',
     question_text: 'Omega Corp has 50M basic shares outstanding. It also has: 5M stock options with exercise price $20 (current stock price $30), 2M convertible preferred shares convertible into 4M common shares (preferred dividends $6M), and $50M convertible bonds at 6% convertible into 3M shares (tax rate 30%). Diluted EPS denominator is closest to:',
     option_a: '55.67M shares',
-    option_b: '59.33M shares',
+    option_b: '58.67M shares',
     option_c: '62M shares',
     correct_answer: 'B',
-    explanation: 'Treasury stock method for options: Proceeds = 5M × $20 = $100M. Shares bought back = $100M/$30 = 3.33M. Net new shares = 5M - 3.33M = 1.67M. Convertible preferred: add 4M shares (and add back $6M preferred dividends to numerator). Convertible bonds: add 3M shares (and add back $50M × 6% × (1-30%) = $2.1M to numerator). Diluted shares = 50M + 1.67M + 4M + 3M = 58.67M ≈ 59.33M with rounding. Must check if each security is dilutive (reduces EPS) before including.',
+    explanation: 'Treasury stock method for options: proceeds = 5M × $20 = $100M. Shares bought back = $100M/$30 = 3.33M. Net new shares = 5M - 3.33M = 1.67M. Convertible preferred: add 4M shares (and add back $6M preferred dividends to the numerator). Convertible bonds: add 3M shares (and add back $50M × 6% × (1-30%) = $2.1M to the numerator). Diluted shares = 50M + 1.67M + 4M + 3M = 58.67M. Each security must be tested for dilution (it must reduce EPS) before it is included.',
     difficulty: 3
   },
   {
@@ -333,12 +333,12 @@ export const fraAdvancedQuestions: Question[] = [
   {
     id: 'fra-adv-30',
     topic_id: 'financial-statement-analysis',
-    question_text: 'Summit Corp has net revenues of $2,000M and the following cost structure: COGS $1,200M, SG&A $300M, Depreciation $100M, Interest $80M, Tax rate 28%. An activist investor argues the company has significant operating leverage. If revenues increase 10%, the percentage increase in EBIT is closest to:',
+    question_text: 'Summit Corp has net revenues of $2,000M and the following cost structure: COGS $1,200M (fully variable with revenue), SG&A $300M (fixed), Depreciation $100M (fixed), Interest $80M, Tax rate 28%. An activist investor argues the company has significant operating leverage. If revenues increase 10%, the percentage increase in EBIT is closest to:',
     option_a: '25%',
-    option_b: '37.5%',
+    option_b: '20%',
     option_c: '50%',
     correct_answer: 'B',
-    explanation: 'Current EBIT = Revenue - COGS - SG&A - D&A = 2,000-1,200-300-100 = $400M. Assuming variable costs (COGS, some SG&A) and fixed costs (D&A, some SG&A). If we assume COGS is fully variable (60% of revenue) and SG&A + D&A are fixed: New Revenue = $2,200M. New COGS = $1,320M (60% variable). Fixed costs = $400M (SG&A + D&A unchanged). New EBIT = 2,200-1,320-400 = $480M. % Change = (480-400)/400 = 20%. Degree of Operating Leverage = %ΔEBIT/%ΔRevenue. For 37.5% EBIT increase: DOL = 37.5%/10% = 3.75x. This requires contribution margin analysis.',
+    explanation: 'Current EBIT = 2,000 - 1,200 - 300 - 100 = $400M. COGS is variable (60% of revenue) and SG&A and depreciation are fixed. New revenue = $2,200M, new COGS = $1,320M, fixed costs stay at $400M, so new EBIT = 2,200 - 1,320 - 400 = $480M. The change in EBIT is (480 - 400)/400 = 20%. The degree of operating leverage is 20%/10% = 2.0.',
     difficulty: 3
   },
   {
@@ -444,11 +444,11 @@ export const fraAdvancedQuestions: Question[] = [
     id: 'fra-adv-40',
     topic_id: 'financial-statement-analysis',
     question_text: 'Analyst David Park calculates the following for Meridian Corp: Net Income $80M, Shares Outstanding 40M, Convertible bonds ($200M, 5%, convertible into 8M shares), Options (2M options, exercise price $25, current stock price $40), Tax rate 30%. Diluted EPS is closest to:',
-    option_a: '$1.74',
+    option_a: '$1.78',
     option_b: '$1.92',
     option_c: '$2.00',
     correct_answer: 'A',
-    explanation: 'Basic EPS = $80M/40M = $2.00. Options (treasury stock method): Proceeds = 2M × $25 = $50M. Shares repurchased = $50M/$40 = 1.25M. Net new shares = 2M-1.25M = 0.75M. Convertible bonds: Interest saved = $200M × 5% × (1-30%) = $7M. New shares = 8M. Check dilution: EPS impact = $7M/8M = $0.875 < Basic EPS $2.00 → dilutive ✓. Diluted NI = $80M + $7M = $87M. Diluted shares = 40M + 0.75M + 8M = 48.75M. Diluted EPS = $87M/48.75M = $1.785 ≈ $1.74 with rounding.',
+    explanation: 'Basic EPS = $80M/40M = $2.00. Options (treasury stock method): proceeds = 2M × $25 = $50M. Shares repurchased = $50M/$40 = 1.25M. Net new shares = 2M - 1.25M = 0.75M. Convertible bonds (if-converted): interest saved = $200M × 5% × (1 - 30%) = $7M and new shares = 8M. The bonds are dilutive because $7M/8M = $0.875 per share is below basic EPS of $2.00. Diluted net income = $80M + $7M = $87M. Diluted shares = 40M + 0.75M + 8M = 48.75M. Diluted EPS = $87M/48.75M = $1.78.',
     difficulty: 3
   },
   {
@@ -470,7 +470,7 @@ export const fraAdvancedQuestions: Question[] = [
     option_b: 'FCFF = Net Income + D&A + Interest(1-t) - Capex - ΔWCN',
     option_c: 'Both formulas are equivalent and produce the same FCFF.',
     correct_answer: 'C',
-    explanation: 'Both FCFF formulas are mathematically equivalent. Formula 1: FCFF = EBIT(1-t) + D&A - Capex - ΔWCN. EBIT = Revenue - Operating Costs - D&A = 900-640-80 = $180M. EBIT(1-t) = 180 × (1-0.40) = $108M (tax rate = 24/(36+24+40) = 24%). Formula 2: FCFF = NI + D&A + Int(1-t) - Capex - ΔWCN = 36+80+40(0.60) - Capex - ΔWCN = 36+80+24 = $140M before capex/WC. Both formulas give identical results when derived consistently — the choice depends on data availability. FCFF is pre-debt (available to all capital providers), hence the interest add-back.',
+    explanation: 'Both FCFF formulas are equivalent. EBIT = EBITDA - depreciation - amortization = 180 - 60 - 20 = $100M. EBT = EBIT - interest = 100 - 40 = $60M, and net income = 60 - 24 tax = $36M, so the tax rate is 24/60 = 40%. Formula 1: EBIT(1-t) + D&A = 100 × 0.60 + 80 = $140M before capex and working capital investment. Formula 2: NI + D&A + Int(1-t) = 36 + 80 + 40 × 0.60 = $140M before capex and working capital investment. FCFF is available to all capital providers, which is why interest (after tax) is added back to net income.',
     difficulty: 3
   },
   {
@@ -521,11 +521,11 @@ export const fraAdvancedQuestions: Question[] = [
     id: 'fra-adv-47',
     topic_id: 'financial-statement-analysis',
     question_text: 'The following financial data is available: Current ratio 2.5x, Quick ratio 1.8x, Cash ratio 0.9x, Current liabilities $400M. An analyst can determine which of the following from this data?',
-    option_a: 'Inventory = $280M, Receivables = $360M, Cash = $360M.',
+    option_a: 'Inventory = $280M, Receivables = $270M, Cash = $360M.',
     option_b: 'Inventory = $280M, Cash + Receivables = $720M, Cash = $360M.',
-    option_c: 'Total current assets = $1,000M, with inventory representing 28% of current assets.',
+    option_c: 'Total current assets = $1,000M, with inventory representing 20% of current assets.',
     correct_answer: 'B',
-    explanation: 'Current assets = Current ratio × CL = 2.5 × $400M = $1,000M. Quick assets (cash + receivables) = Quick ratio × CL = 1.8 × $400M = $720M. Cash = Cash ratio × CL = 0.9 × $400M = $360M. Inventory = Current assets - Quick assets = $1,000M - $720M = $280M. Receivables = Quick assets - Cash = $720M - $360M = $360M. Option A incorrectly states cash = $360M separately (correct) but also states receivables = $360M AND inventory = $280M (all correct actually). Option B correctly identifies the cash + receivables aggregate and cash separately. Option C: inventory = $280M/$1,000M = 28% ✓ but the other detail in B is also correct.',
+    explanation: 'Current assets = current ratio × current liabilities = 2.5 × $400M = $1,000M. Quick assets (cash + receivables) = 1.8 × $400M = $720M. Cash = 0.9 × $400M = $360M, so receivables = 720 - 360 = $360M. Inventory = current assets - quick assets = 1,000 - 720 = $280M, which is 28% of current assets. Only the answer giving inventory of $280M, cash plus receivables of $720M and cash of $360M is fully consistent with the ratios.',
     difficulty: 2
   },
   {

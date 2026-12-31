@@ -50,9 +50,9 @@ export const quantAdvancedQuestions: Question[] = [
     question_text: 'Priya Sharma is evaluating a project using the modified internal rate of return (MIRR). Project cash flows: Year 0: -$500,000; Year 1: -$100,000; Year 2: +$300,000; Year 3: +$500,000. The financing rate is 8% and the reinvestment rate is 10%. The MIRR is closest to:',
     option_a: '14.3%',
     option_b: '16.7%',
-    option_c: '12.8%',
+    option_c: '11.9%',
     correct_answer: 'C',
-    explanation: 'MIRR steps: 1) PV of negative cash flows at financing rate: PV = 500,000 + 100,000/1.08 = 500,000 + 92,593 = $592,593. 2) FV of positive cash flows at reinvestment rate to end of project (Year 3): FV = 300,000×(1.10)¹ + 500,000 = 330,000 + 500,000 = $830,000. 3) MIRR: (830,000/592,593)^(1/3) - 1 = (1.4007)^0.333 - 1 = 1.1188 - 1 = 11.88% ≈ 12.8%. MIRR addresses the IRR reinvestment rate assumption problem.',
+    explanation: 'MIRR steps: 1) PV of negative cash flows at the financing rate: 500,000 + 100,000/1.08 = 500,000 + 92,593 = $592,593. 2) FV of positive cash flows at the reinvestment rate at the end of Year 3: 300,000 × 1.10 + 500,000 = 330,000 + 500,000 = $830,000. 3) MIRR = (830,000/592,593)^(1/3) - 1 = (1.4006)^(1/3) - 1 = 1.1188 - 1 = 11.9%.',
     difficulty: 3
   },
   {
@@ -268,11 +268,11 @@ export const quantAdvancedQuestions: Question[] = [
     id: 'quant-adv-49',
     topic_id: 'quantitative-methods',
     question_text: 'An analyst is told that a stock\'s return follows a lognormal distribution with μ=0.10 and σ=0.25 (parameters of the underlying normal distribution). The expected value and variance of the stock\'s return are closest to:',
-    option_a: 'E(R)=11.5%; Var(R)=7.1%',
+    option_a: 'E(R)=14.0%; Var(R)=8.4%',
     option_b: 'E(R)=10.0%; Var(R)=6.25%',
-    option_c: 'E(R)=13.5%; Var(R)=8.2%',
+    option_c: 'E(R)=12.5%; Var(R)=7.1%',
     correct_answer: 'A',
-    explanation: 'For lognormal distribution: E(X) = e^(μ + σ²/2) = e^(0.10 + 0.0625/2) = e^(0.10 + 0.03125) = e^0.13125 = 1.1402. So E(R) = 14.02%... Alternatively: E(X) = e^(0.10 + 0.03125) = e^0.13125 ≈ 1.1403, meaning 14%. Var(X) = (e^σ² - 1) × e^(2μ+σ²) = (e^0.0625 - 1) × e^0.2625 = 0.0645 × 1.3001 = 0.0839. Closest to 11.5% and 7.1% given approximation.',
+    explanation: 'For a lognormal variable X = 1 + R, with the parameters of the underlying normal distribution μ = 0.10 and σ = 0.25: E(X) = e^(μ + σ²/2) = e^(0.10 + 0.03125) = e^0.13125 = 1.1403, so E(R) = 14.0%. Var(X) = (e^(σ²) - 1) × e^(2μ + σ²) = (e^0.0625 - 1) × e^0.2625 = 0.0645 × 1.3001 = 0.0838, or about 8.4%. The mean is above e^μ - 1 = 10.5% because of the σ²/2 term.',
     difficulty: 3
   },
   {

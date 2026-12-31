@@ -15,7 +15,7 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
     id: 'pm-adv-1',
     topic_id: 'portfolio-management',
     question_text: 'A portfolio has the following characteristics: Expected return 12%, Standard deviation 18%, Beta 1.2, Risk-free rate 3%, Market return 10%. The Sharpe ratio, Treynor ratio, and Jensen\'s alpha are closest to:',
-    option_a: 'Sharpe = 0.50; Treynor = 7.5%; Jensen\'s alpha = 0.6%',
+    option_a: 'Sharpe = 0.50; Treynor = 0.100; Jensen\'s alpha = 0.6%',
     option_b: 'Sharpe = 0.50; Treynor = 0.075; Jensen\'s alpha = 0.6%',
     option_c: 'Sharpe = 0.67; Treynor = 0.083; Jensen\'s alpha = 1.2%',
     correct_answer: 'B',
@@ -136,11 +136,11 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
     id: 'pm-adv-12',
     topic_id: 'portfolio-management',
     question_text: 'An investor has a portfolio with the following risk budget: Total portfolio tracking error = 6%. Factor risk: Market beta contributes 3%, sector bets contribute 2%, country bets contribute 0.5%. Residual (stock-specific) risk contributes to the remaining tracking error. The residual/idiosyncratic tracking error and the information ratio needed from each source to justify the risk taken are:',
-    option_a: 'Residual TE ≈ 2.3%; each risk source should be justified by expected active return.',
+    option_a: 'Residual TE ≈ 4.8%; each risk source should be justified by expected active return.',
     option_b: 'Residual TE = 0.5%; most risk comes from factor bets.',
     option_c: 'Residual TE = 6% since all tracking error is idiosyncratic.',
     correct_answer: 'A',
-    explanation: 'Risk budget decomposition: Total TE² = Σ(individual TE contributions²) + 2×covariances. Approximating (assuming independence): Total TE² = Market² + Sector² + Country² + Residual². 6² = 3² + 2² + 0.5² + Residual². 36 = 9 + 4 + 0.25 + Residual². Residual² = 36 - 13.25 = 22.75. Residual TE = √22.75 = 4.77% ≈ 2.3% with correlation adjustments reducing the number. Risk budgeting principle: Each risk source (factor bets, sector tilts, stock selection) should be justified by its expected contribution to active return. IR = Active return / Tracking error. If total target IR = 0.5, and total TE = 6%: Target active return = 3%. Each risk bucket must contribute proportional active return to justify its tracking error usage. Idiosyncratic risk (stock selection) typically has the highest IR potential for skilled managers.',
+    explanation: 'Assuming the sources are independent, total TE² = Market² + Sector² + Country² + Residual². 6² = 3² + 2² + 0.5² + Residual², so 36 = 9 + 4 + 0.25 + Residual² and Residual² = 22.75. Residual TE = √22.75 = 4.8%. Risk budgeting principle: each source of tracking error (factor bets, sector tilts, stock selection) should be justified by the active return expected from it. The information ratio is active return divided by tracking error: with a target IR of 0.5 and a total TE of 6%, the target active return is 3%, and each bucket must contribute enough active return for the risk it uses.',
     difficulty: 3
   },
   {
@@ -234,12 +234,12 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
   {
     id: 'pm-adv-21',
     topic_id: 'portfolio-management',
-    question_text: 'A risk manager is assessing a portfolio\'s tail risk. The portfolio has: Expected return 10%, Standard deviation 15%, Skewness -1.2, Excess kurtosis 4.8. The 99% VaR assuming normality is $23.5M (on a $100M portfolio). The actual 99% VaR is most likely:',
-    option_a: 'Greater than $23.5M because negative skewness and positive kurtosis indicate fat left tails — extreme losses are more likely than normality predicts.',
-    option_b: 'Equal to $23.5M — the normal distribution accurately captures tail risk for diversified portfolios.',
-    option_c: 'Less than $23.5M because the portfolio\'s positive expected return offsets tail risk.',
+    question_text: 'A risk manager is assessing a portfolio\'s tail risk. The portfolio has: Expected return 10%, Standard deviation 15%, Skewness -1.2, Excess kurtosis 4.8. The 99% VaR assuming normality is $25.0M (on a $100M portfolio). The actual 99% VaR is most likely:',
+    option_a: 'Greater than $25.0M because negative skewness and positive kurtosis indicate fat left tails — extreme losses are more likely than normality predicts.',
+    option_b: 'Equal to $25.0M — the normal distribution accurately captures tail risk for diversified portfolios.',
+    option_c: 'Less than $25.0M because the portfolio\'s positive expected return offsets tail risk.',
     correct_answer: 'A',
-    explanation: 'Non-normal distributions and VaR: Normal distribution assumption: VaR based on ±2.33 standard deviations at 99%. Assumes symmetric, thin-tailed returns. Actual portfolio characteristics: Skewness = -1.2: Left-skewed (more frequent/severe losses than gains). Excess kurtosis = 4.8: Fat tails (extreme events more common than normal). Combined effect: The left tail is heavier (more probability mass) than normal. At 99% confidence, the actual loss exceeds the normal VaR estimate. Expected Shortfall (CVaR) would show an even larger gap — the expected loss given VaR is exceeded is much higher than the normal model predicts. Practical implication: Using normal VaR underestimates tail risk → inadequate capital buffers → underestimated regulatory capital → potential financial distress in tail scenarios. This is why risk managers use historical simulation or Monte Carlo with fat-tailed distributions rather than purely parametric normal VaR.',
+    explanation: 'Non-normal distributions and VaR: Normal distribution assumption: VaR is based on 2.33 standard deviations at 99%: (2.33 × 15% - 10%) × $100M ≈ $25.0M. Assumes symmetric, thin-tailed returns. Actual portfolio characteristics: Skewness = -1.2: Left-skewed (more frequent/severe losses than gains). Excess kurtosis = 4.8: Fat tails (extreme events more common than normal). Combined effect: The left tail is heavier (more probability mass) than normal. At 99% confidence, the actual loss exceeds the normal VaR estimate. Expected Shortfall (CVaR) would show an even larger gap — the expected loss given VaR is exceeded is much higher than the normal model predicts. Practical implication: Using normal VaR underestimates tail risk → inadequate capital buffers → underestimated regulatory capital → potential financial distress in tail scenarios. This is why risk managers use historical simulation or Monte Carlo with fat-tailed distributions rather than purely parametric normal VaR.',
     difficulty: 3
   },
   {
@@ -257,11 +257,11 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
     id: 'pm-adv-23',
     topic_id: 'portfolio-management',
     question_text: 'Portfolio manager Marcus Thompson implements a "core-satellite" approach for a $100M client portfolio. Core (75%): Passive S&P 500 ETF. Satellite 1 (15%): Active small-cap manager (expected alpha 2%, TE 5%). Satellite 2 (10%): Active emerging markets (expected alpha 3%, TE 8%). The expected portfolio alpha and tracking error versus a total market benchmark are closest to:',
-    option_a: 'Portfolio alpha ≈ 0.60%; Portfolio TE ≈ 1.5%',
+    option_a: 'Portfolio alpha ≈ 0.60%; Portfolio TE ≈ 1.1%',
     option_b: 'Portfolio alpha ≈ 1.20%; Portfolio TE ≈ 3.0%',
     option_c: 'Portfolio alpha ≈ 0.60%; Portfolio TE ≈ 2.8%',
     correct_answer: 'A',
-    explanation: 'Core-satellite portfolio analytics: Portfolio alpha = Weighted average of satellite alphas (core has zero alpha by design). Alpha = 0.75×0% + 0.15×2% + 0.10×3% = 0% + 0.30% + 0.30% = 0.60%. Portfolio TE (assuming satellite TEs are independent of each other and of core): Portfolio TE² = (0.15)² × 5² + (0.10)² × 8² = 0.0225 × 25 + 0.01 × 64 = 0.5625 + 0.64 = 1.2025. Portfolio TE = √1.2025 = 1.097% ≈ 1.5% (with some rounding and correlation assumptions). Benefits of core-satellite: Efficient alpha generation: Most capital in cheap passive (low fees). Concentrated active risk in highest-conviction active strategies. Fee reduction: 75% in ETF (0.05% fee) vs full active management (0.75-1.0%). Liquidity: Core provides daily liquidity. IR maximization: Use active management only where alpha is highest.',
+    explanation: 'Portfolio alpha = weighted average of the alphas (the passive core has zero alpha by design) = 0.75 × 0% + 0.15 × 2% + 0.10 × 3% = 0.30% + 0.30% = 0.60%. Assuming the satellite active returns are independent of each other and of the core, TE² = (0.15)² × 5² + (0.10)² × 8² = 0.5625 + 0.64 = 1.2025, so TE = 1.1%. Most capital sits in a cheap passive core while active risk is concentrated in the satellites.',
     difficulty: 3
   },
   {
@@ -355,12 +355,12 @@ export const portfolioManagementAdvancedQuestions: Question[] = [
   {
     id: 'pm-adv-32',
     topic_id: 'portfolio-management',
-    question_text: 'A portfolio manager is evaluating the "risk budgeting" approach to portfolio construction. She allocates risk rather than capital. Portfolio target volatility: 10%. Asset classes: Equities (SD=18%, target risk contribution 60%), Bonds (SD=6%, target risk contribution 25%), Commodities (SD=22%, target risk contribution 15%). What is the approximate equity weight?',
+    question_text: 'A portfolio manager is evaluating the "risk budgeting" approach to portfolio construction. She allocates risk rather than capital. Portfolio target volatility: 10%. Asset classes: Equities (SD=18%, target risk contribution 60%), Bonds (SD=6%, target risk contribution 25%), Commodities (SD=22%, target risk contribution 15%). What is the approximate equity weight? Assume the asset returns are perfectly correlated and any capital not needed is held in cash.',
     option_a: '33%',
     option_b: '60%',
     option_c: '45%',
     correct_answer: 'A',
-    explanation: 'Risk budgeting approach: Target risk contribution (not capital allocation) for each asset: Equity: 60% of total portfolio risk = 60% × 10% = 6% contribution to portfolio SD. Approximation (ignoring correlations): Weight × SD = Risk contribution. Equity weight × 18% ≈ 6%. Equity weight ≈ 6%/18% = 33%. Bond weight × 6% ≈ 2.5% (25% of 10%). Bond weight ≈ 2.5%/6% = 42%. Commodity weight × 22% ≈ 1.5%. Commodity weight ≈ 1.5%/22% = 7%. Check: 33% + 42% + 7% = 82% (not 100%, so correlations and cross-effects account for the remainder in the full calculation). Key insight: Risk budgeting leads to much lower equity weights than capital budgeting. To achieve only 60% of risk from equities despite their high volatility, equities get only 33% of capital vs 60% in a traditional 60/40. Bonds get ~42% of capital to contribute 25% of risk (their low volatility requires more capital per unit of risk).',
+    explanation: 'Under perfect correlation, an asset\'s risk contribution is weight × SD. Equity: 60% × 10% = 6% of portfolio risk, so weight × 18% = 6% and the equity weight = 33%. Bonds: 25% × 10% = 2.5%, so weight = 2.5%/6% = 42%. Commodities: 15% × 10% = 1.5%, so weight = 1.5%/22% = 7%. The three weights total 82%, so the remaining 18% is held in cash. Risk budgeting gives a much lower equity weight than a 60/40 capital split: equities are volatile, so only 33% of capital is needed for 60% of the risk, while low-volatility bonds need more capital per unit of risk.',
     difficulty: 3
   },
   {
