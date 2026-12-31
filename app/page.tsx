@@ -3,14 +3,28 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { FREE_ACCESS } from '@/lib/access'
+import { getLandingFaq } from '@/data/landing-faq'
 import { useRouter } from 'next/navigation'
 
 export default function LandingPage() {
   const router = useRouter()
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const faqItems = getLandingFaq(FREE_ACCESS)
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', name: 'CharterPath', url: 'https://charterpath.app', logo: 'https://charterpath.app/charterpath-logo.svg' },
+      { '@type': 'WebSite', name: 'CharterPath', url: 'https://charterpath.app', inLanguage: 'fr-FR' },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
+  }
 
   return (
     <div style={{ background: 'var(--bg-0)', minHeight: '100vh' }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {/* Hero */}
       <section style={{ padding: '120px 24px', textAlign: 'center' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
@@ -50,7 +64,7 @@ export default function LandingPage() {
             maxWidth: '700px',
             margin: '0 auto 48px'
           }}>
-            1100 questions au format CFA, 40 mocks chronométrés, les formules à connaître et des statistiques précises sur vos points faibles. Une préparation sérieuse, sans distraction.
+            1100 questions au format CFA, 40 mocks chronométrés, les formules à connaître et des statistiques précises sur vos points faibles. Programme 2027 et trois examens blancs de 180 questions. Une préparation sérieuse, sans distraction.
           </p>
 
           <div className="landing-hero-buttons" style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '64px' }}>
@@ -126,7 +140,7 @@ export default function LandingPage() {
               },
               {
                 title: 'Mocks chronométrés',
-                desc: "4 mocks par matière, 90 secondes par question, avec graphiques et tableaux. Correction détaillée et bilan par reading.",
+                desc: "4 mocks par matière, 90 secondes par question, avec graphiques et tableaux. Correction détaillée et bilan par reading, plus trois examens blancs de 180 questions.",
                 icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00e0c6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
               },
               {
@@ -371,35 +385,7 @@ export default function LandingPage() {
           </h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {[
-              {
-                q: "C'est quoi le CFA Level 1 ?",
-                a: "Le CFA Level 1 est le premier des trois niveaux de l'examen CFA, couvrant 10 matières de finance (éthique, quantitative methods, economics, FRA, corporate finance, equity, fixed income, derivatives, alternative investments, portfolio management)."
-              },
-              {
-                q: "CharterPath remplace-t-il Schweser ?",
-                a: "CharterPath est un complément idéal à Schweser ou Kaplan. Nos questions et nos mocks chronométrés vous permettent de vérifier vos connaissances matière par matière, et vos statistiques montrent précisément où retravailler."
-              },
-              {
-                q: "Les questions sont-elles officielles ?",
-                a: "Non, ce ne sont pas des questions du CFA Institute. Elles sont rédigées dans le style de l'examen (vignettes narratives, chiffres précis, 3 choix de réponse) et suivent la pondération officielle de chaque matière."
-              },
-              {
-                q: 'Mes résultats sont-ils visibles par les autres ?',
-                a: "Non. Vos résultats restent privés et aucun profil n'est public. Le percentile par matière vous situe de façon anonyme, à partir de 30 questions répondues et seulement si au moins 30 autres utilisateurs ont atteint ce seuil."
-              },
-              {
-                ...(FREE_ACCESS
-                  ? {
-                      q: 'Est-ce vraiment gratuit ?',
-                      a: "Oui. Pendant la phase de test, tout CharterPath est accessible gratuitement et sans carte bancaire. Si une offre payante est lancée plus tard, vous en serez prévenu à l'avance.",
-                    }
-                  : {
-                      q: 'Puis-je annuler mon abonnement ?',
-                      a: "Oui, l'abonnement Pro est sans engagement et résiliable à tout moment. Le plan Free reste gratuit pour toujours, dans la limite de 100 questions.",
-                    }),
-              }
-            ].map((faq, i) => (
+            {faqItems.map((faq, i) => (
               <div key={i} style={{
                 padding: '24px',
                 background: 'var(--bg-1)',

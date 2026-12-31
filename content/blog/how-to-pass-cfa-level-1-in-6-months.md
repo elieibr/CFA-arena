@@ -35,19 +35,19 @@ At this stage, read the curriculum or a third-party provider summary, take notes
 
 **Month 3**
 - Week 1–2: Financial Statement Analysis (Part 2: Cash Flow, Ratios, Reporting Quality)
-- Week 3–4: Corporate Issuers (Capital Budgeting, WACC, Capital Structure)
+- Week 3–4: Corporate Finance (Capital Budgeting, WACC, Capital Structure)
 
 **Month 4**
-- Week 1–2: Equity Investments (Valuation Models, Market Efficiency)
+- Week 1–2: Equities (Valuation Models, Market Efficiency)
 - Week 3–4: Fixed Income (Bond Valuation, Duration, Credit Analysis)
 
 These are the heaviest topics in terms of calculation. Build formula sheets as you go. Do not skip practice questions.
 
 ### Month 5: Complete the Remaining Topics
 
-- Week 1: Derivatives (Forwards, Futures, Options, Swaps)
+- Week 1: Derivatives and Risk Management (Forwards, Futures, Options, Swaps)
 - Week 2: Alternative Investments (Private Equity, Hedge Funds, Real Assets)
-- Week 3: Portfolio Management (CAPM, Efficient Frontier, IPS)
+- Week 3: Portfolio Construction (CAPM, Efficient Frontier, IPS)
 - Week 4: Full review of Ethics — this topic alone can push you above or below the pass threshold
 
 Ethics deserves a dedicated week at the end because it is scenario-based and the CFA Institute uses it as a differentiator when candidates are on the pass/fail boundary.
@@ -78,18 +78,18 @@ You develop that skill by doing hundreds of practice questions — not by re-rea
 
 | Topic | Exam Weight |
 |---|---|
-| Ethical and Professional Standards | 15–20% |
-| Quantitative Methods | 6–9% |
+| Ethical and Professional Standards | 10–15% |
+| Quantitative Methods | 11–14% |
 | Economics | 6–9% |
 | Financial Statement Analysis | 11–14% |
-| Corporate Issuers | 6–9% |
-| Equity Investments | 11–14% |
+| Corporate Finance | 6–9% |
+| Equities | 11–14% |
 | Fixed Income | 11–14% |
-| Derivatives | 5–8% |
-| Alternative Investments | 7–10% |
-| Portfolio Management | 8–12% |
+| Derivatives and Risk Management | 6–9% |
+| Alternative Investments | 6–9% |
+| Portfolio Construction | 8–12% |
 
-Ethics is weighted highest for a reason. The CFA Institute takes professional conduct seriously and the exam reflects that. Do not treat it as an easy topic.
+The weights above apply to exams from February 2027, when Quantitative Methods and Equities were substantially updated. Quantitative Methods now carries as much weight as Financial Statement Analysis, Equities and Fixed Income, so it deserves real study time. Ethics is lighter than before but still decisive: the CFA Institute takes professional conduct seriously, so do not treat it as an easy topic.
 
 ## Tools That Actually Help
 

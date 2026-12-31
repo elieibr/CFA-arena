@@ -32,7 +32,7 @@ Where:
 - rp = cost of preferred stock
 - re = cost of equity
 
-WACC is the discount rate used in capital budgeting and corporate valuation. It appears in Corporate Issuers and connects directly to NPV calculations. The tax shield on debt (the 1 - t term) is the most commonly tested detail.
+WACC is the discount rate used in capital budgeting and corporate valuation. It appears in Corporate Finance and connects directly to NPV calculations. The tax shield on debt (the 1 - t term) is the most commonly tested detail.
 
 **What to practice:** Calculate WACC given a capital structure, then use it to discount project cash flows and compute NPV.
 
@@ -46,7 +46,7 @@ Where:
 - Rm = expected market return
 - (Rm - Rf) = market risk premium
 
-CAPM appears in Portfolio Management and Equity Investments. It is used to estimate the required return on equity, which feeds directly into valuation models like the Gordon Growth Model. Beta measures systematic (non-diversifiable) risk — the only risk investors are compensated for in efficient markets.
+CAPM appears in Portfolio Construction and Equities. It is used to estimate the required return on equity, which feeds directly into valuation models like the Gordon Growth Model. Beta measures systematic (non-diversifiable) risk — the only risk investors are compensated for in efficient markets.
 
 **What to practice:** Calculate expected return given beta, identify whether a security is overvalued or undervalued relative to the Security Market Line.
 
