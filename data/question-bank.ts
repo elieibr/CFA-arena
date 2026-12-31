@@ -21,6 +21,7 @@ import { alternativeInvestmentsPracticeQuestions } from '@/data/questions/altern
 import { portfolioManagementPracticeQuestions } from '@/data/questions/portfolio-management-practice'
 import { quantPracticeQuestions } from '@/data/questions/quant-practice'
 import { topicwiseExtraByTopic } from '@/data/questions/topicwise-extra'
+import { curriculum2027ByTopic } from '@/data/questions/curriculum-2027'
 import { QUARANTINED_IDS } from '@/data/questions/quarantine'
 
 export interface BankQuestion {
@@ -39,11 +40,11 @@ export interface BankQuestion {
 // Banque de questions par matière (ids = table `topics` / data/curriculum.ts)
 const fullBank: { [topicId: string]: BankQuestion[] } = {
   'ethical-standards': [...ethicsQuestions, ...ethicsAdvancedQuestions, ...(topicwiseExtraByTopic['ethical-standards'] ?? [])],
-  'quantitative-methods': [...quantQuestions, ...quantAdvancedQuestions, ...quantPracticeQuestions, ...(topicwiseExtraByTopic['quantitative-methods'] ?? [])],
+  'quantitative-methods': [...quantQuestions, ...quantAdvancedQuestions, ...quantPracticeQuestions, ...(topicwiseExtraByTopic['quantitative-methods'] ?? []), ...(curriculum2027ByTopic['quantitative-methods'] ?? [])],
   'economics': [...economicsQuestions, ...economicsAdvancedQuestions, ...(topicwiseExtraByTopic['economics'] ?? [])],
   'financial-statement-analysis': [...fraQuestions, ...fraAdvancedQuestions, ...(topicwiseExtraByTopic['financial-statement-analysis'] ?? [])],
   'corporate-issuers': [...corporateFinanceAdvancedQuestions, ...corporatePracticeQuestions, ...(topicwiseExtraByTopic['corporate-issuers'] ?? [])],
-  'equity-investments': [...equityAdvancedQuestions, ...equityPracticeQuestions, ...(topicwiseExtraByTopic['equity-investments'] ?? [])],
+  'equity-investments': [...equityAdvancedQuestions, ...equityPracticeQuestions, ...(topicwiseExtraByTopic['equity-investments'] ?? []), ...(curriculum2027ByTopic['equity-investments'] ?? [])],
   'fixed-income': [...fixedIncomeAdvancedQuestions, ...fixedIncomePracticeQuestions, ...(topicwiseExtraByTopic['fixed-income'] ?? [])],
   'derivatives': [...derivativesAdvancedQuestions, ...derivativesPracticeQuestions, ...(topicwiseExtraByTopic['derivatives'] ?? [])],
   'alternative-investments': [...alternativeInvestmentsAdvancedQuestions, ...alternativeInvestmentsPracticeQuestions, ...(topicwiseExtraByTopic['alternative-investments'] ?? [])],
