@@ -11,8 +11,8 @@ export const topicwiseExtraByTopic: { [topicId: string]: BankQuestion[] } = {
     option_a: 'violate Standard I-C \'Misrepresentation\' by relying on work not prepared by himself for his clients.',
     option_b: 'violate Standard IV-A \'Loyalty to employers\' as he is not allowed to use the report prepared by Gemma Brokerage.',
     option_c: 'not violate any standard if he makes reasonable efforts to determine that research is sound and uses the information in good faith.',
-    correct_answer: 'B',
-    explanation: 'The firm allows analysts to rely only on research produced inside the firm. Using a report from another brokerage goes against the employer\'s policy, so he breaches Standard IV(A), Loyalty to Employers. Standard I(C) would be at stake only if he presented the work as his own.',
+    correct_answer: 'C',
+    explanation: 'The firm\'s policy allows analysts to rely on secondary sources, so Klein is not breaching Standard IV(A) Loyalty to Employers. Standard V(A) Diligence and Reasonable Basis allows a member to rely on third-party research if he has made reasonable and diligent efforts to determine that the research is sound, and Standard I(C) is at issue only if he presents the other firm\'s work as his own. If he makes those reasonable efforts and uses the report in good faith, he violates no standard.',
     difficulty: 2
   },
   {
@@ -20,10 +20,10 @@ export const topicwiseExtraByTopic: { [topicId: string]: BankQuestion[] } = {
     topic_id: 'ethical-standards',
     question_text: 'When Abdullah Younis, CFA, was hired as a portfolio manager at an asset management firm two years ago, he was told he could allocate his work hours as he saw fit. At that time, Younis served on the board of three non-public golf equipment companies and managed a pooled investment fund for several members of his immediate family. Younis was not compensated for his board service or for managing the pooled fund. Younis\'s investment returns attract interest from friends and co-workers who persuade him to include their assets in his investment pool. Younis recently retired from all board responsibilities and now spends more than 80% of his time managing the investment pool for which he charges non-family members a management fee. Younis has never told his employer about any of these activities. To comply with the CFA Institute Standards of Professional Conduct with regard to his business activities over the past two years, Younis would least likely be required to disclose which of the following to his employer?',
     option_a: 'Non-family member management fees',
-    option_b: 'Family investment pool management',
+    option_b: 'Management of the investment pool, which now includes assets of friends and co-workers',
     option_c: 'Board activities',
     correct_answer: 'C',
-    explanation: 'Board service for non-public golf equipment companies is unrelated to the financial services business and creates no conflict that needs to be disclosed. Managing money for non-family members for a fee, and managing a family pool, may compete with the employer and need to be disclosed or approved under Standard IV(B).',
+    explanation: 'Younis was not paid for his board service, and the golf equipment companies are in an unrelated business, so the board activities create no competition with his employer and he is least likely to be required to disclose them. Taking fees from non-family members is additional compensation that must be disclosed under Standard IV(B), and the pool, which now includes friends\' and co-workers\' assets, is a competing business that he must disclose to his employer under Standard IV(A).',
     difficulty: 2
   },
   {
@@ -75,10 +75,10 @@ export const topicwiseExtraByTopic: { [topicId: string]: BankQuestion[] } = {
     topic_id: 'ethical-standards',
     question_text: 'Alan Quanta, CFA, provides credit rating analysis of high-yield bonds using external credit ratings as a foundation. At the end of the last quarter, Quanta\'s firm, North Investment Bank, held a large position in the bonds of Veyron Corporation, a real estate company with all of its land holdings in a country recently downgraded by several credit rating agencies. The downgrades made Veyron bonds extremely difficult to sell because the bond price has dropped every day since the downgrades. Quanta has been asked by his supervisor to contact the firm\'s institutional clients to convince them that Veyron bonds are still an attractive purchase, especially at these lower prices. Quanta does not consider the Veyron bonds a buy at this price level. According to the CFA Institute Code of Ethics and Standards of Professional Conduct, the most appropriate action for Quanta is to:',
     option_a: 'promote the bonds with appropriate disclosures',
-    option_b: 'ignore his supervisor\'s request.',
+    option_b: 'decline his supervisor\'s request to promote the bonds.',
     option_c: 'obey his supervisor\'s request.',
     correct_answer: 'B',
-    explanation: 'Quanta must not promote bonds that he does not consider a buy because his supervisor and firm hold a large position. Following the request would breach Standard I(B), Independence and Objectivity.',
+    explanation: 'Quanta must not promote bonds that he does not consider a buy just because his firm holds a large position in them. Following the request would breach Standard I(B) Independence and Objectivity and could mislead clients (Standard I(C)). He should decline to promote them, and raise the matter with compliance if the pressure continues. Promoting the bonds with disclosure of the firm\'s position does not cure a recommendation he does not believe in.',
     difficulty: 2
   },
   {
@@ -130,10 +130,10 @@ export const topicwiseExtraByTopic: { [topicId: string]: BankQuestion[] } = {
     topic_id: 'ethical-standards',
     question_text: 'Hezi Cohen, a CFA candidate, is a heavy user of social networking sites on the internet. His favorite site only allows a limited number of characters for each entry, so he has learned to abbreviate everything, including CFA trademarks. Cohen also enjoys professional networking sites and contributes regularly to blogs that discuss the broad topical areas covered within the CFA Program. In addition, he publishes blog posts that he has written in his area of expertise, retirement planning. By claiming to be an expert on retirement planning, he believes that his stature within the investment community increases and that he can gain more clients. Which internet activity can Cohen most likely continue to be in compliance with the CFA Institute Standards of Professional Conduct?',
     option_a: 'Claiming retirement planning expertise',
-    option_b: 'Blogging about broad topical areas within the CFA Program',
+    option_b: 'Presenting his blog posts in a way that suggests they are endorsed by CFA Institute or the CFA Program',
     option_c: 'Use of abbreviations',
     correct_answer: 'A',
-    explanation: 'The Standards do not prevent a member from claiming expertise in his field as long as the claim is not exaggerated or misleading. Using CFA trademarks incorrectly, or blogging in a way that suggests that a topic is endorsed by the program, can be problems.',
+    explanation: 'The Standards do not prevent a candidate from claiming expertise in his field, as long as the claim is accurate and not exaggerated or misleading, and he does not imply that the CFA Program or designation vouches for it. Using abbreviations of CFA trademarks and suggesting that his blog is endorsed by CFA Institute or the CFA Program are misuses under Standard VII(B).',
     difficulty: 2
   },
   {

@@ -41,13 +41,13 @@ export const ethicsQuestions: Question[] = [
     option_b: 'Yes, she violated Standard II(A) Material Nonpublic Information',
     option_c: 'No, because fund managers have a fiduciary duty to protect client assets',
     correct_answer: 'B',
-    explanation: 'Standard II(A) prohibits trading on material nonpublic information regardless of the intent to benefit clients. The earnings information was material, nonpublic, and obtained in breach of duty. Acting in clients\' best interests does not justify using inside information.',
+    explanation: 'Standard II(A) prohibits trading on material nonpublic information regardless of the intent to benefit clients. The earnings information was material, nonpublic, and disclosed selectively by the company\'s CFO in a private meeting. Acting in clients\' best interests does not justify using inside information.',
     difficulty: 1
   },
   {
     id: 'eth-004',
     topic_id: 'ethical-standards',
-    question_text: 'Jonathan Park, CFA, is leaving his employer Westfield Capital to start his own advisory firm. Prior to his departure, he contacts 45 of his former clients to inform them of his new business. He provides only factual information about his new firm\'s services without disparaging Westfield Capital. Which Standard has Park most likely violated?',
+    question_text: 'Jonathan Park, CFA, is leaving his employer Westfield Capital to start his own advisory firm. Prior to his departure, he contacts 45 of Westfield Capital\'s clients to inform them of his new business. He provides only factual information about his new firm\'s services without disparaging Westfield Capital. Which Standard has Park most likely violated?',
     option_a: 'Standard III(B) Fair Dealing',
     option_b: 'Standard IV(A) Loyalty to Employer',
     option_c: 'Standard IV(C) Responsibilities of Supervisors',
@@ -71,7 +71,7 @@ export const ethicsQuestions: Question[] = [
     topic_id: 'ethical-standards',
     question_text: 'Erik Larsen receives an email from his supervisor instructing all analysts to increase their price targets by 10% on companies where the firm has investment banking relationships. The email states this will help the firm win additional underwriting business. Larsen complies with the instruction and raises his price targets accordingly. Which of the following statements is least accurate regarding this situation?',
     option_a: 'Larsen violated Standard I(B) Independence and Objectivity by allowing investment banking to influence his research',
-    option_b: 'The supervisor violated Standard III(A) Loyalty, Prudence, and Care by prioritizing firm interests over research integrity',
+    option_b: 'The supervisor violated Standard IV(C) Responsibilities of Supervisors by instructing analysts to compromise their research',
     option_c: 'Larsen fulfilled his duty under Standard IV(A) Loyalty by following his supervisor\'s instructions',
     correct_answer: 'C',
     explanation: 'Standard IV(A) Loyalty does not require blind obedience to instructions that violate the Standards. Members must refuse to participate in illegal or unethical activities. Larsen should have rejected the instruction and reported the violation, as loyalty to ethical standards supersedes loyalty to employer directives.',
@@ -85,7 +85,7 @@ export const ethicsQuestions: Question[] = [
     option_b: 'Yes, she violated Standard III(B) Fair Dealing by not giving all clients an opportunity to participate',
     option_c: 'No, because the allocation method was predetermined and consistently applied',
     correct_answer: 'B',
-    explanation: 'Standard III(B) requires fair dealing with all clients. While account size may be one factor in allocations, using it as the sole criterion for a valuable IPO opportunity is unfair to smaller clients. Williams should have used a more equitable allocation method such as pro-rata distribution or rotation.',
+    explanation: 'Standard III(B) requires fair dealing with all clients. Fair dealing does not require equal treatment, and allocating pro rata to account size across all clients for whom the IPO is suitable would be acceptable. Williams instead excluded all of her smaller clients and gave the whole allocation to her five largest ones, so most clients had no opportunity to participate. She should have allocated the shares pro rata (or by another objective, disclosed method) across all suitable clients.',
     difficulty: 2
   },
   {
@@ -93,10 +93,10 @@ export const ethicsQuestions: Question[] = [
     topic_id: 'ethical-standards',
     question_text: 'Thomas Anderson, CFA, serves on the board of directors for MicroSystems Inc., for which he receives $75,000 annually in director fees. Anderson also works as an analyst at Sterling Research, where he covers the technology sector including MicroSystems. Which action would be most appropriate for Anderson?',
     option_a: 'Continue covering MicroSystems but disclose his board membership in all research reports',
-    option_b: 'Resign from the MicroSystems board to eliminate the conflict of interest',
+    option_b: 'Continue covering MicroSystems and serving on the board, but have his research reviewed by the compliance department before publication',
     option_c: 'Remove MicroSystems from his coverage universe and have another analyst cover the company',
     correct_answer: 'C',
-    explanation: 'Standard VI(A) Disclosure of Conflicts requires disclosure of conflicts, but disclosure alone is insufficient when the conflict is so significant that it impairs objectivity. Serving on the board creates such a material conflict that Anderson cannot objectively analyze the company. Removing it from his coverage is the most appropriate solution.',
+    explanation: 'Standard I(B) Independence and Objectivity and Standard VI(A) Disclosure of Conflicts apply. Serving on the board and receiving $75,000 in director fees creates a conflict so significant that disclosure alone does not restore objectivity. The cleanest solution is to remove MicroSystems from his coverage universe so that another analyst covers it (resigning from the board would also remove the conflict). Continuing to cover the company and merely disclosing the board seat, or relying on a compliance review, leaves him analyzing a company in which he has a direct financial and governance interest.',
     difficulty: 2
   },
   {
@@ -151,7 +151,7 @@ export const ethicsQuestions: Question[] = [
     option_b: 'Maintain the current allocation since it generated positive returns',
     option_c: 'Gradually reduce the European exposure over time without disclosure to avoid concern',
     correct_answer: 'A',
-    explanation: 'Standard III(A) Loyalty, Prudence, and Care and Standard III(D) Performance Presentation require honesty and transparency with clients. O\'Brien must correct the error immediately and disclose it, regardless of whether it generated positive returns. The positive outcome does not justify maintaining an unauthorized deviation from the investment policy.',
+    explanation: 'Standard III(A) Loyalty, Prudence, and Care and Standard V(B) Communication with Clients and Prospective Clients require acting in clients\' interest, following the mandate and communicating material information, including errors, honestly. O\'Brien must correct the error immediately and disclose it, regardless of whether it generated positive returns. The positive outcome does not justify maintaining an unauthorized deviation from the investment policy.',
     difficulty: 2
   },
   {
@@ -190,12 +190,12 @@ export const ethicsQuestions: Question[] = [
   {
     id: 'eth-017',
     topic_id: 'ethical-standards',
-    question_text: 'Kevin Johnson, CFA, manages separate accounts for three siblings: Alice ($2 million), Barbara ($5 million), and Charles ($800,000). He identifies an attractive private placement opportunity with limited availability and allocates shares as follows: Alice 30%, Barbara 50%, Charles 20%. Six months later, the investment has appreciated 45%. Johnson\'s allocation method is most likely:',
+    question_text: 'Kevin Johnson, CFA, manages separate accounts for three siblings: Alice ($2 million), Barbara ($5 million), and Charles ($800,000). He identifies an attractive private placement opportunity with limited availability and allocates shares as follows: Alice 26%, Barbara 64%, Charles 10%. Six months later, the investment has appreciated 45%. Johnson\'s allocation method is most likely:',
     option_a: 'Appropriate under Standard III(B) Fair Dealing as it reflects pro-rata allocation by account size',
     option_b: 'A violation of Standard III(B) because all clients should receive equal allocations',
     option_c: 'Appropriate as long as the allocation methodology was disclosed to clients in advance',
     correct_answer: 'A',
-    explanation: 'Standard III(B) Fair Dealing requires fair treatment but not necessarily equal treatment. Pro-rata allocation based on account size is a reasonable and objective method. Johnson allocated proportionally to account values (Alice: 25.6%, Barbara: 64.1%, Charles: 10.3% of total AUM), though his exact percentages differ slightly.',
+    explanation: 'Standard III(B) Fair Dealing requires fair treatment but not necessarily equal treatment. Pro-rata allocation based on account size is a reasonable and objective method. Johnson allocated proportionally to account values (Alice: 25.6%, Barbara: 64.1%, Charles: 10.3% of the three accounts\' combined value), so the 26% / 64% / 10% split is essentially pro rata.',
     difficulty: 2
   },
   {
@@ -225,10 +225,10 @@ export const ethicsQuestions: Question[] = [
     topic_id: 'ethical-standards',
     question_text: 'Sophia Lindberg discovers that her employer\'s soft dollar arrangements direct client trades to brokers that provide research services to the firm, even though these brokers charge commissions 15-20 basis points higher than discount brokers. The research benefits all of the firm\'s portfolio managers. Which of the following is most accurate regarding this practice?',
     option_a: 'It violates Standard III(A) Loyalty, Prudence, and Care because higher commissions harm clients',
-    option_b: 'It is acceptable under Standard III(A) if the research provides value that benefits clients',
+    option_b: 'It is acceptable under Standard III(A) if the research benefits the clients whose commissions pay for it, the brokers provide best execution, and the practice is disclosed to clients',
     option_c: 'It violates Standard VI(A) Disclosure of Conflicts unless clients specifically approve the arrangement',
     correct_answer: 'B',
-    explanation: 'Standard III(A) permits soft dollar arrangements if the research provides value that benefits clients and the commissions are reasonable. The slight premium in commissions can be justified if the research improves investment decisions. However, the firm should disclose the arrangements to clients and ensure they are not excessive.',
+    explanation: 'Standard III(A) allows a manager to use client brokerage to obtain research that benefits the clients whose commissions pay for it, provided the broker delivers best execution and the commissions are reasonable in relation to the services, and the practice is disclosed to clients. Here the research benefits all of the firm\'s portfolio managers, and the 15-20 basis point premium is acceptable only if it is justified by the value of the research to clients and the arrangement is disclosed. Paying higher commissions is not automatically a violation, and client approval of each arrangement is not required, so saying that higher commissions are automatically a violation, or that clients must approve each arrangement, overstates the rule.',
     difficulty: 3
   },
   {
@@ -239,7 +239,7 @@ export const ethicsQuestions: Question[] = [
     option_b: 'Yes, he violated Standard VI(B) Priority of Transactions by favoring a personal account',
     option_c: 'No, because the institutional clients still received the majority of the allocation',
     correct_answer: 'B',
-    explanation: 'Standard VI(B) requires that client transactions take priority over personal transactions. His mother\'s trust is considered a personal account for this purpose. Williams must not give preferential treatment to personal accounts, even those for family members. The allocation should have been proportional to assets under management, with institutional clients having priority.',
+    explanation: 'Standard VI(B) requires that client transactions take priority over personal transactions, and Standard III(B) requires fair dealing among clients. His mother\'s trust is considered a personal account for this purpose. Williams must not give preferential treatment to personal accounts, even those for family members. The allocation should have been proportional to assets under management, with institutional clients having priority.',
     difficulty: 3
   },
   {
@@ -272,18 +272,18 @@ export const ethicsQuestions: Question[] = [
     option_b: 'Document her concerns in writing and continue to advocate for written procedures',
     option_c: 'Resign immediately as the firm is not in compliance with the Standards',
     correct_answer: 'B',
-    explanation: 'Standard IV(C) Responsibilities of Supervisors and Standard I(A) Knowledge of the Law require reasonable procedures but do not mandate immediate resignation. Zhang should document her concerns and continue to work toward implementing proper procedures. If the firm refuses to address serious compliance gaps that enable violations, she may need to consider dissociation.',
+    explanation: 'Standard IV(C) Responsibilities of Supervisors places the duty to establish and enforce compliance procedures on the firm\'s supervisors and management, and Standard I(A) Knowledge of the Law requires members to avoid participating in violations. A lack of written procedures does not by itself require immediate resignation. Zhang should document her concerns in writing and keep advocating for proper procedures. If the firm refuses to address serious compliance gaps that enable violations, she should consider dissociating from the activity or the firm.',
     difficulty: 3
   },
   {
     id: 'eth-025',
     topic_id: 'ethical-standards',
-    question_text: 'Robert Chen, CFA, manages a portfolio for a tax-exempt foundation. He executes a trading strategy that generates substantial short-term capital gains, resulting in a 16.5% annual return but creating a tax liability of $850,000 for the foundation. Chen did not consider the tax implications before implementing the strategy. Has Chen most likely violated the Standards?',
-    option_a: 'No, because the foundation is tax-exempt and should not owe taxes',
-    option_b: 'Yes, he violated Standard III(A) Loyalty, Prudence, and Care by not considering the client\'s tax situation',
+    question_text: 'Robert Chen, CFA, manages a portfolio for a taxable individual client whose investment policy statement names after-tax return as a primary objective. He executes a high-turnover strategy that generates substantial short-term capital gains, producing a 16.5% pre-tax return and a tax liability of $850,000 for the client. Chen did not consider the tax implications before implementing the strategy. Has Chen most likely violated the Standards?',
+    option_a: 'No, because the client is responsible for his own tax planning',
+    option_b: 'Yes, he violated Standard III(A) Loyalty, Prudence, and Care and Standard III(C) Suitability by ignoring the client\'s tax objectives and situation',
     option_c: 'No, because the 16.5% return demonstrates appropriate investment skill',
     correct_answer: 'B',
-    explanation: 'Standard III(A) requires understanding and considering clients\' needs, including tax circumstances. Even if the foundation is tax-exempt for most purposes, Chen should have understood its complete tax situation before implementing a strategy with significant tax consequences. Performance alone does not excuse failure to consider client-specific constraints.',
+    explanation: 'Standards III(A) and III(C) require a member to know and consider the client\'s objectives and constraints, including tax circumstances, when making investment decisions. Here the client\'s policy statement names after-tax return as a primary objective, yet Chen implemented a high-turnover strategy without considering its tax cost. A strong pre-tax return does not excuse ignoring a stated client objective, and tax planning is not solely the client\'s responsibility when the manager\'s trading creates the liability.',
     difficulty: 2
   },
   {
@@ -292,7 +292,7 @@ export const ethicsQuestions: Question[] = [
     question_text: 'Victoria Nguyen, CFA, receives a research report from an independent firm that identifies significant accounting concerns at GlobalTech Corp. Nguyen reviews the report, conducts additional analysis that confirms the concerns, and publishes her own report recommending investors sell GlobalTech shares. She includes a footnote stating "This analysis incorporates research from independent sources." Has Nguyen most likely violated the Standards?',
     option_a: 'No, because she conducted her own independent analysis to verify the concerns',
     option_b: 'Yes, she violated Standard I(C) Misrepresentation by not specifically identifying the source',
-    option_c: 'No, because the footnote provides adequate attribution to third-party sources',
+    option_c: 'No, because attribution is never required when a member uses research prepared by an independent firm',
     correct_answer: 'A',
     explanation: 'Standard I(C) requires proper attribution when using third-party research, but when members conduct their own independent analysis and reach their own conclusions, they are not required to cite every source that contributed to their thinking. Nguyen used the initial report as a starting point but performed her own due diligence, making the recommendation her own work.',
     difficulty: 3
@@ -311,7 +311,7 @@ export const ethicsQuestions: Question[] = [
   {
     id: 'eth-028',
     topic_id: 'ethical-standards',
-    question_text: 'Alexandra Petrova, CFA, is preparing a research report on EuroBank. She includes projected earnings per share of €4.25 for next year based on the consensus estimate from 12 sell-side analysts. She does not independently verify or analyze the earnings projection. The report clearly states "Earnings projections based on consensus analyst estimates." Has Petrova most likely violated the Standards?',
+    question_text: 'Alexandra Petrova, CFA, is preparing a research report on EuroBank. She includes projected earnings per share of €4.25 for next year based on the consensus estimate from 12 sell-side analysts. She performs no analysis of her own: her recommendation rests entirely on this consensus figure, which she does not verify. The report clearly states "Earnings projections based on consensus analyst estimates." Has Petrova most likely violated the Standards?',
     option_a: 'No, because using consensus estimates is an acceptable practice when properly disclosed',
     option_b: 'Yes, she violated Standard V(A) Diligence and Reasonable Basis',
     option_c: 'No, because the projection is attributed to other analysts rather than claimed as her own',
@@ -520,23 +520,23 @@ export const ethicsQuestions: Question[] = [
   {
     id: 'eth-047',
     topic_id: 'ethical-standards',
-    question_text: 'Andrew Mitchell, CFA, works for a small advisory firm that experiences financial difficulties. To reduce costs, the firm eliminates its compliance department and assigns compliance responsibilities to portfolio managers in addition to their regular duties. Mitchell expresses concern about this arrangement but is told it is temporary. Mitchell continues working at the firm. Has he most likely violated the Standards?',
-    option_a: 'No, because the arrangement is temporary and he expressed his concerns',
-    option_b: 'Yes, unless he takes on reasonable compliance responsibilities for his own activities',
-    option_c: 'No, because small firms are not required to have dedicated compliance staff',
+    question_text: 'Andrew Mitchell, CFA, works for a small advisory firm that experiences financial difficulties. To reduce costs, the firm eliminates its compliance department and assigns compliance responsibilities to portfolio managers in addition to their regular duties. Mitchell expresses concern about this arrangement but is told it is temporary. Mitchell continues working at the firm. Which action is most appropriate for Mitchell?',
+    option_a: 'Continue working as before, because he has voiced his concern and the arrangement is temporary',
+    option_b: 'Put his concerns in writing to senior management, make sure adequate compliance procedures exist for his own activities, and consider dissociating if the firm does not restore adequate compliance procedures',
+    option_c: 'Resign immediately, because a firm without a dedicated compliance department automatically violates the Standards',
     correct_answer: 'B',
-    explanation: 'Standard IV(C) Responsibilities of Supervisors requires adequate compliance procedures but does not mandate a separate compliance department. While Mitchell cannot control firm-wide compliance, he must ensure reasonable procedures for his own activities. If he can implement adequate controls for his work, he may continue. If the firm creates an environment where compliance is impossible, he should dissociate.',
+    explanation: 'Standard IV(C) Responsibilities of Supervisors requires adequate compliance procedures but does not require a separate compliance department, and Standard I(A) Knowledge of the Law requires members to avoid participating in violations. Mitchell cannot control the firm\'s compliance structure, so he should state his concern in writing, make sure he has reasonable controls over his own activities, and dissociate if the firm still fails to maintain adequate procedures. Resigning immediately is not required, and relying only on an oral assurance that the change is temporary is not enough.',
     difficulty: 3
   },
   {
     id: 'eth-048',
     topic_id: 'ethical-standards',
-    question_text: 'Linda Zhao, CFA, is preparing marketing materials for her firm\'s international equity fund. She includes the statement: "Our portfolio managers have an average of 15 years of investment experience and all hold advanced degrees from top universities." Two of the four portfolio managers have 8 and 9 years of experience respectively, while the other two have 22 and 25 years of experience. This statement most likely:',
+    question_text: 'Linda Zhao, CFA, is preparing marketing materials for her firm\'s international equity fund. She includes the statement: "Our portfolio managers have an average of 16 years of investment experience and all hold advanced degrees from top universities." Two of the four portfolio managers have 8 and 9 years of experience respectively, while the other two have 22 and 25 years of experience. Only one of the four holds an advanced degree. This statement most likely:',
     option_a: 'Does not violate the Standards because the average is mathematically correct',
     option_b: 'Violates Standard I(C) Misrepresentation by creating a misleading impression',
     option_c: 'Violates Standard III(D) Performance Presentation',
     correct_answer: 'B',
-    explanation: 'Standard I(C) prohibits misrepresentation even when statements are technically accurate. While the average is correct mathematically, it creates a misleading impression that all managers are experienced when two are relatively junior. A more accurate disclosure would provide the range of experience or note that experience levels vary among the team.',
+    explanation: 'Standard I(C) prohibits misrepresentation. The claim that all portfolio managers hold advanced degrees is false, since only one of the four does. The statement about experience is also potentially misleading: the average of 16 years is arithmetically correct, but it hides that two of the four managers have only 8 and 9 years. Marketing materials must be accurate and must not create a false impression about the team\'s qualifications.',
     difficulty: 2
   },
   {
